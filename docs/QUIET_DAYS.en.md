@@ -100,7 +100,14 @@ forecast time:
 | Rule | Condition | Target |
 | --- | --- | --- |
 | `closed_weekday` | The weekday is in the venue's `closed_weekdays` list (`config/venues.json`) **or** its median < 15 % of the venue's own median | Kaupungintalo's Mondays (`[0]`) |
+| `closed_date` | The day is in the venue's `closed_dates` list (`config/venues.json`) | Pekuri's renovation 3–11 Nov 2026, Kaupungintalo's Suljettu days |
 | `closed_holiday` | Public holiday factor < 15 % | Does not trigger on the current data |
+
+`closed_dates` is a list of one-off closures in the form
+`{"from": "YYYY-MM-DD", "to": "YYYY-MM-DD", "note": "..."}` (both ends inclusive), or a bare
+date string for a single day. Closed days are dropped from the training series before the
+weekday means, so a closed week does not drag its weekdays towards zero, and they are never
+suggested nor counted as quiet days on the actuals side.
 
 **Maintained opening information beats the counter.** A door sensor still counts a few
 passes on a closed day. Kaupungintalo's Mondays therefore stayed just above the 15 %
@@ -608,9 +615,10 @@ In order, by impact:
 2. **A second year of history.** There are five monthly windows. With twelve the minimum
    detectable effect halves, and the public holiday factor would get Christmas and Midsummer
    for the first time.
-3. **The opening calendar into the configuration.** *Done at the weekday level:*
-   `closed_weekdays` per venue in `config/venues.json` (chapter 3.1). Seasonal opening hours
-   and one-off closures, such as Pekuri's renovation in November 2026, are still missing.
+3. **The opening calendar into the configuration.** *Done:* `closed_weekdays` and
+   `closed_dates` per venue in `config/venues.json` (chapter 3.1). Seasonal opening hours
+   are still missing, and the level forecast (`ovf_forecast run`) does not read the closed
+   dates yet.
 4. **Quietness at the hourly level.** An event does not last a whole day. The hourly profile
    already exists (`ovf_forecast.profile`), so "the quietest Tuesday afternoon of the month" is
    an extension of the same structure rather than a new model.

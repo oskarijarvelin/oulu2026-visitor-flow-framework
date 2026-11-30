@@ -48,6 +48,7 @@ HOLIDAY_FACTOR_CEILING = 2.0
 
 REASON_OPEN = "open"
 REASON_CLOSED_WEEKDAY = "closed_weekday"
+REASON_CLOSED_DATE = "closed_date"
 REASON_CLOSED_HOLIDAY = "closed_holiday"
 REASON_NO_VISITORS = "no_visitors"
 REASON_INCOMPLETE = "incomplete_day"
@@ -56,6 +57,7 @@ REASON_UNOBSERVED = "unobserved"
 REASON_ORDER: tuple[str, ...] = (
     REASON_OPEN,
     REASON_CLOSED_WEEKDAY,
+    REASON_CLOSED_DATE,
     REASON_CLOSED_HOLIDAY,
     REASON_NO_VISITORS,
     REASON_INCOMPLETE,
@@ -92,6 +94,7 @@ class Eligibility:
     holiday_factor: float = float("nan")
     holiday_observations: int = 0
     configured_closed_weekdays: tuple[int, ...] = ()
+    closed_dates: frozenset[date] = frozenset()
 
     @classmethod
     def from_training(
@@ -99,6 +102,7 @@ class Eligibility:
         series: pd.Series,
         holidays: pd.Series | None = None,
         configured_closed: tuple[int, ...] = (),
+        closed_dates: frozenset[date] = frozenset(),
     ) -> Eligibility:
         """Read the opening pattern and the holiday factor out of a day-indexed series.
 
@@ -107,14 +111,26 @@ class Eligibility:
         overridden by them: a door sensor still registers a few passes on a closed day,
         and at venue 2 that kept its Mondays just above the inferred threshold for months,
         so the quiet-day tool kept recommending a day the venue was shut.
+
+        ``closed_dates`` are one-off closures from the same file, such as a renovation.
+        They are dropped from the training series before any weekday statistic is taken,
+        so a closed week does not drag its weekdays' means towards zero, and they are
+        never candidates themselves.
         """
         configured = tuple(sorted(set(configured_closed)))
+        closed_days = frozenset(closed_dates)
+        if closed_days and not series.empty:
+            keep = ~pd.DatetimeIndex(series.index).normalize().isin(
+                pd.DatetimeIndex(sorted(closed_days))
+            )
+            series = series[keep]
         if series.empty:
             return cls(
                 closed_weekdays=configured,
                 weekday_medians={},
                 venue_median=float("nan"),
                 configured_closed_weekdays=configured,
+                closed_dates=closed_days,
             )
         weekdays = pd.Series(pd.DatetimeIndex(series.index).dayofweek, index=series.index)
         grouped = series.groupby(weekdays)
@@ -140,6 +156,7 @@ class Eligibility:
             holiday_factor=factor,
             holiday_observations=observations,
             configured_closed_weekdays=configured,
+            closed_dates=closed_days,
         )
 
     @property
@@ -150,6 +167,10 @@ class Eligibility:
     def is_closed_weekday(self, day: date) -> bool:
         """Whether the venue is structurally closed on this day's weekday."""
         return day.weekday() in self.closed_weekdays
+
+    def is_closed_date(self, day: date) -> bool:
+        """Whether the venue has a one-off closure configured for this day."""
+        return day in self.closed_dates
 
     def weekday_level(self, day: date) -> float:
         """The level the score ranks on: this weekday's training mean.
@@ -165,6 +186,7 @@ class Eligibility:
         return {
             "closed_weekdays": list(self.closed_weekdays),
             "configured_closed_weekdays": list(self.configured_closed_weekdays),
+            "closed_dates": [day.isoformat() for day in sorted(self.closed_dates)],
             "weekday_medians": {
                 str(day): round(value, 1) for day, value in sorted(self.weekday_medians.items())
             },
@@ -219,6 +241,8 @@ def future_reason(day: date, eligibility: Eligibility, *, is_holiday: bool = Fal
     zero visitors on some Tuesday in October is exactly what the model is trying to
     predict, so it cannot also be an input to the filter.
     """
+    if eligibility.is_closed_date(day):
+        return REASON_CLOSED_DATE
     if eligibility.is_closed_weekday(day):
         return REASON_CLOSED_WEEKDAY
     if is_holiday and eligibility.closes_on_holidays:
@@ -237,6 +261,8 @@ def observed_reason(
     A day the counter did not answer for the whole of looks quiet for a reason that has
     nothing to do with visitors.
     """
+    if eligibility.is_closed_date(day):
+        return REASON_CLOSED_DATE
     if eligibility.is_closed_weekday(day):
         return REASON_CLOSED_WEEKDAY
     if not np.isfinite(value):

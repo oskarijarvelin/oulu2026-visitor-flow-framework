@@ -317,7 +317,7 @@ def _is_candidate(day: date, eligibility: Eligibility, is_holiday: bool) -> bool
     visitors at all, and a day the counter did not answer for the whole of. Both are
     handled by the caller, because both need the observation.
     """
-    if eligibility.is_closed_weekday(day):
+    if eligibility.is_closed_date(day) or eligibility.is_closed_weekday(day):
         return False
     return not (is_holiday and eligibility.closes_on_holidays)
 

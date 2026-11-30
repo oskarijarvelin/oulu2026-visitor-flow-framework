@@ -43,6 +43,7 @@ STATUS_PHRASES: dict[Lang, dict[str, str]] = {
     "fi": {
         "open": "ehdokas",
         "closed_weekday": "suljettu arkipäivä",
+        "closed_date": "suljettu päivä",
         "closed_holiday": "suljettu pyhäpäivä",
         "no_visitors": "ei kävijöitä",
         "incomplete_day": "vajaa mittauspäivä",
@@ -51,6 +52,7 @@ STATUS_PHRASES: dict[Lang, dict[str, str]] = {
     "en": {
         "open": "candidate",
         "closed_weekday": "closed weekday",
+        "closed_date": "closed day",
         "closed_holiday": "closed public holiday",
         "no_visitors": "no visitors",
         "incomplete_day": "incomplete measurement day",

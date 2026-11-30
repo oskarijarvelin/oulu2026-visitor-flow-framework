@@ -9,7 +9,10 @@
       "capacity": 160,
       "location_hierarchy_id": 178,
       "tickets_path": "data/raw/tickets/venue_1/tickets-venue-1.csv",
-      "closed_weekdays": []
+      "closed_weekdays": [],
+      "closed_dates": [
+        {"from": "2026-11-03", "to": "2026-11-11", "note": "Renovation before the Björk opening"}
+      ]
     },
     {
       "venue_id": 2,
@@ -20,7 +23,12 @@
       "capacity": 20,
       "location_hierarchy_id": 183,
       "tickets_path": "data/raw/tickets/venue_2/tickets-venue-2.csv",
-      "closed_weekdays": [0]
+      "closed_weekdays": [0],
+      "closed_dates": [
+        {"from": "2026-02-13", "to": "2026-02-13", "note": "Suljettu in the visitor statistics"},
+        {"from": "2026-04-23", "to": "2026-04-23", "note": "Suljettu in the visitor statistics"},
+        {"from": "2026-07-25", "to": "2026-07-25", "note": "Suljettu in the visitor statistics"}
+      ]
     }
   ]
 }

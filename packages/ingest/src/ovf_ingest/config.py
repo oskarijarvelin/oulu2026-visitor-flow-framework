@@ -31,6 +31,8 @@ class VenueConfig(BaseModel):
     # Weekdays the venue is closed to the public, 0 = Monday. Read by the quiet-day
     # filter in packages/forecast; ingest only carries it.
     closed_weekdays: tuple[int, ...] = ()
+    # One-off closures as {"from", "to", "note"} with inclusive ISO dates.
+    closed_dates: tuple[dict[str, str], ...] = ()
 
 
 class SiteConfig(BaseModel):

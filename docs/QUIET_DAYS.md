@@ -97,7 +97,14 @@ ennustehetkellä:
 | Sääntö | Ehto | Kohde |
 | --- | --- | --- |
 | `closed_weekday` | Arkipäivä on kohteen `closed_weekdays`-listassa (`config/venues.json`) **tai** sen mediaani < 15 % kohteen omasta mediaanista | Kaupungintalon maanantait (`[0]`) |
+| `closed_date` | Päivä on kohteen `closed_dates`-listassa (`config/venues.json`) | Pekurin remontti 3.–11.11.2026, Kaupungintalon Suljettu-päivät |
 | `closed_holiday` | Pyhäpäiväkerroin < 15 % | Ei laukea nykyisellä datalla |
+
+`closed_dates` on lista kertaluonteisia sulkuja muodossa
+`{"from": "YYYY-MM-DD", "to": "YYYY-MM-DD", "note": "..."}` (molemmat päät mukaan), tai
+pelkkä päivämäärämerkkijono yhdelle päivälle. Suljetut päivät poistetaan opetussarjasta
+ennen viikonpäiväkeskiarvoja, jotta suljettu viikko ei vedä arkipäivien tasoa kohti nollaa,
+eikä niitä koskaan ehdoteta eikä lasketa toteumapuolen hiljaisiksi päiviksi.
 
 **Ylläpidetty aukiolotieto voittaa laskurin.** Ovianturi laskee muutaman ohituksen myös
 suljettuna päivänä. Kaupungintalon maanantait jäivät siksi huhti–heinäkuussa juuri 15 %:n
@@ -604,9 +611,9 @@ Järjestyksessä, vaikutuksen mukaan:
 2. **Toinen vuosi historiaa.** Kuukausi-ikkunoita on viisi. Kahdellatoista pienin
    havaittava hyöty puolittuu, ja pyhäpäiväkerroin saisi ensimmäistä kertaa joulun ja
    juhannuksen.
-3. **Aukiolokalenteri konfiguraatioon.** *Tehty viikonpäivätasolla:* `closed_weekdays`
-   kohteittain `config/venues.json`issa (luku 3.1). Kausittaiset aukiolot ja yksittäiset
-   sulkupäivät, kuten Pekurin remontti marraskuussa 2026, puuttuvat vielä.
+3. **Aukiolokalenteri konfiguraatioon.** *Tehty:* `closed_weekdays` ja `closed_dates`
+   kohteittain `config/venues.json`issa (luku 3.1). Kausittaiset aukioloajat puuttuvat
+   vielä, ja tasoennuste (`ovf_forecast run`) ei vielä lue sulkupäiviä.
 4. **Tuntitason hiljaisuus.** Tapahtuma ei kestä vuorokautta. Tuntiprofiili on jo olemassa
    (`ovf_forecast.profile`), joten "kuukauden hiljaisin tiistai-iltapäivä" on saman
    rakenteen laajennus eikä uusi malli.

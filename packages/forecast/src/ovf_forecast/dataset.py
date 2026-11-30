@@ -91,6 +91,8 @@ class Venue:
     # Weekdays the venue is closed to the public, 0 = Monday. Maintained opening
     # information, so it outranks anything inferred from the counts.
     closed_weekdays: tuple[int, ...] = ()
+    # One-off closures (renovations, single closed days), expanded to individual days.
+    closed_dates: frozenset[date] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -150,6 +152,7 @@ def load_venues(root: Path) -> tuple[Venue, ...]:
             city=str(item["city"]),
             capacity=int(item["capacity"]),
             closed_weekdays=_closed_weekdays(item.get("closed_weekdays", ()), item["venue_id"]),
+            closed_dates=_closed_dates(item.get("closed_dates", ()), item["venue_id"]),
         )
         for item in raw["venues"]
     )
@@ -164,6 +167,34 @@ def _closed_weekdays(raw: Any, venue_id: Any) -> tuple[int, ...]:
             f"got {list(raw)}"
         )
     return days
+
+
+def _closed_dates(raw: Any, venue_id: Any) -> frozenset[date]:
+    """Expand ``closed_dates`` ranges into individual days.
+
+    Each entry is ``{"from": "YYYY-MM-DD", "to": "YYYY-MM-DD", "note": ...}`` with both
+    ends inclusive, or a bare ``"YYYY-MM-DD"`` string for a single day.
+    """
+    days: set[date] = set()
+    for entry in raw:
+        if isinstance(entry, str):
+            start = end = entry
+        else:
+            start, end = entry["from"], entry.get("to", entry["from"])
+        try:
+            first, last = date.fromisoformat(start), date.fromisoformat(end)
+        except (TypeError, ValueError) as error:
+            raise ValueError(
+                f"config/venues.json venue {venue_id}: closed_dates entry {entry!r} needs "
+                "ISO dates (YYYY-MM-DD)"
+            ) from error
+        if last < first:
+            raise ValueError(
+                f"config/venues.json venue {venue_id}: closed_dates entry {entry!r} ends "
+                "before it starts"
+            )
+        days.update(first + timedelta(days=offset) for offset in range((last - first).days + 1))
+    return frozenset(days)
 
 
 def load_dataset(root: Path | None = None) -> ProcessedData:
