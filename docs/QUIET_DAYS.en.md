@@ -99,8 +99,15 @@ forecast time:
 
 | Rule | Condition | Target |
 | --- | --- | --- |
-| `closed_weekday` | The weekday's median < 15 % of the venue's own median | Kaupungintalo's Mondays are at 14 % |
+| `closed_weekday` | The weekday is in the venue's `closed_weekdays` list (`config/venues.json`) **or** its median < 15 % of the venue's own median | Kaupungintalo's Mondays (`[0]`) |
 | `closed_holiday` | Public holiday factor < 15 % | Does not trigger on the current data |
+
+**Maintained opening information beats the counter.** A door sensor still counts a few
+passes on a closed day. Kaupungintalo's Mondays therefore stayed just above the 15 %
+threshold from April to July, and the tool named 16 Mondays among 26 picks, days the venue
+is closed to the public. The benefit looked like 30 %; with Mondays excluded it is 5 %
+(−9 … 20 %). So `config/venues.json` states the closed weekdays directly (0 = Monday), and
+the threshold inferred from the data remains only a fallback for venues without a list.
 
 On the actuals side, i.e. in the measurement, two more exclusions appear, because they
 require an observation: a day with no visitors at all (`no_visitors`) was a closure or a
@@ -601,9 +608,9 @@ In order, by impact:
 2. **A second year of history.** There are five monthly windows. With twelve the minimum
    detectable effect halves, and the public holiday factor would get Christmas and Midsummer
    for the first time.
-3. **The opening calendar into the configuration.** Closed weekdays are currently inferred from
-   the data with a 15 % threshold. That works, but maintained opening information would be the
-   correct source, and it would remove the threshold entirely.
+3. **The opening calendar into the configuration.** *Done at the weekday level:*
+   `closed_weekdays` per venue in `config/venues.json` (chapter 3.1). Seasonal opening hours
+   and one-off closures, such as Pekuri's renovation in November 2026, are still missing.
 4. **Quietness at the hourly level.** An event does not last a whole day. The hourly profile
    already exists (`ovf_forecast.profile`), so "the quietest Tuesday afternoon of the month" is
    an extension of the same structure rather than a new model.

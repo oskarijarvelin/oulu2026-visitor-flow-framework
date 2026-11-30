@@ -91,25 +91,45 @@ class Eligibility:
     venue_mean: float = float("nan")
     holiday_factor: float = float("nan")
     holiday_observations: int = 0
+    configured_closed_weekdays: tuple[int, ...] = ()
 
     @classmethod
-    def from_training(cls, series: pd.Series, holidays: pd.Series | None = None) -> Eligibility:
-        """Read the opening pattern and the holiday factor out of a day-indexed series."""
+    def from_training(
+        cls,
+        series: pd.Series,
+        holidays: pd.Series | None = None,
+        configured_closed: tuple[int, ...] = (),
+    ) -> Eligibility:
+        """Read the opening pattern and the holiday factor out of a day-indexed series.
+
+        ``configured_closed`` is the venue's maintained opening information from
+        ``config/venues.json``. It is added to whatever the counts reveal, never
+        overridden by them: a door sensor still registers a few passes on a closed day,
+        and at venue 2 that kept its Mondays just above the inferred threshold for months,
+        so the quiet-day tool kept recommending a day the venue was shut.
+        """
+        configured = tuple(sorted(set(configured_closed)))
         if series.empty:
-            return cls(closed_weekdays=(), weekday_medians={}, venue_median=float("nan"))
+            return cls(
+                closed_weekdays=configured,
+                weekday_medians={},
+                venue_median=float("nan"),
+                configured_closed_weekdays=configured,
+            )
         weekdays = pd.Series(pd.DatetimeIndex(series.index).dayofweek, index=series.index)
         grouped = series.groupby(weekdays)
         medians = {int(str(day)): float(value) for day, value in grouped.median().items()}
         means = {int(str(day)): float(value) for day, value in grouped.mean().items()}
         counts = {int(str(day)): int(value) for day, value in grouped.size().items()}
         venue_median = float(series.median())
-        closed = tuple(
+        inferred = {
             day
-            for day, value in sorted(medians.items())
+            for day, value in medians.items()
             if counts.get(day, 0) >= MIN_WEEKDAY_OBSERVATIONS
             and venue_median > 0.0
             and value < CLOSED_WEEKDAY_SHARE * venue_median
-        )
+        }
+        closed = tuple(sorted(inferred | set(configured)))
         factor, observations = _holiday_factor(series, weekdays, means, holidays)
         return cls(
             closed_weekdays=closed,
@@ -119,6 +139,7 @@ class Eligibility:
             venue_mean=float(series.mean()),
             holiday_factor=factor,
             holiday_observations=observations,
+            configured_closed_weekdays=configured,
         )
 
     @property
@@ -143,6 +164,7 @@ class Eligibility:
         """Serialize for ``config.json``."""
         return {
             "closed_weekdays": list(self.closed_weekdays),
+            "configured_closed_weekdays": list(self.configured_closed_weekdays),
             "weekday_medians": {
                 str(day): round(value, 1) for day, value in sorted(self.weekday_medians.items())
             },

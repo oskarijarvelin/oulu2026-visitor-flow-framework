@@ -80,6 +80,34 @@ def test_a_weekday_the_venue_shuts_is_not_a_quiet_day() -> None:
     assert future_reason(date(2026, 4, 7), eligibility) == REASON_OPEN
 
 
+def test_a_configured_closed_weekday_wins_over_the_counts() -> None:
+    """A sensor that still counts a few passes must not reopen a closed Monday."""
+    levels = dict.fromkeys(range(7), 200.0)
+    levels[0] = 200.0 * CLOSED_WEEKDAY_SHARE * 1.5
+    inferred = Eligibility.from_training(_series(levels))
+    assert inferred.closed_weekdays == ()
+
+    configured = Eligibility.from_training(_series(levels), configured_closed=(0,))
+    assert configured.closed_weekdays == (0,)
+    assert configured.configured_closed_weekdays == (0,)
+    assert future_reason(date(2026, 4, 6), configured) == REASON_CLOSED_WEEKDAY
+    assert observed_reason(date(2026, 4, 6), 60.0, configured) == REASON_CLOSED_WEEKDAY
+    assert future_reason(date(2026, 4, 7), configured) == REASON_OPEN
+
+
+def test_configured_and_inferred_closures_combine() -> None:
+    levels = dict.fromkeys(range(7), 200.0)
+    levels[6] = 1.0
+    eligibility = Eligibility.from_training(_series(levels), configured_closed=(0,))
+    assert eligibility.closed_weekdays == (0, 6)
+
+
+def test_a_configured_closure_holds_without_any_history() -> None:
+    empty = pd.Series(dtype="float64", index=pd.DatetimeIndex([]))
+    eligibility = Eligibility.from_training(empty, configured_closed=(0,))
+    assert eligibility.closed_weekdays == (0,)
+
+
 def test_a_merely_quiet_weekday_is_still_a_candidate() -> None:
     """A weekday at 60 % of the rest is the answer, not a filter."""
     levels = dict.fromkeys(range(7), 200.0)

@@ -96,8 +96,15 @@ ennustehetkellä:
 
 | Sääntö | Ehto | Kohde |
 | --- | --- | --- |
-| `closed_weekday` | Arkipäivän mediaani < 15 % kohteen omasta mediaanista | Kaupungintalon maanantait ovat 14 % |
+| `closed_weekday` | Arkipäivä on kohteen `closed_weekdays`-listassa (`config/venues.json`) **tai** sen mediaani < 15 % kohteen omasta mediaanista | Kaupungintalon maanantait (`[0]`) |
 | `closed_holiday` | Pyhäpäiväkerroin < 15 % | Ei laukea nykyisellä datalla |
+
+**Ylläpidetty aukiolotieto voittaa laskurin.** Ovianturi laskee muutaman ohituksen myös
+suljettuna päivänä. Kaupungintalon maanantait jäivät siksi huhti–heinäkuussa juuri 15 %:n
+kynnyksen yläpuolelle, ja työkalu suositteli 26 päivästä 16 maanantaiksi, jolloin kohde on
+yleisöltä kiinni. Hyöty näytti 30 %:lta; maanantait rajattuina se on 5 % (−9 … 20 %).
+Siksi `config/venues.json` kertoo suljetut arkipäivät suoraan (0 = maanantai), ja datasta
+päätelty kynnys jää vain varasäännöksi kohteille, joille listaa ei ole annettu.
 
 Toteumapuolella eli mittauksessa tulee kaksi rajausta lisää, koska ne vaativat havainnon:
 päivä jolla ei ollut yhtään kävijää (`no_visitors`) oli sulkeminen tai anturikatko, ja
@@ -597,9 +604,9 @@ Järjestyksessä, vaikutuksen mukaan:
 2. **Toinen vuosi historiaa.** Kuukausi-ikkunoita on viisi. Kahdellatoista pienin
    havaittava hyöty puolittuu, ja pyhäpäiväkerroin saisi ensimmäistä kertaa joulun ja
    juhannuksen.
-3. **Aukiolokalenteri konfiguraatioon.** Suljetut arkipäivät päätellään nyt datasta 15 %:n
-   kynnyksellä. Se toimii, mutta ylläpidetty aukiolotieto olisi oikea lähde, ja se poistaisi
-   kynnyksen kokonaan.
+3. **Aukiolokalenteri konfiguraatioon.** *Tehty viikonpäivätasolla:* `closed_weekdays`
+   kohteittain `config/venues.json`issa (luku 3.1). Kausittaiset aukiolot ja yksittäiset
+   sulkupäivät, kuten Pekurin remontti marraskuussa 2026, puuttuvat vielä.
 4. **Tuntitason hiljaisuus.** Tapahtuma ei kestä vuorokautta. Tuntiprofiili on jo olemassa
    (`ovf_forecast.profile`), joten "kuukauden hiljaisin tiistai-iltapäivä" on saman
    rakenteen laajennus eikä uusi malli.

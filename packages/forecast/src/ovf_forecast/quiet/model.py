@@ -123,7 +123,8 @@ def is_holiday_on(flags: pd.Series, days: list[date] | tuple[date, ...]) -> np.n
 def build_eligibility(request: ScoreRequest) -> Eligibility:
     """The opening pattern and holiday factor as they stand at the request's origin."""
     series = observed_series(request.training_history)
-    return Eligibility.from_training(series, holiday_flags(request.data))
+    configured = request.data.venue(request.venue_id).closed_weekdays
+    return Eligibility.from_training(series, holiday_flags(request.data), configured)
 
 
 # --------------------------------------------------------------------------------------

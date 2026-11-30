@@ -28,6 +28,9 @@ class VenueConfig(BaseModel):
     capacity: int
     location_hierarchy_id: int
     tickets_path: str
+    # Weekdays the venue is closed to the public, 0 = Monday. Read by the quiet-day
+    # filter in packages/forecast; ingest only carries it.
+    closed_weekdays: tuple[int, ...] = ()
 
 
 class SiteConfig(BaseModel):

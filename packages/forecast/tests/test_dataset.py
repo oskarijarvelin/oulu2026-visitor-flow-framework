@@ -133,3 +133,21 @@ def test_hourly_tables_derive_the_local_hour_from_utc(synthetic_repo: Path) -> N
 
     assert (frame["hour"] == local.dt.hour).all()
     assert (frame["date"] == local.dt.normalize().dt.tz_localize(None)).all()
+
+
+def test_closed_weekdays_are_read_from_the_venue_config(synthetic_repo: Path) -> None:
+    """Maintained opening days travel from config/venues.json onto the Venue."""
+    data = load_dataset(synthetic_repo)
+    assert data.venue(1).closed_weekdays == ()
+    assert data.venue(2).closed_weekdays == (0,)
+
+
+def test_an_impossible_closed_weekday_is_refused(synthetic_repo: Path) -> None:
+    import json
+
+    path = synthetic_repo / "config" / "venues.json"
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    raw["venues"][1]["closed_weekdays"] = [7]
+    path.write_text(json.dumps(raw), encoding="utf-8")
+    with pytest.raises(ValueError, match="closed_weekdays"):
+        load_dataset(synthetic_repo)

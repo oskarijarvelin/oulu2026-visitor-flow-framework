@@ -88,6 +88,9 @@ class Venue:
     name: str
     city: str
     capacity: int
+    # Weekdays the venue is closed to the public, 0 = Monday. Maintained opening
+    # information, so it outranks anything inferred from the counts.
+    closed_weekdays: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -146,9 +149,21 @@ def load_venues(root: Path) -> tuple[Venue, ...]:
             name=str(item["name"]),
             city=str(item["city"]),
             capacity=int(item["capacity"]),
+            closed_weekdays=_closed_weekdays(item.get("closed_weekdays", ()), item["venue_id"]),
         )
         for item in raw["venues"]
     )
+
+
+def _closed_weekdays(raw: Any, venue_id: Any) -> tuple[int, ...]:
+    """Validate ``closed_weekdays``: integers 0-6, Monday being 0."""
+    days = tuple(sorted({int(day) for day in raw}))
+    if any(day < 0 or day > 6 for day in days):
+        raise ValueError(
+            f"config/venues.json venue {venue_id}: closed_weekdays must hold 0-6 (0 = Monday), "
+            f"got {list(raw)}"
+        )
+    return days
 
 
 def load_dataset(root: Path | None = None) -> ProcessedData:
