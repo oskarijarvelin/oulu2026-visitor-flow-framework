@@ -4,7 +4,7 @@ Ajon tunniste: `eval_v1_2026-07-31_2026-08-01_2026-08-31_baseline-prophet_xgb`
 
 ## 1. Verdikti
 
-Ikkuna 2026-08-01–2026-08-31 (31 vrk), koulutus päättyy 2026-07-31, koulutusikkuna all, sään tila operational. Venue 1 (Pekuri): malli baseline teki keskimäärin 255,8 kävijän päivävirheen, päävertailukohta climatology_dow 128,0. Malli häviää vertailukohdalle tilastollisesti: ero +127,8 kävijää päivässä (95 % väli +44,2…+184,1). Yksinkertainen sääntö climatology_dow on tällä ikkunalla parempi kuin malli. Tämä otos (31 päivää) olisi erottanut vasta 70,8 kävijän eron, eli 55,3 % vertailukohdan MAE:sta. Jakson kokonaismäärä: ennuste 20 173, toteuma 13 514, ero +49,3 %, 80 % väli 18 620–27 237. Venue 1 (Pekuri): malli prophet_xgb teki keskimäärin 345,1 kävijän päivävirheen, päävertailukohta climatology_dow 128,0. Malli häviää vertailukohdalle tilastollisesti: ero +217,1 kävijää päivässä (95 % väli +97,8…+301,7). Yksinkertainen sääntö climatology_dow on tällä ikkunalla parempi kuin malli. Tämä otos (31 päivää) olisi erottanut vasta 91,7 kävijän eron, eli 71,6 % vertailukohdan MAE:sta. Jakson kokonaismäärä: ennuste 23 269, toteuma 13 514, ero +72,2 %, 80 % väli 22 204–32 666. Venue 2 (Kaupungintalo): malli baseline teki keskimäärin 37,0 kävijän päivävirheen, päävertailukohta climatology_dow 36,8. Eroa ei havaittu: +0,2 kävijää päivässä (95 % väli -10,6…+8,5). Tämä otos (31 päivää) olisi erottanut vasta 10,6 kävijän eron, eli 28,8 % vertailukohdan MAE:sta; "ei eroa" ei siis tarkoita samanveroisuutta. Jakson kokonaismäärä: ennuste 4 335, toteuma 4 866, ero -10,9 %, 80 % väli 4 166–7 382. Venue 2 (Kaupungintalo): malli prophet_xgb teki keskimäärin 51,4 kävijän päivävirheen, päävertailukohta climatology_dow 36,8. Eroa ei havaittu: +14,6 kävijää päivässä (95 % väli -2,1…+23,9). Tämä otos (31 päivää) olisi erottanut vasta 18,0 kävijän eron, eli 48,9 % vertailukohdan MAE:sta; "ei eroa" ei siis tarkoita samanveroisuutta. Jakson kokonaismäärä: ennuste 3 948, toteuma 4 866, ero -18,9 %, 80 % väli 3 252–7 192. Yhden ikkunan tulos on kuvaileva, ei todistava: varsinainen näyttö syntyy usean ikkunan koosteesta.
+Ikkuna 2026-08-01–2026-08-31 (31 vrk), koulutus päättyy 2026-07-31, koulutusikkuna all, sään tila operational. Venue 1 (Pekuri): malli baseline teki keskimäärin 255,8 kävijän päivävirheen, päävertailukohta climatology_dow 128,0. Malli häviää vertailukohdalle tilastollisesti: ero +127,8 kävijää päivässä (95 % väli +44,2…+184,1). Yksinkertainen sääntö climatology_dow on tällä ikkunalla parempi kuin malli. Tämä otos (31 päivää) olisi erottanut vasta 70,8 kävijän eron, eli 55,3 % vertailukohdan MAE:sta. Jakson kokonaismäärä: ennuste 20 173, toteuma 13 514, ero +49,3 %, 80 % väli 18 620–27 237. Venue 1 (Pekuri): malli prophet_xgb teki keskimäärin 345,1 kävijän päivävirheen, päävertailukohta climatology_dow 128,0. Malli häviää vertailukohdalle tilastollisesti: ero +217,1 kävijää päivässä (95 % väli +97,8…+301,7). Yksinkertainen sääntö climatology_dow on tällä ikkunalla parempi kuin malli. Tämä otos (31 päivää) olisi erottanut vasta 91,7 kävijän eron, eli 71,6 % vertailukohdan MAE:sta. Jakson kokonaismäärä: ennuste 23 269, toteuma 13 514, ero +72,2 %, 80 % väli 22 204–32 666. Venue 2 (Kaupungintalo): malli baseline teki keskimäärin 50,5 kävijän päivävirheen, päävertailukohta climatology_dow 37,4. Malli häviää vertailukohdalle tilastollisesti: ero +13,1 kävijää päivässä (95 % väli +8,1…+22,1). Yksinkertainen sääntö climatology_dow on tällä ikkunalla parempi kuin malli. Tämä otos (31 päivää) olisi erottanut vasta 13,1 kävijän eron, eli 34,9 % vertailukohdan MAE:sta. Jakson kokonaismäärä: ennuste 5 523, toteuma 4 866, ero +13,5 %, 80 % väli 5 523–9 366. Venue 2 (Kaupungintalo): malli prophet_xgb teki keskimäärin 54,5 kävijän päivävirheen, päävertailukohta climatology_dow 37,4. Malli häviää vertailukohdalle tilastollisesti: ero +17,2 kävijää päivässä (95 % väli +5,7…+27,1). Yksinkertainen sääntö climatology_dow on tällä ikkunalla parempi kuin malli. Tämä otos (31 päivää) olisi erottanut vasta 18,6 kävijän eron, eli 49,8 % vertailukohdan MAE:sta. Jakson kokonaismäärä: ennuste 5 040, toteuma 4 866, ero +3,6 %, 80 % väli 4 435–8 286. Yhden ikkunan tulos on kuvaileva, ei todistava: varsinainen näyttö syntyy usean ikkunan koosteesta.
 
 ## 2. Ikkuna ja asetelma
 
@@ -20,7 +20,7 @@ Ikkuna 2026-08-01–2026-08-31 (31 vrk), koulutus päättyy 2026-07-31, koulutus
 | Venue | Koulutus alkaa | Koulutuspäiviä | Nollapäiviä | Sisäkkäisiä origoja | MASE-nimittäjä |
 | --- | --- | --- | --- | --- | --- |
 | 1 (Pekuri) | 2026-01-01 | 212 | 21 | 12 | 163,08 |
-| 2 (Kaupungintalo) | 2026-01-01 | 212 | 13 | 12 | 100,17 |
+| 2 (Kaupungintalo) | 2026-01-01 | 209 | 13 | 12 | 98,33 |
 
 Ennustevälien kvantiilit tulevat sisäkkäisestä backtestistä, joka ajetaan kokonaan koulutusikkunan sisällä: sen viimeinen sisäorigo on origo miinus horisontti, joten yksikään sisäennuste ei ylety testijaksoon.
 
@@ -73,8 +73,8 @@ Päävertailukohta tällä ikkunalla: **climatology_dow** (MAE 128,0). Vertailuk
 
 | Malli | Keskiero d | 95 % väli | Verdikti | Taitopistemäärä | Taidon 95 % väli | MDE | MDE / vertailun MAE | DM | DM p (raaka) | DM p (Holm) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | +127,8 | +44,2 … +184,1 | huonompi kuin vertailukohta | -0,998 | -1,664 … -0,273 | 70,8 | 55,3 % | 3,17 | 0,055 | 0,166 |
-| prophet_xgb | +217,1 | +97,8 … +301,7 | huonompi kuin vertailukohta | -1,696 | -2,635 … -0,629 | 91,7 | 71,6 % | 3,68 | 0,029 | 0,116 |
+| baseline | +127,8 | +44,2 … +184,1 | huonompi kuin vertailukohta | -0,998 | -1,664 … -0,273 | 70,8 | 55,3 % | 3,17 | 0,055 | 0,087 |
+| prophet_xgb | +217,1 | +97,8 … +301,7 | huonompi kuin vertailukohta | -1,696 | -2,635 … -0,629 | 91,7 | 71,6 % | 3,68 | 0,029 | 0,087 |
 
 `d` on mallin ja vertailukohdan absoluuttisten päivävirheiden erotus; negatiivinen tarkoittaa että malli on lähempänä. Väli on liikkuvan lohkon bootstrapista (lohko 7 vrk), joka on tämän arvion ensisijainen menetelmä.
 
@@ -136,11 +136,11 @@ Tämä on raportin käytännöllisin osa: se kertoo mitä mallista puuttuu. Tois
 
 | Malli | Ennuste | Toteuma | Ero | Ero % | 80 % väli | Väli osuu | Naiivi päiväsummaväli |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | 4 335 | 4 866 | -531 | -10,9 % | 4 166 – 7 382 | kyllä | 1 647 – 11 230 |
-| climatology_dow | 5 018 | 4 866 | +152 | +3,1 % | 4 268 – 5 629 | kyllä | 2 156 – 7 884 |
-| moving_average_28d | 6 353 | 4 866 | +1 487 | +30,6 % | 5 730 – 8 160 | ei | 820 – 12 683 |
-| prophet_xgb | 3 948 | 4 866 | -918 | -18,9 % | 3 252 – 7 192 | kyllä | 1 294 – 8 504 |
-| seasonal_naive | 5 393 | 4 866 | +527 | +10,8 % | 5 130 – 16 174 | ei | 2 164 – 12 183 |
+| baseline | 5 523 | 4 866 | +657 | +13,5 % | 5 523 – 9 366 | ei | 2 201 – 14 066 |
+| climatology_dow | 5 091 | 4 866 | +225 | +4,6 % | 4 307 – 5 684 | kyllä | 2 262 – 7 959 |
+| moving_average_28d | 6 586 | 4 866 | +1 720 | +35,3 % | 5 946 – 8 404 | ei | 896 – 12 967 |
+| prophet_xgb | 5 040 | 4 866 | +174 | +3,6 % | 4 435 – 8 286 | kyllä | 1 691 – 10 927 |
+| seasonal_naive | 6 738 | 4 866 | +1 872 | +38,5 % | 6 475 – 19 007 | ei | 2 911 – 14 059 |
 
 Kokonaismäärän väli on simuloitu: koulutusikkunan sisäisen backtestin päivätason suhteellisia virheitä bootstrapataan lohkoina kokonaisiksi jaksoiksi, jokainen simuloitu polku summataan ja väli luetaan summien jakaumasta. Viimeinen sarake näyttää, mihin päivien p10- ja p90-arvojen summaaminen olisi johtanut; se olettaa kaikkien päivien virheiden osuvan samaan suuntaan eikä ole kokonaismäärän väli.
 
@@ -150,37 +150,37 @@ Sään tila `operational`. Pinball-tappio kvantiileille 0,1 / 0,5 / 0,9.
 
 | Malli | Horisontti | MAE | RMSE | MASE | Bias | Pinball 0,1 | Pinball 0,5 | Pinball 0,9 | Peittävyys 80 % | sMAPE | n |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | all | 37,0 | 63,4 | 0,370 | -17,1 | 11,9 | 18,5 | 20,5 | 0,97 | 29,5 | 31 |
-| baseline | 1-7 | 12,4 | 17,9 | 0,124 | -9,1 | 11,2 | 6,2 | 15,1 | 1,00 | 10,2 | 7 |
-| baseline | 8-14 | 33,5 | 42,8 | 0,335 | -31,7 | 11,8 | 16,8 | 21,6 | 1,00 | 27,9 | 7 |
-| baseline | 15-30 | 48,6 | 80,2 | 0,485 | -14,4 | 12,2 | 24,3 | 22,3 | 0,94 | 38,1 | 17 |
-| climatology_dow | all | 36,8 | 60,3 | 0,367 | +4,9 | 11,0 | 18,4 | 12,7 | 0,77 | 27,5 | 31 |
-| climatology_dow | 1-7 | 16,9 | 19,4 | 0,169 | +1,9 | 9,9 | 8,4 | 8,6 | 1,00 | 9,6 | 7 |
-| climatology_dow | 8-14 | 25,6 | 40,2 | 0,255 | -9,5 | 10,3 | 12,8 | 9,1 | 0,71 | 19,7 | 7 |
-| climatology_dow | 15-30 | 49,6 | 76,2 | 0,495 | +12,0 | 11,7 | 24,8 | 16,0 | 0,71 | 38,0 | 17 |
-| moving_average_28d | all | 75,7 | 97,5 | 0,755 | +48,0 | 14,4 | 37,8 | 25,2 | 0,87 | 51,6 | 31 |
-| moving_average_28d | 1-7 | 53,7 | 76,4 | 0,536 | +40,5 | 14,4 | 26,8 | 23,2 | 0,86 | 37,2 | 7 |
-| moving_average_28d | 8-14 | 57,4 | 76,4 | 0,573 | +29,1 | 14,8 | 28,7 | 23,0 | 1,00 | 36,1 | 7 |
-| moving_average_28d | 15-30 | 92,2 | 111,9 | 0,921 | +58,8 | 14,3 | 46,1 | 27,0 | 0,82 | 63,9 | 17 |
-| prophet_xgb | all | 51,4 | 74,6 | 0,513 | -29,6 | 12,4 | 25,7 | 14,8 | 0,87 | 40,7 | 31 |
-| prophet_xgb | 1-7 | 29,5 | 33,0 | 0,295 | -19,5 | 12,0 | 14,8 | 6,7 | 1,00 | 25,0 | 7 |
-| prophet_xgb | 8-14 | 44,7 | 54,9 | 0,446 | -37,7 | 12,5 | 22,3 | 11,2 | 1,00 | 29,9 | 7 |
-| prophet_xgb | 15-30 | 63,1 | 91,9 | 0,630 | -30,5 | 12,5 | 31,6 | 19,6 | 0,76 | 51,6 | 17 |
-| seasonal_naive | all | 100,5 | 130,1 | 1,004 | +17,0 | 11,8 | 50,3 | 57,5 | 0,74 | 71,8 | 31 |
-| seasonal_naive | 1-7 | 79,9 | 104,0 | 0,797 | +18,4 | 11,9 | 39,9 | 54,4 | 0,86 | 56,4 | 7 |
-| seasonal_naive | 8-14 | 87,3 | 107,8 | 0,871 | +7,0 | 9,8 | 43,6 | 47,7 | 0,71 | 67,9 | 7 |
-| seasonal_naive | 15-30 | 114,5 | 147,0 | 1,143 | +20,5 | 12,6 | 57,3 | 62,9 | 0,71 | 79,8 | 17 |
+| baseline | all | 50,5 | 67,1 | 0,513 | +21,2 | 10,8 | 25,2 | 29,8 | 0,94 | 35,6 | 31 |
+| baseline | 1-7 | 30,4 | 36,6 | 0,309 | +12,1 | 10,1 | 15,2 | 16,7 | 1,00 | 20,3 | 7 |
+| baseline | 8-14 | 39,6 | 42,3 | 0,403 | +13,4 | 10,2 | 19,8 | 30,9 | 0,86 | 31,2 | 7 |
+| baseline | 15-30 | 63,2 | 83,3 | 0,642 | +28,1 | 11,2 | 31,6 | 34,7 | 0,94 | 43,7 | 17 |
+| climatology_dow | all | 37,4 | 59,6 | 0,380 | +7,3 | 10,8 | 18,7 | 12,5 | 0,81 | 27,8 | 31 |
+| climatology_dow | 1-7 | 17,5 | 20,1 | 0,178 | +4,3 | 9,7 | 8,7 | 8,9 | 1,00 | 9,9 | 7 |
+| climatology_dow | 8-14 | 25,3 | 38,7 | 0,257 | -7,1 | 9,9 | 12,7 | 9,3 | 0,86 | 19,6 | 7 |
+| climatology_dow | 15-30 | 50,6 | 75,5 | 0,514 | +14,4 | 11,6 | 25,3 | 15,4 | 0,71 | 38,6 | 17 |
+| moving_average_28d | all | 80,2 | 101,4 | 0,815 | +55,5 | 14,7 | 40,1 | 26,1 | 0,84 | 53,3 | 31 |
+| moving_average_28d | 1-7 | 58,2 | 80,7 | 0,592 | +48,0 | 14,4 | 29,1 | 23,7 | 0,86 | 39,0 | 7 |
+| moving_average_28d | 8-14 | 60,6 | 79,6 | 0,616 | +36,6 | 14,7 | 30,3 | 23,6 | 1,00 | 37,4 | 7 |
+| moving_average_28d | 15-30 | 97,3 | 116,0 | 0,989 | +66,3 | 14,7 | 48,6 | 28,2 | 0,76 | 65,7 | 17 |
+| prophet_xgb | all | 54,5 | 74,4 | 0,555 | +5,6 | 12,3 | 27,3 | 19,6 | 0,87 | 44,2 | 31 |
+| prophet_xgb | 1-7 | 37,3 | 41,8 | 0,379 | +7,9 | 11,1 | 18,6 | 13,9 | 1,00 | 31,3 | 7 |
+| prophet_xgb | 8-14 | 36,0 | 55,5 | 0,366 | +2,8 | 12,5 | 18,0 | 20,6 | 0,86 | 26,0 | 7 |
+| prophet_xgb | 15-30 | 69,3 | 90,0 | 0,705 | +5,8 | 12,7 | 34,6 | 21,4 | 0,82 | 57,0 | 17 |
+| seasonal_naive | all | 82,7 | 101,9 | 0,841 | +60,4 | 9,6 | 41,4 | 30,3 | 0,90 | 47,1 | 31 |
+| seasonal_naive | 1-7 | 59,4 | 72,9 | 0,604 | +56,9 | 9,5 | 29,7 | 32,9 | 1,00 | 32,2 | 7 |
+| seasonal_naive | 8-14 | 76,9 | 93,9 | 0,782 | +45,4 | 7,3 | 38,4 | 26,4 | 0,86 | 46,3 | 7 |
+| seasonal_naive | 15-30 | 94,7 | 114,6 | 0,963 | +68,0 | 10,6 | 47,4 | 30,8 | 0,88 | 53,6 | 17 |
 
 Testijaksolla ei ole nollapäiviä, joten sMAPE on tässä ikkunassa luettavissa.
 
 ### 5. Tilastollinen arvio
 
-Päävertailukohta tällä ikkunalla: **climatology_dow** (MAE 36,8). Vertailukohtien MAE: seasonal_naive 100,5, moving_average_28d 75,7, climatology_dow 36,8.
+Päävertailukohta tällä ikkunalla: **climatology_dow** (MAE 37,4). Vertailukohtien MAE: seasonal_naive 82,7, moving_average_28d 80,2, climatology_dow 37,4.
 
 | Malli | Keskiero d | 95 % väli | Verdikti | Taitopistemäärä | Taidon 95 % väli | MDE | MDE / vertailun MAE | DM | DM p (raaka) | DM p (Holm) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | +0,2 | -10,6 … +8,5 | ei havaittavaa eroa vertailukohtaan | -0,006 | -0,205 … 0,295 | 10,6 | 28,8 % | 0,04 | 0,967 | 0,967 |
-| prophet_xgb | +14,6 | -2,1 … +23,9 | ei havaittavaa eroa vertailukohtaan | -0,397 | -0,619 … 0,054 | 18,0 | 48,9 % | 1,71 | 0,096 | 0,192 |
+| baseline | +13,1 | +8,1 … +22,1 | huonompi kuin vertailukohta | -0,350 | -0,733 … -0,163 | 13,1 | 34,9 % | 2,80 | 0,015 | 0,061 |
+| prophet_xgb | +17,2 | +5,7 … +27,1 | huonompi kuin vertailukohta | -0,459 | -0,748 … -0,126 | 18,6 | 49,8 % | 2,68 | 0,037 | 0,087 |
 
 `d` on mallin ja vertailukohdan absoluuttisten päivävirheiden erotus; negatiivinen tarkoittaa että malli on lähempänä. Väli on liikkuvan lohkon bootstrapista (lohko 7 vrk), joka on tämän arvion ensisijainen menetelmä.
 
@@ -192,8 +192,8 @@ Päävertailukohta tällä ikkunalla: **climatology_dow** (MAE 36,8). Vertailuko
 
 | Malli | Peittävyys 80 % | Clopper-Pearson 95 % | Kalibrointi | Bias | Bias 95 % väli | Bias % toteumasta | Biasin verdikti |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | 0,97 (30/31) | 0,83 … 1,00 | liian leveä | -17,1 | -38,8 … +2,4 | -10,9 % | ei systemaattista harhaa |
-| prophet_xgb | 0,87 (27/31) | 0,70 … 0,96 | kalibroitu | -29,6 | -44,7 … -9,1 | -18,9 % | aliarvioi systemaattisesti |
+| baseline | 0,94 (29/31) | 0,79 … 0,99 | kalibroitu | +21,2 | +5,5 … +45,6 | +13,5 % | yliarvioi systemaattisesti |
+| prophet_xgb | 0,87 (27/31) | 0,70 … 0,96 | kalibroitu | +5,6 | -9,0 … +31,6 | +3,6 % | ei systemaattista harhaa |
 
 Kalibrointi on "kalibroitu", jos 0,80 on Clopper-Pearsonin eksaktin binomivälin sisällä. Bias on keskivirhe etumerkillä (ennuste miinus toteuma); jos sen väli ei sisällä nollaa, malli yli- tai aliarvioi systemaattisesti.
 
@@ -201,8 +201,8 @@ Kalibrointi on "kalibroitu", jos 0,80 on Clopper-Pearsonin eksaktin binomivälin
 
 | Malli | perfect MAE | operational MAE | climatology MAE | Sään tuoma parannus (climatology − perfect) | Osuus climatologyn MAE:sta |
 | --- | --- | --- | --- | --- | --- |
-| baseline | 37,0 | 37,0 | 39,2 | +2,2 | 5,5 % |
-| prophet_xgb | 52,7 | 51,4 | 49,6 | -3,1 | -6,2 % |
+| baseline | 53,8 | 50,5 | 52,5 | -1,3 | -2,5 % |
+| prophet_xgb | 57,8 | 54,5 | 46,9 | -10,9 | -23,2 % |
 
 `perfect` on yläraja: mihin malli pystyisi jos sää tiedettäisiin täydellisesti. `climatology` on alaraja: mihin se pystyy ilman sääennustetta. `operational` on realistisin arvio ja se olettaa hyvän sääennusteen. Sään tuoma parannus on `climatology`n MAE miinus `perfect`in MAE: **positiivinen luku tarkoittaa että sään tunteminen auttaa**, ja se on se osa mallin osumatarkkuudesta joka lepää sään tuntemisen varassa.
 
@@ -220,21 +220,21 @@ Kalibrointi on "kalibroitu", jos 0,80 on Clopper-Pearsonin eksaktin binomivälin
 
 | Päivä | Viikonpäivä | Toteuma | Ennuste | Virhe | Mahdollinen syy |
 | --- | --- | --- | --- | --- | --- |
-| 2026-08-15 | lauantai | 371 | 155 | -216 | runsas sade 8,7 mm; viikonloppu |
-| 2026-08-27 | torstai | 317 | 143 | -174 | malli sai klimatologiasään (horisontti 27 vrk) |
-| 2026-08-26 | keskiviikko | 21 | 173 | +152 | malli sai klimatologiasään (horisontti 26 vrk) |
-| 2026-08-13 | torstai | 284 | 190 | -94 | ei tunnistettua syytä, mahdollisesti tapahtuma jota malli ei tunne |
-| 2026-08-18 | tiistai | 155 | 214 | +59 | runsas sade 7,0 mm; malli sai klimatologiasään (horisontti 18 vrk) |
+| 2026-08-26 | keskiviikko | 21 | 210 | +189 | malli sai klimatologiasään (horisontti 26 vrk) |
+| 2026-08-19 | keskiviikko | 138 | 292 | +154 | runsas sade 8,3 mm; malli sai klimatologiasään (horisontti 19 vrk) |
+| 2026-08-15 | lauantai | 371 | 236 | -135 | runsas sade 8,7 mm; viikonloppu |
+| 2026-08-27 | torstai | 317 | 189 | -128 | malli sai klimatologiasään (horisontti 27 vrk) |
+| 2026-08-22 | lauantai | 135 | 208 | +73 | malli sai klimatologiasään (horisontti 22 vrk); viikonloppu |
 
 **prophet_xgb**
 
 | Päivä | Viikonpäivä | Toteuma | Ennuste | Virhe | Mahdollinen syy |
 | --- | --- | --- | --- | --- | --- |
-| 2026-08-15 | lauantai | 371 | 126 | -245 | runsas sade 8,7 mm; viikonloppu |
-| 2026-08-27 | torstai | 317 | 114 | -203 | malli sai klimatologiasään (horisontti 27 vrk) |
-| 2026-08-13 | torstai | 284 | 163 | -121 | ei tunnistettua syytä, mahdollisesti tapahtuma jota malli ei tunne |
-| 2026-08-26 | keskiviikko | 21 | 137 | +116 | malli sai klimatologiasään (horisontti 26 vrk) |
-| 2026-08-30 | sunnuntai | 143 | 61 | -82 | runsas sade 12,1 mm; malli sai klimatologiasään (horisontti 30 vrk); viikonloppu |
+| 2026-08-15 | lauantai | 371 | 172 | -199 | runsas sade 8,7 mm; viikonloppu |
+| 2026-08-27 | torstai | 317 | 146 | -171 | malli sai klimatologiasään (horisontti 27 vrk) |
+| 2026-08-16 | sunnuntai | 145 | 303 | +158 | runsas sade 35,2 mm; viikonloppu |
+| 2026-08-26 | keskiviikko | 21 | 162 | +141 | malli sai klimatologiasään (horisontti 26 vrk) |
+| 2026-08-10 | maanantai | 43 | 144 | +101 | runsas sade 15,9 mm |
 
 Tämä on raportin käytännöllisin osa: se kertoo mitä mallista puuttuu. Toistuva syy samassa sarakkeessa on suora ehdotus seuraavaksi piirteeksi.
 

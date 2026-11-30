@@ -400,7 +400,7 @@
         }
       ],
       "members": [],
-      "created_at": "2026-11-30T21:39:07Z"
+      "created_at": "2026-11-30T22:30:57Z"
     },
     {
       "run_id": "eval_v1_2026-04-30_2026-05-01_2026-05-31_baseline-prophet_xgb",
@@ -447,7 +447,7 @@
         }
       ],
       "members": [],
-      "created_at": "2026-11-30T21:39:07Z"
+      "created_at": "2026-11-30T22:30:57Z"
     },
     {
       "run_id": "eval_v1_2026-05-31_2026-06-01_2026-06-30_baseline-prophet_xgb",
@@ -494,7 +494,7 @@
         }
       ],
       "members": [],
-      "created_at": "2026-11-30T21:39:07Z"
+      "created_at": "2026-11-30T22:30:57Z"
     },
     {
       "run_id": "eval_v1_2026-06-30_2026-07-01_2026-07-31_baseline-prophet_xgb",
@@ -537,11 +537,11 @@
           "venue_id": 2,
           "model": "prophet_xgb",
           "reference": "climatology_dow",
-          "verdict": "worse"
+          "verdict": "no_difference"
         }
       ],
       "members": [],
-      "created_at": "2026-11-30T21:39:07Z"
+      "created_at": "2026-11-30T22:30:57Z"
     },
     {
       "run_id": "eval_v1_2026-07-31_2026-08-01_2026-08-31_baseline-prophet_xgb",
@@ -578,17 +578,17 @@
           "venue_id": 2,
           "model": "baseline",
           "reference": "climatology_dow",
-          "verdict": "no_difference"
+          "verdict": "worse"
         },
         {
           "venue_id": 2,
           "model": "prophet_xgb",
           "reference": "climatology_dow",
-          "verdict": "no_difference"
+          "verdict": "worse"
         }
       ],
       "members": [],
-      "created_at": "2026-11-30T21:39:07Z"
+      "created_at": "2026-11-30T22:30:57Z"
     },
     {
       "run_id": "eval_v1_2026-08-31_2026-09-01_2026-09-30_baseline-prophet_xgb",
@@ -635,7 +635,7 @@
         }
       ],
       "members": [],
-      "created_at": "2026-11-30T21:39:07Z"
+      "created_at": "2026-11-30T22:30:57Z"
     },
     {
       "run_id": "eval_v1_2026-09-30_2026-10-01_2026-10-31_baseline-prophet_xgb",
@@ -682,7 +682,7 @@
         }
       ],
       "members": [],
-      "created_at": "2026-11-30T21:39:07Z"
+      "created_at": "2026-11-30T22:30:57Z"
     },
     {
       "run_id": "eval_v1_2026-10-31_2026-11-01_2026-11-30_baseline-prophet_xgb",
@@ -719,17 +719,17 @@
           "venue_id": 2,
           "model": "baseline",
           "reference": "climatology_dow",
-          "verdict": "no_difference"
+          "verdict": "worse"
         },
         {
           "venue_id": 2,
           "model": "prophet_xgb",
           "reference": "climatology_dow",
-          "verdict": "no_difference"
+          "verdict": "worse"
         }
       ],
       "members": [],
-      "created_at": "2026-11-30T21:39:07Z"
+      "created_at": "2026-11-30T22:30:57Z"
     },
     {
       "run_id": "eval_v1_sweep_monthly_2026-04-01_2026-11-30_baseline-prophet_xgb",
@@ -819,13 +819,13 @@
           "venue_id": 1,
           "model": "prophet_xgb",
           "reference": "best-per-window",
-          "verdict": "worse"
+          "verdict": "no_difference"
         },
         {
           "venue_id": 2,
           "model": "baseline",
           "reference": "climatology_dow",
-          "verdict": "no_difference"
+          "verdict": "worse"
         },
         {
           "venue_id": 2,
@@ -844,7 +844,7 @@
         "eval_v1_2026-09-30_2026-10-01_2026-10-31_baseline-prophet_xgb",
         "eval_v1_2026-10-31_2026-11-01_2026-11-30_baseline-prophet_xgb"
       ],
-      "created_at": "2026-11-30T21:39:07Z"
+      "created_at": "2026-11-30T22:30:57Z"
     }
   ]
 }

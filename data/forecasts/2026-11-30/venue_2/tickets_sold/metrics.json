@@ -11,10 +11,10 @@
     "en": "tickets"
   },
   "series_source": "tickets_daily.tickets_sold",
-  "generated_at": "2026-11-30T21:29:34Z",
-  "trained_at": "2026-11-30T21:29:34Z",
+  "generated_at": "2026-11-30T22:28:59Z",
+  "trained_at": "2026-11-30T22:28:59Z",
   "origin_date": "2026-11-23",
-  "n_training_days": 314,
+  "n_training_days": 312,
   "training_window": [
     "2026-01-13",
     "2026-11-23"
@@ -40,27 +40,27 @@
   "metrics": {
     "baseline": {
       "1-7": {
-        "mae": 19.544,
-        "rmse": 33.514,
-        "smape": 55.856,
-        "bias": -5.611,
+        "mae": 19.272,
+        "rmse": 32.508,
+        "smape": 55.747,
+        "bias": -5.933,
         "coverage_80": 0.6905,
         "n": 84
       },
       "8-14": {
-        "mae": 19.574,
-        "rmse": 34.811,
-        "smape": 57.119,
-        "bias": -6.573,
-        "coverage_80": 0.6364,
+        "mae": 20.19,
+        "rmse": 35.038,
+        "smape": 60.161,
+        "bias": -6.303,
+        "coverage_80": 0.6494,
         "n": 77
       },
       "15-30": {
-        "mae": 20.333,
-        "rmse": 35.471,
-        "smape": 59.906,
-        "bias": -2.487,
-        "coverage_80": 0.698,
+        "mae": 19.699,
+        "rmse": 34.991,
+        "smape": 57.18,
+        "bias": -1.826,
+        "coverage_80": 0.6846,
         "n": 149
       }
     },
@@ -92,27 +92,27 @@
     },
     "prophet_xgb": {
       "1-7": {
-        "mae": 17.533,
-        "rmse": 31.095,
-        "smape": 54.811,
-        "bias": -2.473,
+        "mae": 17.382,
+        "rmse": 30.907,
+        "smape": 53.797,
+        "bias": -2.081,
         "coverage_80": 0.8095,
         "n": 84
       },
       "8-14": {
-        "mae": 20.154,
-        "rmse": 35.893,
-        "smape": 62.928,
-        "bias": -5.147,
-        "coverage_80": 0.7922,
+        "mae": 19.8,
+        "rmse": 35.457,
+        "smape": 61.878,
+        "bias": -4.809,
+        "coverage_80": 0.7532,
         "n": 77
       },
       "15-30": {
-        "mae": 19.984,
-        "rmse": 35.744,
-        "smape": 63.325,
-        "bias": -7.29,
-        "coverage_80": 0.8054,
+        "mae": 19.325,
+        "rmse": 35.278,
+        "smape": 60.796,
+        "bias": -5.48,
+        "coverage_80": 0.7987,
         "n": 149
       }
     },
@@ -147,41 +147,41 @@
     "baseline": {
       "1-7": {
         "beats_seasonal_naive": true,
-        "mae_ratio_vs_seasonal_naive": 0.877,
+        "mae_ratio_vs_seasonal_naive": 0.8648,
         "beats_moving_average_28d": true,
-        "mae_ratio_vs_moving_average_28d": 0.8542
+        "mae_ratio_vs_moving_average_28d": 0.8423
       },
       "8-14": {
         "beats_seasonal_naive": true,
-        "mae_ratio_vs_seasonal_naive": 0.8819,
+        "mae_ratio_vs_seasonal_naive": 0.9097,
         "beats_moving_average_28d": true,
-        "mae_ratio_vs_moving_average_28d": 0.8271
+        "mae_ratio_vs_moving_average_28d": 0.8532
       },
       "15-30": {
         "beats_seasonal_naive": true,
-        "mae_ratio_vs_seasonal_naive": 0.8544,
+        "mae_ratio_vs_seasonal_naive": 0.8277,
         "beats_moving_average_28d": true,
-        "mae_ratio_vs_moving_average_28d": 0.8433
+        "mae_ratio_vs_moving_average_28d": 0.817
       }
     },
     "prophet_xgb": {
       "1-7": {
         "beats_seasonal_naive": true,
-        "mae_ratio_vs_seasonal_naive": 0.7867,
+        "mae_ratio_vs_seasonal_naive": 0.78,
         "beats_moving_average_28d": true,
-        "mae_ratio_vs_moving_average_28d": 0.7663
+        "mae_ratio_vs_moving_average_28d": 0.7597
       },
       "8-14": {
         "beats_seasonal_naive": true,
-        "mae_ratio_vs_seasonal_naive": 0.908,
+        "mae_ratio_vs_seasonal_naive": 0.8921,
         "beats_moving_average_28d": true,
-        "mae_ratio_vs_moving_average_28d": 0.8516
+        "mae_ratio_vs_moving_average_28d": 0.8367
       },
       "15-30": {
         "beats_seasonal_naive": true,
-        "mae_ratio_vs_seasonal_naive": 0.8397,
+        "mae_ratio_vs_seasonal_naive": 0.812,
         "beats_moving_average_28d": true,
-        "mae_ratio_vs_moving_average_28d": 0.8288
+        "mae_ratio_vs_moving_average_28d": 0.8015
       }
     }
   },
@@ -190,23 +190,23 @@
     "baseline": [
       {
         "bucket": "1-7",
-        "q10": 0.3156,
-        "q90": 2.0241,
-        "n": 75,
+        "q10": 0.3658,
+        "q90": 2.1108,
+        "n": 73,
         "is_default": false
       },
       {
         "bucket": "8-14",
-        "q10": 0.3402,
-        "q90": 2.4651,
-        "n": 67,
+        "q10": 0.2756,
+        "q90": 2.5735,
+        "n": 68,
         "is_default": false
       },
       {
         "bucket": "15-30",
-        "q10": 0.2133,
-        "q90": 2.1427,
-        "n": 134,
+        "q10": 0.2835,
+        "q90": 2.0312,
+        "n": 130,
         "is_default": false
       }
     ],
@@ -236,23 +236,23 @@
     "prophet_xgb": [
       {
         "bucket": "1-7",
-        "q10": 0.3505,
-        "q90": 1.8841,
+        "q10": 0.3471,
+        "q90": 1.9153,
         "n": 73,
         "is_default": false
       },
       {
         "bucket": "8-14",
-        "q10": 0.3193,
-        "q90": 2.8114,
+        "q10": 0.3281,
+        "q90": 3.1115,
         "n": 67,
         "is_default": false
       },
       {
         "bucket": "15-30",
-        "q10": 0.2983,
-        "q90": 2.9355,
-        "n": 130,
+        "q10": 0.2547,
+        "q90": 2.6243,
+        "n": 131,
         "is_default": false
       }
     ],
@@ -335,6 +335,10 @@
     {
       "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
       "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
+    },
+    {
+      "fi": "Viimeisin havaittu päivä on 2026-11-23, 8 päivää ennen tätä ajoa. Ennuste lähtee vanhentuneesta datasta.",
+      "en": "The last observed day is 2026-11-23, 8 days before this run. The forecast starts from stale data."
     }
   ]
 }
