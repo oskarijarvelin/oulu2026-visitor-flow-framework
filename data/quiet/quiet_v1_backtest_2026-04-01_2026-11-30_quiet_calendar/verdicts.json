@@ -1,0 +1,135 @@
+{
+  "schema_version": "v1",
+  "kind": "backtest",
+  "run_id": "quiet_v1_backtest_2026-04-01_2026-11-30_quiet_calendar",
+  "pooled": [
+    {
+      "venue_id": 1,
+      "venue_name": "Pekuri",
+      "model": "quiet_calendar",
+      "n_windows": 8,
+      "n_days": 237,
+      "benefit": 0.088,
+      "benefit_ci_low": 0.02,
+      "benefit_ci_high": 0.171,
+      "benefit_mde": 0.118,
+      "verdict": "useful",
+      "realized_ratio": 0.912,
+      "oracle_ratio": 0.583,
+      "capture": 0.212,
+      "hit_rate": 0.355,
+      "chance_rate": 0.211,
+      "hit_gap_ci_low": 0.083,
+      "hit_gap_ci_high": 0.204,
+      "hit_verdict": "better_than_chance",
+      "spearman": 0.38,
+      "top1_ratio": 0.771,
+      "windows_favouring": 4,
+      "windows_opposing": 4,
+      "calibration": [
+        {
+          "bucket": "0.00-0.10",
+          "n": 51,
+          "predicted": 0.033,
+          "observed": 0.157
+        },
+        {
+          "bucket": "0.10-0.25",
+          "n": 107,
+          "predicted": 0.167,
+          "observed": 0.15
+        },
+        {
+          "bucket": "0.25-0.50",
+          "n": 76,
+          "predicted": 0.38,
+          "observed": 0.329
+        },
+        {
+          "bucket": "0.50-0.75",
+          "n": 3,
+          "predicted": 0.519,
+          "observed": 0.333
+        },
+        {
+          "bucket": "0.75-0.90",
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "bucket": "0.90-1.00",
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ],
+      "resampling_unit": "window"
+    },
+    {
+      "venue_id": 2,
+      "venue_name": "Kaupungintalo",
+      "model": "quiet_calendar",
+      "n_windows": 8,
+      "n_days": 204,
+      "benefit": 0.052,
+      "benefit_ci_low": -0.092,
+      "benefit_ci_high": 0.199,
+      "benefit_mde": 0.225,
+      "verdict": "no_detectable_benefit",
+      "realized_ratio": 0.948,
+      "oracle_ratio": 0.561,
+      "capture": 0.119,
+      "hit_rate": 0.333,
+      "chance_rate": 0.221,
+      "hit_gap_ci_low": 0.022,
+      "hit_gap_ci_high": 0.2,
+      "hit_verdict": "better_than_chance",
+      "spearman": 0.164,
+      "top1_ratio": 0.853,
+      "windows_favouring": 5,
+      "windows_opposing": 3,
+      "calibration": [
+        {
+          "bucket": "0.00-0.10",
+          "n": 3,
+          "predicted": 0.086,
+          "observed": 0.333
+        },
+        {
+          "bucket": "0.10-0.25",
+          "n": 163,
+          "predicted": 0.188,
+          "observed": 0.19
+        },
+        {
+          "bucket": "0.25-0.50",
+          "n": 37,
+          "predicted": 0.362,
+          "observed": 0.351
+        },
+        {
+          "bucket": "0.50-0.75",
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "bucket": "0.75-0.90",
+          "n": 1,
+          "predicted": 0.775,
+          "observed": 0.0
+        },
+        {
+          "bucket": "0.90-1.00",
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ],
+      "resampling_unit": "window"
+    }
+  ],
+  "summary_fi": "- Pekuri (1) / `quiet_calendar`: valitut päivät olivat 9 % mediaanipäivää hiljaisempia (95 % väli 2 % … 17 %, 8 ikkunaa), hyöty on todennettu; osuvuus 36 % kun satunnaisvalinta antaisi 21 %.\n- Kaupungintalo (2) / `quiet_calendar`: valitut päivät olivat 5 % mediaanipäivää hiljaisempia (95 % väli -9 % … 20 %, 8 ikkunaa), hyötyä ei ole todennettu; osuvuus 33 % kun satunnaisvalinta antaisi 22 %.",
+  "summary_en": "- Pekuri (1) / `quiet_calendar`: the chosen days were 9 % quieter than the median day (95 % interval 2 % … 17 %, 8 windows), the benefit is verified; the hit rate is 36 % where a random choice would give 21 %.\n- Kaupungintalo (2) / `quiet_calendar`: the chosen days were 5 % quieter than the median day (95 % interval -9 % … 20 %, 8 windows), the benefit is not verified; the hit rate is 33 % where a random choice would give 22 %."
+}

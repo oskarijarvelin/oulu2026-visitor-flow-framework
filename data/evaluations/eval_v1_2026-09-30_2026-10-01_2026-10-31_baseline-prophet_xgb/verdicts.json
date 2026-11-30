@@ -1,0 +1,313 @@
+{
+  "kind": "window",
+  "schema_version": "v1",
+  "run_id": "eval_v1_2026-09-30_2026-10-01_2026-10-31_baseline-prophet_xgb",
+  "window": {
+    "origin": "2026-09-30",
+    "test_start": "2026-10-01",
+    "test_end": "2026-10-31",
+    "horizon_days": 31,
+    "train_window": "all"
+  },
+  "primary_weather_mode": "operational",
+  "reference_rule": "best",
+  "family_size": 4,
+  "summary_fi": "Ikkuna 2026-10-01–2026-10-31 (31 vrk), koulutus päättyy 2026-09-30, koulutusikkuna all, sään tila operational. Venue 1 (Pekuri): malli baseline teki keskimäärin 100,9 kävijän päivävirheen, päävertailukohta climatology_dow 112,0. Eroa ei havaittu: -11,1 kävijää päivässä (95 % väli -20,9…+15,5). Tämä otos (31 päivää) olisi erottanut vasta 39,7 kävijän eron, eli 35,4 % vertailukohdan MAE:sta; \"ei eroa\" ei siis tarkoita samanveroisuutta. Jakson kokonaismäärä: ennuste 12 493, toteuma 12 198, ero +2,4 %, 80 % väli 11 319–18 665. Venue 1 (Pekuri): malli prophet_xgb teki keskimäärin 149,7 kävijän päivävirheen, päävertailukohta climatology_dow 112,0. Malli häviää vertailukohdalle tilastollisesti: ero +37,7 kävijää päivässä (95 % väli +2,9…+100,0). Yksinkertainen sääntö climatology_dow on tällä ikkunalla parempi kuin malli. Tämä otos (31 päivää) olisi erottanut vasta 46,9 kävijän eron, eli 41,9 % vertailukohdan MAE:sta. Jakson kokonaismäärä: ennuste 16 245, toteuma 12 198, ero +33,2 %, 80 % väli 13 196–21 232. Venue 2 (Kaupungintalo): malli baseline teki keskimäärin 42,1 kävijän päivävirheen, päävertailukohta climatology_dow 55,5. Eroa ei havaittu: -13,3 kävijää päivässä (95 % väli -26,7…+1,9). Tämä otos (31 päivää) olisi erottanut vasta 16,6 kävijän eron, eli 29,9 % vertailukohdan MAE:sta; \"ei eroa\" ei siis tarkoita samanveroisuutta. Jakson kokonaismäärä: ennuste 4 279, toteuma 3 840, ero +11,4 %, 80 % väli 4 005–17 466. Venue 2 (Kaupungintalo): malli prophet_xgb teki keskimäärin 41,8 kävijän päivävirheen, päävertailukohta climatology_dow 55,5. Eroa ei havaittu: -13,7 kävijää päivässä (95 % väli -31,3…+5,9). Tämä otos (31 päivää) olisi erottanut vasta 24,5 kävijän eron, eli 44,1 % vertailukohdan MAE:sta; \"ei eroa\" ei siis tarkoita samanveroisuutta. Jakson kokonaismäärä: ennuste 3 056, toteuma 3 840, ero -20,4 %, 80 % väli 2 981–6 661. Yhden ikkunan tulos on kuvaileva, ei todistava: varsinainen näyttö syntyy usean ikkunan koosteesta.",
+  "summary_en": "Window 2026-10-01–2026-10-31 (31 days), training ends 2026-09-30, training window all, weather mode operational. Venue 1 (Pekuri): the model baseline made a mean daily error of 100.9 visitors, the main reference climatology_dow 112.0. No difference was detected: -11.1 visitors per day (95 % interval -20.9…+15.5). This sample (31 days) would only have resolved a difference of 39.7 visitors, i.e. 35.4 % of the reference's MAE; \"no difference\" therefore does not mean equivalence. The total for the period: forecast 12,493, actual 12,198, difference +2.4 %, 80 % interval 11,319–18,665. Venue 1 (Pekuri): the model prophet_xgb made a mean daily error of 149.7 visitors, the main reference climatology_dow 112.0. The model loses to the reference statistically: a difference of +37.7 visitors per day (95 % interval +2.9…+100.0). The simple rule climatology_dow is better than the model on this window. This sample (31 days) would only have resolved a difference of 46.9 visitors, i.e. 41.9 % of the reference's MAE. The total for the period: forecast 16,245, actual 12,198, difference +33.2 %, 80 % interval 13,196–21,232. Venue 2 (Kaupungintalo): the model baseline made a mean daily error of 42.1 visitors, the main reference climatology_dow 55.5. No difference was detected: -13.3 visitors per day (95 % interval -26.7…+1.9). This sample (31 days) would only have resolved a difference of 16.6 visitors, i.e. 29.9 % of the reference's MAE; \"no difference\" therefore does not mean equivalence. The total for the period: forecast 4,279, actual 3,840, difference +11.4 %, 80 % interval 4,005–17,466. Venue 2 (Kaupungintalo): the model prophet_xgb made a mean daily error of 41.8 visitors, the main reference climatology_dow 55.5. No difference was detected: -13.7 visitors per day (95 % interval -31.3…+5.9). This sample (31 days) would only have resolved a difference of 24.5 visitors, i.e. 44.1 % of the reference's MAE; \"no difference\" therefore does not mean equivalence. The total for the period: forecast 3,056, actual 3,840, difference -20.4 %, 80 % interval 2,981–6,661. A single window's result is descriptive, not probative: the actual evidence comes from pooling several windows.",
+  "venues": [
+    {
+      "venue_id": 1,
+      "venue_name": "Pekuri",
+      "reference": "climatology_dow",
+      "baseline_mae": {
+        "seasonal_naive": 113.355,
+        "moving_average_28d": 133.953,
+        "climatology_dow": 112.036
+      },
+      "family_size": 4,
+      "models": [
+        {
+          "model": "baseline",
+          "comparison": {
+            "model": "baseline",
+            "reference": "climatology_dow",
+            "n": 31,
+            "mean_difference": -11.109,
+            "ci_low": -20.939,
+            "ci_high": 15.456,
+            "verdict": "no_difference",
+            "model_mae": 100.927,
+            "reference_mae": 112.036,
+            "skill_score": 0.0992,
+            "skill_ci_low": -0.1565,
+            "skill_ci_high": 0.1761,
+            "mde": 39.659,
+            "mde_pct": 35.4,
+            "dm_statistic": -0.809,
+            "dm_p_value": 0.5114,
+            "dm_lag": 5,
+            "dm_note": "Secondary. The days of one origin share a training set and a month of weather, so they are not independent observations."
+          },
+          "raw_p_value": 0.5114,
+          "holm_p_value": 0.8472,
+          "bias": {
+            "mean_error": 9.51,
+            "ci_low": -44.001,
+            "ci_high": 65.462,
+            "verdict": "unbiased",
+            "mean_actual": 393.484,
+            "pct_of_actual": 2.42
+          },
+          "calibration": {
+            "covered": 30,
+            "n": 31,
+            "coverage": 0.9677,
+            "ci_low": 0.833,
+            "ci_high": 0.9992,
+            "target": 0.8,
+            "verdict": "too_wide"
+          },
+          "total": {
+            "model": "baseline",
+            "weather_mode": "operational",
+            "predicted": 12492.8,
+            "actual": 12198.0,
+            "difference": 294.8,
+            "difference_pct": 2.42,
+            "p10": 11319.2,
+            "p90": 18665.2,
+            "covers_actual": true,
+            "summed_daily_p10": 6974.0,
+            "summed_daily_p90": 26170.8,
+            "interval_method": "block_bootstrap_of_training_window_relative_errors",
+            "n_ratio_samples": 372,
+            "is_thin": false,
+            "median_ratio": 1.02,
+            "is_drifted": false
+          },
+          "weather_sensitivity": {
+            "perfect": 110.02487872706823,
+            "operational": 100.92679788488641,
+            "climatology": 108.63840664831194,
+            "gap": -1.3864720787562845,
+            "gap_pct": -1.276226448390964
+          }
+        },
+        {
+          "model": "prophet_xgb",
+          "comparison": {
+            "model": "prophet_xgb",
+            "reference": "climatology_dow",
+            "n": 31,
+            "mean_difference": 37.679,
+            "ci_low": 2.866,
+            "ci_high": 99.994,
+            "verdict": "worse",
+            "model_mae": 149.715,
+            "reference_mae": 112.036,
+            "skill_score": -0.3363,
+            "skill_ci_low": -0.9232,
+            "skill_ci_high": -0.0273,
+            "mde": 46.937,
+            "mde_pct": 41.89,
+            "dm_statistic": 1.307,
+            "dm_p_value": 0.2718,
+            "dm_lag": 5,
+            "dm_note": "Secondary. The days of one origin share a training set and a month of weather, so they are not independent observations."
+          },
+          "raw_p_value": 0.2718,
+          "holm_p_value": 0.8472,
+          "bias": {
+            "mean_error": 130.537,
+            "ci_low": 76.953,
+            "ci_high": 207.259,
+            "verdict": "over_forecast",
+            "mean_actual": 393.484,
+            "pct_of_actual": 33.17
+          },
+          "calibration": {
+            "covered": 27,
+            "n": 31,
+            "coverage": 0.871,
+            "ci_low": 0.7017,
+            "ci_high": 0.9637,
+            "target": 0.8,
+            "verdict": "calibrated"
+          },
+          "total": {
+            "model": "prophet_xgb",
+            "weather_mode": "operational",
+            "predicted": 16244.6,
+            "actual": 12198.0,
+            "difference": 4046.6,
+            "difference_pct": 33.17,
+            "p10": 13196.2,
+            "p90": 21232.1,
+            "covers_actual": false,
+            "summed_daily_p10": 8244.7,
+            "summed_daily_p90": 28849.5,
+            "interval_method": "block_bootstrap_of_training_window_relative_errors",
+            "n_ratio_samples": 372,
+            "is_thin": false,
+            "median_ratio": 0.872,
+            "is_drifted": false
+          },
+          "weather_sensitivity": {
+            "perfect": 151.1622352843164,
+            "operational": 149.71461815880636,
+            "climatology": 156.4955110232591,
+            "gap": 5.333275738942689,
+            "gap_pct": 3.4079416745378928
+          }
+        }
+      ]
+    },
+    {
+      "venue_id": 2,
+      "venue_name": "Kaupungintalo",
+      "reference": "climatology_dow",
+      "baseline_mae": {
+        "seasonal_naive": 71.0,
+        "moving_average_28d": 62.533,
+        "climatology_dow": 55.483
+      },
+      "family_size": 4,
+      "models": [
+        {
+          "model": "baseline",
+          "comparison": {
+            "model": "baseline",
+            "reference": "climatology_dow",
+            "n": 31,
+            "mean_difference": -13.335,
+            "ci_low": -26.698,
+            "ci_high": 1.942,
+            "verdict": "no_difference",
+            "model_mae": 42.148,
+            "reference_mae": 55.483,
+            "skill_score": 0.2403,
+            "skill_ci_low": -0.0444,
+            "skill_ci_high": 0.468,
+            "mde": 16.578,
+            "mde_pct": 29.88,
+            "dm_statistic": -1.547,
+            "dm_p_value": 0.2118,
+            "dm_lag": 5,
+            "dm_note": "Secondary. The days of one origin share a training set and a month of weather, so they are not independent observations."
+          },
+          "raw_p_value": 0.2118,
+          "holm_p_value": 0.8472,
+          "bias": {
+            "mean_error": 14.147,
+            "ci_low": -9.212,
+            "ci_high": 35.651,
+            "verdict": "unbiased",
+            "mean_actual": 123.871,
+            "pct_of_actual": 11.42
+          },
+          "calibration": {
+            "covered": 29,
+            "n": 31,
+            "coverage": 0.9355,
+            "ci_low": 0.7858,
+            "ci_high": 0.9921,
+            "target": 0.8,
+            "verdict": "calibrated"
+          },
+          "total": {
+            "model": "baseline",
+            "weather_mode": "operational",
+            "predicted": 4278.6,
+            "actual": 3840.0,
+            "difference": 438.6,
+            "difference_pct": 11.42,
+            "p10": 4005.4,
+            "p90": 17466.0,
+            "covers_actual": false,
+            "summed_daily_p10": 2010.6,
+            "summed_daily_p90": 10357.6,
+            "interval_method": "block_bootstrap_of_training_window_relative_errors",
+            "n_ratio_samples": 372,
+            "is_thin": false,
+            "median_ratio": 0.982,
+            "is_drifted": false
+          },
+          "weather_sensitivity": {
+            "perfect": 41.294919317241344,
+            "operational": 42.14802060042325,
+            "climatology": 43.90453217960795,
+            "gap": 2.6096128623666033,
+            "gap_pct": 5.943834799767376
+          }
+        },
+        {
+          "model": "prophet_xgb",
+          "comparison": {
+            "model": "prophet_xgb",
+            "reference": "climatology_dow",
+            "n": 31,
+            "mean_difference": -13.732,
+            "ci_low": -31.339,
+            "ci_high": 5.883,
+            "verdict": "no_difference",
+            "model_mae": 41.751,
+            "reference_mae": 55.483,
+            "skill_score": 0.2475,
+            "skill_ci_low": -0.1433,
+            "skill_ci_high": 0.4682,
+            "mde": 24.455,
+            "mde_pct": 44.08,
+            "dm_statistic": -1.164,
+            "dm_p_value": 0.2673,
+            "dm_lag": 5,
+            "dm_note": "Secondary. The days of one origin share a training set and a month of weather, so they are not independent observations."
+          },
+          "raw_p_value": 0.2673,
+          "holm_p_value": 0.8472,
+          "bias": {
+            "mean_error": -25.277,
+            "ci_low": -40.017,
+            "ci_high": -12.065,
+            "verdict": "under_forecast",
+            "mean_actual": 123.871,
+            "pct_of_actual": -20.41
+          },
+          "calibration": {
+            "covered": 24,
+            "n": 31,
+            "coverage": 0.7742,
+            "ci_low": 0.589,
+            "ci_high": 0.9041,
+            "target": 0.8,
+            "verdict": "calibrated"
+          },
+          "total": {
+            "model": "prophet_xgb",
+            "weather_mode": "operational",
+            "predicted": 3056.4,
+            "actual": 3840.0,
+            "difference": -783.6,
+            "difference_pct": -20.41,
+            "p10": 2980.6,
+            "p90": 6660.8,
+            "covers_actual": true,
+            "summed_daily_p10": 1116.3,
+            "summed_daily_p90": 7571.4,
+            "interval_method": "block_bootstrap_of_training_window_relative_errors",
+            "n_ratio_samples": 341,
+            "is_thin": false,
+            "median_ratio": 1.102,
+            "is_drifted": false
+          },
+          "weather_sensitivity": {
+            "perfect": 43.52128115353857,
+            "operational": 41.75147897633746,
+            "climatology": 47.65233954906733,
+            "gap": 4.131058395528761,
+            "gap_pct": 8.669161754954413
+          }
+        }
+      ]
+    }
+  ]
+}

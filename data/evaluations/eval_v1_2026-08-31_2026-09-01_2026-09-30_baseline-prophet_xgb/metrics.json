@@ -1,0 +1,3508 @@
+{
+  "kind": "window",
+  "schema_version": "v1",
+  "run_id": "eval_v1_2026-08-31_2026-09-01_2026-09-30_baseline-prophet_xgb",
+  "window": {
+    "origin": "2026-08-31",
+    "test_start": "2026-09-01",
+    "test_end": "2026-09-30",
+    "horizon_days": 30,
+    "train_window": "all"
+  },
+  "venues": [
+    {
+      "venue_id": 1,
+      "venue_name": "Pekuri",
+      "diagnostics": {
+        "venue_id": 1,
+        "venue_name": "Pekuri",
+        "training_start": "2026-01-01",
+        "training_days": 243,
+        "training_zero_days": 21,
+        "leading_zero_days": 21,
+        "mase_denominator": 168.2161,
+        "nested_origins": 12,
+        "missing_test_days": [],
+        "weather_days": {
+          "perfect": {
+            "observed": 30,
+            "climatology": 0
+          },
+          "operational": {
+            "observed": 16,
+            "climatology": 14
+          },
+          "climatology": {
+            "observed": 0,
+            "climatology": 30
+          }
+        },
+        "default_bands": []
+      },
+      "reference": "climatology_dow",
+      "scores": [
+        {
+          "model": "baseline",
+          "weather_mode": "climatology",
+          "bucket": "all",
+          "n": 30,
+          "mae": 172.101,
+          "rmse": 272.552,
+          "mase": 1.023,
+          "bias": -122.807,
+          "bias_pct": -25.519,
+          "pinball": {
+            "q10": 28.645,
+            "q50": 86.051,
+            "q90": 52.711
+          },
+          "coverage_80": 0.8,
+          "smape": 33.742,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "climatology",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 35.236,
+          "rmse": 52.67,
+          "mase": 0.209,
+          "bias": 25.871,
+          "bias_pct": 8.147,
+          "pinball": {
+            "q10": 11.322,
+            "q50": 17.618,
+            "q90": 24.689
+          },
+          "coverage_80": 1.0,
+          "smape": 12.938,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "climatology",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 122.146,
+          "rmse": 169.793,
+          "mase": 0.726,
+          "bias": -66.668,
+          "bias_pct": -16.198,
+          "pinball": {
+            "q10": 19.931,
+            "q50": 61.073,
+            "q90": 34.463
+          },
+          "coverage_80": 0.7143,
+          "smape": 29.663,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "climatology",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 253.835,
+          "rmse": 354.199,
+          "mase": 1.509,
+          "bias": -212.414,
+          "bias_pct": -36.415,
+          "pinball": {
+            "q10": 40.035,
+            "q50": 126.918,
+            "q90": 72.954
+          },
+          "coverage_80": 0.75,
+          "smape": 44.628,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "climatology",
+          "bucket": "all",
+          "n": 30,
+          "mae": 185.263,
+          "rmse": 260.193,
+          "mase": 1.101,
+          "bias": -28.263,
+          "bias_pct": -5.873,
+          "pinball": {
+            "q10": 29.116,
+            "q50": 92.631,
+            "q90": 61.871
+          },
+          "coverage_80": 0.6333,
+          "smape": 36.5,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "climatology",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 136.367,
+          "rmse": 149.302,
+          "mase": 0.811,
+          "bias": 136.367,
+          "bias_pct": 42.94,
+          "pinball": {
+            "q10": 13.841,
+            "q50": 68.183,
+            "q90": 43.811
+          },
+          "coverage_80": 0.5714,
+          "smape": 36.718,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "climatology",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 161.594,
+          "rmse": 180.723,
+          "mase": 0.961,
+          "bias": 42.367,
+          "bias_pct": 10.294,
+          "pinball": {
+            "q10": 28.919,
+            "q50": 80.797,
+            "q90": 37.461
+          },
+          "coverage_80": 0.5714,
+          "smape": 36.254,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "climatology",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 217.01,
+          "rmse": 320.775,
+          "mase": 1.29,
+          "bias": -131.188,
+          "bias_pct": -22.49,
+          "pinball": {
+            "q10": 35.886,
+            "q50": 108.505,
+            "q90": 80.451
+          },
+          "coverage_80": 0.6875,
+          "smape": 36.511,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "climatology",
+          "bucket": "all",
+          "n": 30,
+          "mae": 189.01,
+          "rmse": 259.529,
+          "mase": 1.124,
+          "bias": -43.019,
+          "bias_pct": -8.939,
+          "pinball": {
+            "q10": 28.256,
+            "q50": 94.505,
+            "q90": 59.772
+          },
+          "coverage_80": 0.7333,
+          "smape": 38.331,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "climatology",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 120.643,
+          "rmse": 144.812,
+          "mase": 0.717,
+          "bias": 120.643,
+          "bias_pct": 37.989,
+          "pinball": {
+            "q10": 19.524,
+            "q50": 60.321,
+            "q90": 35.559
+          },
+          "coverage_80": 0.7143,
+          "smape": 34.705,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "climatology",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 137.092,
+          "rmse": 150.801,
+          "mase": 0.815,
+          "bias": 26.643,
+          "bias_pct": 6.473,
+          "pinball": {
+            "q10": 15.743,
+            "q50": 68.546,
+            "q90": 31.442
+          },
+          "coverage_80": 0.8571,
+          "smape": 32.768,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "climatology",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 241.634,
+          "rmse": 327.364,
+          "mase": 1.436,
+          "bias": -145.098,
+          "bias_pct": -24.875,
+          "pinball": {
+            "q10": 37.552,
+            "q50": 120.817,
+            "q90": 82.76
+          },
+          "coverage_80": 0.6875,
+          "smape": 42.351,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "climatology",
+          "bucket": "all",
+          "n": 30,
+          "mae": 182.116,
+          "rmse": 264.266,
+          "mase": 1.083,
+          "bias": -57.707,
+          "bias_pct": -11.992,
+          "pinball": {
+            "q10": 27.262,
+            "q50": 91.058,
+            "q90": 60.753
+          },
+          "coverage_80": 0.8333,
+          "smape": 35.767,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "climatology",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 92.882,
+          "rmse": 101.478,
+          "mase": 0.552,
+          "bias": 92.882,
+          "bias_pct": 29.247,
+          "pinball": {
+            "q10": 8.414,
+            "q50": 46.441,
+            "q90": 55.942
+          },
+          "coverage_80": 0.8571,
+          "smape": 26.124,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "climatology",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 162.56,
+          "rmse": 177.934,
+          "mase": 0.966,
+          "bias": 16.985,
+          "bias_pct": 4.127,
+          "pinball": {
+            "q10": 16.248,
+            "q50": 81.28,
+            "q90": 65.727
+          },
+          "coverage_80": 0.8571,
+          "smape": 37.703,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "climatology",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 229.711,
+          "rmse": 335.54,
+          "mase": 1.366,
+          "bias": -156.268,
+          "bias_pct": -26.79,
+          "pinball": {
+            "q10": 40.327,
+            "q50": 114.856,
+            "q90": 60.682
+          },
+          "coverage_80": 0.8125,
+          "smape": 39.139,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "climatology",
+          "bucket": "all",
+          "n": 30,
+          "mae": 192.1,
+          "rmse": 290.936,
+          "mase": 1.142,
+          "bias": -126.567,
+          "bias_pct": -26.3,
+          "pinball": {
+            "q10": 30.842,
+            "q50": 96.05,
+            "q90": 72.055
+          },
+          "coverage_80": 0.8,
+          "smape": 38.865,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "climatology",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 62.286,
+          "rmse": 76.636,
+          "mase": 0.37,
+          "bias": 34.857,
+          "bias_pct": 10.976,
+          "pinball": {
+            "q10": 12.364,
+            "q50": 31.143,
+            "q90": 35.472
+          },
+          "coverage_80": 1.0,
+          "smape": 20.918,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "climatology",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 110.286,
+          "rmse": 162.49,
+          "mase": 0.656,
+          "bias": -59.143,
+          "bias_pct": -14.37,
+          "pinball": {
+            "q10": 22.769,
+            "q50": 55.143,
+            "q90": 27.516
+          },
+          "coverage_80": 1.0,
+          "smape": 24.639,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "climatology",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 284.688,
+          "rmse": 380.246,
+          "mase": 1.692,
+          "bias": -226.688,
+          "bias_pct": -38.862,
+          "pinball": {
+            "q10": 42.459,
+            "q50": 142.344,
+            "q90": 107.546
+          },
+          "coverage_80": 0.625,
+          "smape": 52.941,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "operational",
+          "bucket": "all",
+          "n": 30,
+          "mae": 170.397,
+          "rmse": 272.258,
+          "mase": 1.013,
+          "bias": -128.836,
+          "bias_pct": -26.772,
+          "pinball": {
+            "q10": 28.056,
+            "q50": 85.199,
+            "q90": 53.22
+          },
+          "coverage_80": 0.8667,
+          "smape": 33.292,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "operational",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 45.005,
+          "rmse": 60.331,
+          "mase": 0.268,
+          "bias": 37.389,
+          "bias_pct": 11.773,
+          "pinball": {
+            "q10": 10.814,
+            "q50": 22.502,
+            "q90": 22.078
+          },
+          "coverage_80": 1.0,
+          "smape": 15.788,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "operational",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 118.884,
+          "rmse": 177.096,
+          "mase": 0.707,
+          "bias": -98.841,
+          "bias_pct": -24.016,
+          "pinball": {
+            "q10": 19.892,
+            "q50": 59.442,
+            "q90": 39.125
+          },
+          "coverage_80": 0.8571,
+          "smape": 28.461,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "operational",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 247.793,
+          "rmse": 351.666,
+          "mase": 1.473,
+          "bias": -214.683,
+          "bias_pct": -36.804,
+          "pinball": {
+            "q10": 39.171,
+            "q50": 123.897,
+            "q90": 73.012
+          },
+          "coverage_80": 0.8125,
+          "smape": 43.064,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "operational",
+          "bucket": "all",
+          "n": 30,
+          "mae": 185.263,
+          "rmse": 260.193,
+          "mase": 1.101,
+          "bias": -28.263,
+          "bias_pct": -5.873,
+          "pinball": {
+            "q10": 29.116,
+            "q50": 92.631,
+            "q90": 61.871
+          },
+          "coverage_80": 0.6333,
+          "smape": 36.5,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "operational",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 136.367,
+          "rmse": 149.302,
+          "mase": 0.811,
+          "bias": 136.367,
+          "bias_pct": 42.94,
+          "pinball": {
+            "q10": 13.841,
+            "q50": 68.183,
+            "q90": 43.811
+          },
+          "coverage_80": 0.5714,
+          "smape": 36.718,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "operational",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 161.594,
+          "rmse": 180.723,
+          "mase": 0.961,
+          "bias": 42.367,
+          "bias_pct": 10.294,
+          "pinball": {
+            "q10": 28.919,
+            "q50": 80.797,
+            "q90": 37.461
+          },
+          "coverage_80": 0.5714,
+          "smape": 36.254,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "operational",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 217.01,
+          "rmse": 320.775,
+          "mase": 1.29,
+          "bias": -131.188,
+          "bias_pct": -22.49,
+          "pinball": {
+            "q10": 35.886,
+            "q50": 108.505,
+            "q90": 80.451
+          },
+          "coverage_80": 0.6875,
+          "smape": 36.511,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "operational",
+          "bucket": "all",
+          "n": 30,
+          "mae": 189.01,
+          "rmse": 259.529,
+          "mase": 1.124,
+          "bias": -43.019,
+          "bias_pct": -8.939,
+          "pinball": {
+            "q10": 28.256,
+            "q50": 94.505,
+            "q90": 59.772
+          },
+          "coverage_80": 0.7333,
+          "smape": 38.331,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "operational",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 120.643,
+          "rmse": 144.812,
+          "mase": 0.717,
+          "bias": 120.643,
+          "bias_pct": 37.989,
+          "pinball": {
+            "q10": 19.524,
+            "q50": 60.321,
+            "q90": 35.559
+          },
+          "coverage_80": 0.7143,
+          "smape": 34.705,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "operational",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 137.092,
+          "rmse": 150.801,
+          "mase": 0.815,
+          "bias": 26.643,
+          "bias_pct": 6.473,
+          "pinball": {
+            "q10": 15.743,
+            "q50": 68.546,
+            "q90": 31.442
+          },
+          "coverage_80": 0.8571,
+          "smape": 32.768,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "operational",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 241.634,
+          "rmse": 327.364,
+          "mase": 1.436,
+          "bias": -145.098,
+          "bias_pct": -24.875,
+          "pinball": {
+            "q10": 37.552,
+            "q50": 120.817,
+            "q90": 82.76
+          },
+          "coverage_80": 0.6875,
+          "smape": 42.351,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "operational",
+          "bucket": "all",
+          "n": 30,
+          "mae": 166.673,
+          "rmse": 258.694,
+          "mase": 0.991,
+          "bias": -73.729,
+          "bias_pct": -15.321,
+          "pinball": {
+            "q10": 27.414,
+            "q50": 83.337,
+            "q90": 55.084
+          },
+          "coverage_80": 0.8667,
+          "smape": 32.506,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "operational",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 79.343,
+          "rmse": 93.956,
+          "mase": 0.472,
+          "bias": 79.343,
+          "bias_pct": 24.984,
+          "pinball": {
+            "q10": 9.629,
+            "q50": 39.671,
+            "q90": 63.44
+          },
+          "coverage_80": 1.0,
+          "smape": 23.041,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "operational",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 131.763,
+          "rmse": 163.666,
+          "mase": 0.783,
+          "bias": -40.129,
+          "bias_pct": -9.75,
+          "pinball": {
+            "q10": 20.623,
+            "q50": 65.881,
+            "q90": 35.528
+          },
+          "coverage_80": 0.8571,
+          "smape": 31.57,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "operational",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 220.154,
+          "rmse": 331.51,
+          "mase": 1.309,
+          "bias": -155.399,
+          "bias_pct": -26.641,
+          "pinball": {
+            "q10": 38.166,
+            "q50": 110.077,
+            "q90": 59.983
+          },
+          "coverage_80": 0.8125,
+          "smape": 37.056,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "operational",
+          "bucket": "all",
+          "n": 30,
+          "mae": 192.1,
+          "rmse": 290.936,
+          "mase": 1.142,
+          "bias": -126.567,
+          "bias_pct": -26.3,
+          "pinball": {
+            "q10": 30.842,
+            "q50": 96.05,
+            "q90": 72.055
+          },
+          "coverage_80": 0.8,
+          "smape": 38.865,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "operational",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 62.286,
+          "rmse": 76.636,
+          "mase": 0.37,
+          "bias": 34.857,
+          "bias_pct": 10.976,
+          "pinball": {
+            "q10": 12.364,
+            "q50": 31.143,
+            "q90": 35.472
+          },
+          "coverage_80": 1.0,
+          "smape": 20.918,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "operational",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 110.286,
+          "rmse": 162.49,
+          "mase": 0.656,
+          "bias": -59.143,
+          "bias_pct": -14.37,
+          "pinball": {
+            "q10": 22.769,
+            "q50": 55.143,
+            "q90": 27.516
+          },
+          "coverage_80": 1.0,
+          "smape": 24.639,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "operational",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 284.688,
+          "rmse": 380.246,
+          "mase": 1.692,
+          "bias": -226.688,
+          "bias_pct": -38.862,
+          "pinball": {
+            "q10": 42.459,
+            "q50": 142.344,
+            "q90": 107.546
+          },
+          "coverage_80": 0.625,
+          "smape": 52.941,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "perfect",
+          "bucket": "all",
+          "n": 30,
+          "mae": 181.539,
+          "rmse": 284.561,
+          "mase": 1.079,
+          "bias": -144.937,
+          "bias_pct": -30.118,
+          "pinball": {
+            "q10": 28.512,
+            "q50": 90.769,
+            "q90": 57.469
+          },
+          "coverage_80": 0.8,
+          "smape": 36.26,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "perfect",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 45.005,
+          "rmse": 60.331,
+          "mase": 0.268,
+          "bias": 37.389,
+          "bias_pct": 11.773,
+          "pinball": {
+            "q10": 10.814,
+            "q50": 22.502,
+            "q90": 22.078
+          },
+          "coverage_80": 1.0,
+          "smape": 15.788,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "perfect",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 118.884,
+          "rmse": 177.096,
+          "mase": 0.707,
+          "bias": -98.841,
+          "bias_pct": -24.016,
+          "pinball": {
+            "q10": 19.892,
+            "q50": 59.442,
+            "q90": 39.125
+          },
+          "coverage_80": 0.8571,
+          "smape": 28.461,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "perfect",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 268.684,
+          "rmse": 369.479,
+          "mase": 1.597,
+          "bias": -244.871,
+          "bias_pct": -41.979,
+          "pinball": {
+            "q10": 40.027,
+            "q50": 134.342,
+            "q90": 80.979
+          },
+          "coverage_80": 0.6875,
+          "smape": 48.63,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "perfect",
+          "bucket": "all",
+          "n": 30,
+          "mae": 185.263,
+          "rmse": 260.193,
+          "mase": 1.101,
+          "bias": -28.263,
+          "bias_pct": -5.873,
+          "pinball": {
+            "q10": 29.116,
+            "q50": 92.631,
+            "q90": 61.871
+          },
+          "coverage_80": 0.6333,
+          "smape": 36.5,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "perfect",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 136.367,
+          "rmse": 149.302,
+          "mase": 0.811,
+          "bias": 136.367,
+          "bias_pct": 42.94,
+          "pinball": {
+            "q10": 13.841,
+            "q50": 68.183,
+            "q90": 43.811
+          },
+          "coverage_80": 0.5714,
+          "smape": 36.718,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "perfect",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 161.594,
+          "rmse": 180.723,
+          "mase": 0.961,
+          "bias": 42.367,
+          "bias_pct": 10.294,
+          "pinball": {
+            "q10": 28.919,
+            "q50": 80.797,
+            "q90": 37.461
+          },
+          "coverage_80": 0.5714,
+          "smape": 36.254,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "perfect",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 217.01,
+          "rmse": 320.775,
+          "mase": 1.29,
+          "bias": -131.188,
+          "bias_pct": -22.49,
+          "pinball": {
+            "q10": 35.886,
+            "q50": 108.505,
+            "q90": 80.451
+          },
+          "coverage_80": 0.6875,
+          "smape": 36.511,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "perfect",
+          "bucket": "all",
+          "n": 30,
+          "mae": 189.01,
+          "rmse": 259.529,
+          "mase": 1.124,
+          "bias": -43.019,
+          "bias_pct": -8.939,
+          "pinball": {
+            "q10": 28.256,
+            "q50": 94.505,
+            "q90": 59.772
+          },
+          "coverage_80": 0.7333,
+          "smape": 38.331,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "perfect",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 120.643,
+          "rmse": 144.812,
+          "mase": 0.717,
+          "bias": 120.643,
+          "bias_pct": 37.989,
+          "pinball": {
+            "q10": 19.524,
+            "q50": 60.321,
+            "q90": 35.559
+          },
+          "coverage_80": 0.7143,
+          "smape": 34.705,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "perfect",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 137.092,
+          "rmse": 150.801,
+          "mase": 0.815,
+          "bias": 26.643,
+          "bias_pct": 6.473,
+          "pinball": {
+            "q10": 15.743,
+            "q50": 68.546,
+            "q90": 31.442
+          },
+          "coverage_80": 0.8571,
+          "smape": 32.768,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "perfect",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 241.634,
+          "rmse": 327.364,
+          "mase": 1.436,
+          "bias": -145.098,
+          "bias_pct": -24.875,
+          "pinball": {
+            "q10": 37.552,
+            "q50": 120.817,
+            "q90": 82.76
+          },
+          "coverage_80": 0.6875,
+          "smape": 42.351,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "perfect",
+          "bucket": "all",
+          "n": 30,
+          "mae": 183.453,
+          "rmse": 273.63,
+          "mase": 1.091,
+          "bias": -89.979,
+          "bias_pct": -18.698,
+          "pinball": {
+            "q10": 27.968,
+            "q50": 91.726,
+            "q90": 59.71
+          },
+          "coverage_80": 0.8333,
+          "smape": 36.683,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "perfect",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 79.343,
+          "rmse": 93.956,
+          "mase": 0.472,
+          "bias": 79.343,
+          "bias_pct": 24.984,
+          "pinball": {
+            "q10": 9.629,
+            "q50": 39.671,
+            "q90": 63.44
+          },
+          "coverage_80": 1.0,
+          "smape": 23.041,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "perfect",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 131.763,
+          "rmse": 163.666,
+          "mase": 0.783,
+          "bias": -40.129,
+          "bias_pct": -9.75,
+          "pinball": {
+            "q10": 20.623,
+            "q50": 65.881,
+            "q90": 35.528
+          },
+          "coverage_80": 0.8571,
+          "smape": 31.57,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "perfect",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 251.615,
+          "rmse": 353.28,
+          "mase": 1.496,
+          "bias": -185.867,
+          "bias_pct": -31.864,
+          "pinball": {
+            "q10": 39.205,
+            "q50": 125.808,
+            "q90": 68.658
+          },
+          "coverage_80": 0.75,
+          "smape": 44.888,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "perfect",
+          "bucket": "all",
+          "n": 30,
+          "mae": 192.1,
+          "rmse": 290.936,
+          "mase": 1.142,
+          "bias": -126.567,
+          "bias_pct": -26.3,
+          "pinball": {
+            "q10": 30.842,
+            "q50": 96.05,
+            "q90": 72.055
+          },
+          "coverage_80": 0.8,
+          "smape": 38.865,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 481.233
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "perfect",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 62.286,
+          "rmse": 76.636,
+          "mase": 0.37,
+          "bias": 34.857,
+          "bias_pct": 10.976,
+          "pinball": {
+            "q10": 12.364,
+            "q50": 31.143,
+            "q90": 35.472
+          },
+          "coverage_80": 1.0,
+          "smape": 20.918,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 317.571
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "perfect",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 110.286,
+          "rmse": 162.49,
+          "mase": 0.656,
+          "bias": -59.143,
+          "bias_pct": -14.37,
+          "pinball": {
+            "q10": 22.769,
+            "q50": 55.143,
+            "q90": 27.516
+          },
+          "coverage_80": 1.0,
+          "smape": 24.639,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 411.571
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "perfect",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 284.688,
+          "rmse": 380.246,
+          "mase": 1.692,
+          "bias": -226.688,
+          "bias_pct": -38.862,
+          "pinball": {
+            "q10": 42.459,
+            "q50": 142.344,
+            "q90": 107.546
+          },
+          "coverage_80": 0.625,
+          "smape": 52.941,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 583.312
+        }
+      ],
+      "totals": [
+        {
+          "model": "baseline",
+          "weather_mode": "perfect",
+          "predicted": 10088.9,
+          "actual": 14437.0,
+          "difference": -4348.1,
+          "difference_pct": -30.12,
+          "p10": 9556.8,
+          "p90": 14352.0,
+          "covers_actual": false,
+          "summed_daily_p10": 5883.3,
+          "summed_daily_p90": 19103.5,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 298,
+          "is_thin": false,
+          "median_ratio": 1.083,
+          "is_drifted": false
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "perfect",
+          "predicted": 13589.1,
+          "actual": 14437.0,
+          "difference": -847.9,
+          "difference_pct": -5.87,
+          "p10": 13143.3,
+          "p90": 16963.9,
+          "covers_actual": true,
+          "summed_daily_p10": 8915.9,
+          "summed_daily_p90": 23815.7,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 0.978,
+          "is_drifted": false
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "perfect",
+          "predicted": 13146.4,
+          "actual": 14437.0,
+          "difference": -1290.6,
+          "difference_pct": -8.94,
+          "p10": 11728.7,
+          "p90": 16008.5,
+          "covers_actual": true,
+          "summed_daily_p10": 7400.2,
+          "summed_daily_p90": 21937.7,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 0.946,
+          "is_drifted": false
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "perfect",
+          "predicted": 11737.6,
+          "actual": 14437.0,
+          "difference": -2699.4,
+          "difference_pct": -18.7,
+          "p10": 10945.6,
+          "p90": 43261.5,
+          "covers_actual": true,
+          "summed_daily_p10": 6280.0,
+          "summed_daily_p90": 27161.5,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 354,
+          "is_thin": false,
+          "median_ratio": 1.011,
+          "is_drifted": false
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "perfect",
+          "predicted": 10640.0,
+          "actual": 14437.0,
+          "difference": -3797.0,
+          "difference_pct": -26.3,
+          "p10": 10219.0,
+          "p90": 14453.7,
+          "covers_actual": true,
+          "summed_daily_p10": 5571.1,
+          "summed_daily_p90": 20623.9,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 1.03,
+          "is_drifted": false
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "operational",
+          "predicted": 10571.9,
+          "actual": 14437.0,
+          "difference": -3865.1,
+          "difference_pct": -26.77,
+          "p10": 9884.4,
+          "p90": 15088.5,
+          "covers_actual": true,
+          "summed_daily_p10": 6020.2,
+          "summed_daily_p90": 20049.6,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 298,
+          "is_thin": false,
+          "median_ratio": 1.077,
+          "is_drifted": false
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "operational",
+          "predicted": 13589.1,
+          "actual": 14437.0,
+          "difference": -847.9,
+          "difference_pct": -5.87,
+          "p10": 13143.3,
+          "p90": 16963.9,
+          "covers_actual": true,
+          "summed_daily_p10": 8915.9,
+          "summed_daily_p90": 23815.7,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 0.978,
+          "is_drifted": false
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "operational",
+          "predicted": 13146.4,
+          "actual": 14437.0,
+          "difference": -1290.6,
+          "difference_pct": -8.94,
+          "p10": 11728.7,
+          "p90": 16008.5,
+          "covers_actual": true,
+          "summed_daily_p10": 7400.2,
+          "summed_daily_p90": 21937.7,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 0.946,
+          "is_drifted": false
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "operational",
+          "predicted": 12225.1,
+          "actual": 14437.0,
+          "difference": -2211.9,
+          "difference_pct": -15.32,
+          "p10": 11365.1,
+          "p90": 40543.0,
+          "covers_actual": true,
+          "summed_daily_p10": 6319.1,
+          "summed_daily_p90": 29489.5,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 354,
+          "is_thin": false,
+          "median_ratio": 1.0,
+          "is_drifted": false
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "operational",
+          "predicted": 10640.0,
+          "actual": 14437.0,
+          "difference": -3797.0,
+          "difference_pct": -26.3,
+          "p10": 10219.0,
+          "p90": 14453.7,
+          "covers_actual": true,
+          "summed_daily_p10": 5571.1,
+          "summed_daily_p90": 20623.9,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 1.03,
+          "is_drifted": false
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "climatology",
+          "predicted": 10752.8,
+          "actual": 14437.0,
+          "difference": -3684.2,
+          "difference_pct": -25.52,
+          "p10": 9974.7,
+          "p90": 15363.9,
+          "covers_actual": true,
+          "summed_daily_p10": 6000.8,
+          "summed_daily_p90": 20716.7,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 298,
+          "is_thin": false,
+          "median_ratio": 1.04,
+          "is_drifted": false
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "climatology",
+          "predicted": 13589.1,
+          "actual": 14437.0,
+          "difference": -847.9,
+          "difference_pct": -5.87,
+          "p10": 13143.3,
+          "p90": 16963.9,
+          "covers_actual": true,
+          "summed_daily_p10": 8915.9,
+          "summed_daily_p90": 23815.7,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 0.978,
+          "is_drifted": false
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "climatology",
+          "predicted": 13146.4,
+          "actual": 14437.0,
+          "difference": -1290.6,
+          "difference_pct": -8.94,
+          "p10": 11728.7,
+          "p90": 16008.5,
+          "covers_actual": true,
+          "summed_daily_p10": 7400.2,
+          "summed_daily_p90": 21937.7,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 0.946,
+          "is_drifted": false
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "climatology",
+          "predicted": 12705.8,
+          "actual": 14437.0,
+          "difference": -1731.2,
+          "difference_pct": -11.99,
+          "p10": 12001.1,
+          "p90": 35222.1,
+          "covers_actual": true,
+          "summed_daily_p10": 6740.6,
+          "summed_daily_p90": 30472.5,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 356,
+          "is_thin": false,
+          "median_ratio": 1.011,
+          "is_drifted": false
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "climatology",
+          "predicted": 10640.0,
+          "actual": 14437.0,
+          "difference": -3797.0,
+          "difference_pct": -26.3,
+          "p10": 10219.0,
+          "p90": 14453.7,
+          "covers_actual": true,
+          "summed_daily_p10": 5571.1,
+          "summed_daily_p90": 20623.9,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 1.03,
+          "is_drifted": false
+        }
+      ],
+      "worst_days": {
+        "baseline": [
+          {
+            "date": "2026-09-17",
+            "weekday": {
+              "fi": "torstai",
+              "en": "Thursday"
+            },
+            "y_true": 1226.0,
+            "p50": 381.71643763615117,
+            "error": -844.2835623638489,
+            "abs_error": 844.2835623638489,
+            "horizon_days": 17,
+            "note": {
+              "fi": "malli sai klimatologiasään (horisontti 17 vrk)",
+              "en": "the model got climatology weather (horizon 17 days)"
+            }
+          },
+          {
+            "date": "2026-09-23",
+            "weekday": {
+              "fi": "keskiviikko",
+              "en": "Wednesday"
+            },
+            "y_true": 996.0,
+            "p50": 358.69448231504623,
+            "error": -637.3055176849538,
+            "abs_error": 637.3055176849538,
+            "horizon_days": 23,
+            "note": {
+              "fi": "malli sai klimatologiasään (horisontti 23 vrk)",
+              "en": "the model got climatology weather (horizon 23 days)"
+            }
+          },
+          {
+            "date": "2026-09-22",
+            "weekday": {
+              "fi": "tiistai",
+              "en": "Tuesday"
+            },
+            "y_true": 1012.0,
+            "p50": 387.54909881238495,
+            "error": -624.450901187615,
+            "abs_error": 624.450901187615,
+            "horizon_days": 22,
+            "note": {
+              "fi": "malli sai klimatologiasään (horisontti 22 vrk)",
+              "en": "the model got climatology weather (horizon 22 days)"
+            }
+          },
+          {
+            "date": "2026-09-18",
+            "weekday": {
+              "fi": "perjantai",
+              "en": "Friday"
+            },
+            "y_true": 845.0,
+            "p50": 408.8306043285242,
+            "error": -436.1693956714758,
+            "abs_error": 436.1693956714758,
+            "horizon_days": 18,
+            "note": {
+              "fi": "malli sai klimatologiasään (horisontti 18 vrk)",
+              "en": "the model got climatology weather (horizon 18 days)"
+            }
+          },
+          {
+            "date": "2026-09-10",
+            "weekday": {
+              "fi": "torstai",
+              "en": "Thursday"
+            },
+            "y_true": 658.0,
+            "p50": 273.24369702280967,
+            "error": -384.75630297719033,
+            "abs_error": 384.75630297719033,
+            "horizon_days": 10,
+            "note": {
+              "fi": "ei tunnistettua syytä, mahdollisesti tapahtuma jota malli ei tunne",
+              "en": "no identified cause, possibly an event the model does not know about"
+            }
+          }
+        ],
+        "prophet_xgb": [
+          {
+            "date": "2026-09-17",
+            "weekday": {
+              "fi": "torstai",
+              "en": "Thursday"
+            },
+            "y_true": 1226.0,
+            "p50": 444.9868632380729,
+            "error": -781.0131367619272,
+            "abs_error": 781.0131367619272,
+            "horizon_days": 17,
+            "note": {
+              "fi": "malli sai klimatologiasään (horisontti 17 vrk)",
+              "en": "the model got climatology weather (horizon 17 days)"
+            }
+          },
+          {
+            "date": "2026-09-23",
+            "weekday": {
+              "fi": "keskiviikko",
+              "en": "Wednesday"
+            },
+            "y_true": 996.0,
+            "p50": 367.1379179593676,
+            "error": -628.8620820406325,
+            "abs_error": 628.8620820406325,
+            "horizon_days": 23,
+            "note": {
+              "fi": "malli sai klimatologiasään (horisontti 23 vrk)",
+              "en": "the model got climatology weather (horizon 23 days)"
+            }
+          },
+          {
+            "date": "2026-09-22",
+            "weekday": {
+              "fi": "tiistai",
+              "en": "Tuesday"
+            },
+            "y_true": 1012.0,
+            "p50": 410.63291205655685,
+            "error": -601.3670879434432,
+            "abs_error": 601.3670879434432,
+            "horizon_days": 22,
+            "note": {
+              "fi": "malli sai klimatologiasään (horisontti 22 vrk)",
+              "en": "the model got climatology weather (horizon 22 days)"
+            }
+          },
+          {
+            "date": "2026-09-18",
+            "weekday": {
+              "fi": "perjantai",
+              "en": "Friday"
+            },
+            "y_true": 845.0,
+            "p50": 438.7838456526541,
+            "error": -406.2161543473459,
+            "abs_error": 406.2161543473459,
+            "horizon_days": 18,
+            "note": {
+              "fi": "malli sai klimatologiasään (horisontti 18 vrk)",
+              "en": "the model got climatology weather (horizon 18 days)"
+            }
+          },
+          {
+            "date": "2026-09-10",
+            "weekday": {
+              "fi": "torstai",
+              "en": "Thursday"
+            },
+            "y_true": 658.0,
+            "p50": 321.14070466819464,
+            "error": -336.85929533180536,
+            "abs_error": 336.85929533180536,
+            "horizon_days": 10,
+            "note": {
+              "fi": "ei tunnistettua syytä, mahdollisesti tapahtuma jota malli ei tunne",
+              "en": "no identified cause, possibly an event the model does not know about"
+            }
+          }
+        ]
+      },
+      "weather_sensitivity": {
+        "baseline": {
+          "perfect": 181.53870831366825,
+          "operational": 170.39718323954241,
+          "climatology": 172.10127877883957,
+          "gap": -9.43742953482868,
+          "gap_pct": -5.4836486990641955
+        },
+        "prophet_xgb": {
+          "perfect": 183.4526031494591,
+          "operational": 166.67322745485254,
+          "climatology": 182.1155834089216,
+          "gap": -1.3370197405374995,
+          "gap_pct": -0.7341599853843154
+        }
+      }
+    },
+    {
+      "venue_id": 2,
+      "venue_name": "Kaupungintalo",
+      "diagnostics": {
+        "venue_id": 2,
+        "venue_name": "Kaupungintalo",
+        "training_start": "2026-01-01",
+        "training_days": 243,
+        "training_zero_days": 13,
+        "leading_zero_days": 7,
+        "mase_denominator": 95.661,
+        "nested_origins": 12,
+        "missing_test_days": [],
+        "weather_days": {
+          "perfect": {
+            "observed": 30,
+            "climatology": 0
+          },
+          "operational": {
+            "observed": 16,
+            "climatology": 14
+          },
+          "climatology": {
+            "observed": 0,
+            "climatology": 30
+          }
+        },
+        "default_bands": []
+      },
+      "reference": "climatology_dow",
+      "scores": [
+        {
+          "model": "baseline",
+          "weather_mode": "climatology",
+          "bucket": "all",
+          "n": 30,
+          "mae": 61.61,
+          "rmse": 86.05,
+          "mase": 0.644,
+          "bias": -27.082,
+          "bias_pct": -16.601,
+          "pinball": {
+            "q10": 12.24,
+            "q50": 30.805,
+            "q90": 14.44
+          },
+          "coverage_80": 0.9667,
+          "smape": 39.336,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "climatology",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 72.844,
+          "rmse": 105.354,
+          "mase": 0.761,
+          "bias": -50.316,
+          "bias_pct": -27.388,
+          "pinball": {
+            "q10": 11.846,
+            "q50": 36.422,
+            "q90": 14.633
+          },
+          "coverage_80": 1.0,
+          "smape": 35.395,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "climatology",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 51.867,
+          "rmse": 80.078,
+          "mase": 0.542,
+          "bias": -39.9,
+          "bias_pct": -22.273,
+          "pinball": {
+            "q10": 10.59,
+            "q50": 25.934,
+            "q90": 12.928
+          },
+          "coverage_80": 1.0,
+          "smape": 30.944,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "climatology",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 60.958,
+          "rmse": 78.882,
+          "mase": 0.637,
+          "bias": -11.31,
+          "bias_pct": -7.687,
+          "pinball": {
+            "q10": 13.135,
+            "q50": 30.479,
+            "q90": 15.017
+          },
+          "coverage_80": 0.9375,
+          "smape": 44.732,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "climatology",
+          "bucket": "all",
+          "n": 30,
+          "mae": 63.929,
+          "rmse": 86.049,
+          "mase": 0.668,
+          "bias": 5.428,
+          "bias_pct": 3.327,
+          "pinball": {
+            "q10": 11.676,
+            "q50": 31.965,
+            "q90": 16.656
+          },
+          "coverage_80": 0.8333,
+          "smape": 43.951,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "climatology",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 77.476,
+          "rmse": 102.747,
+          "mase": 0.81,
+          "bias": -18.001,
+          "bias_pct": -9.798,
+          "pinball": {
+            "q10": 10.905,
+            "q50": 38.738,
+            "q90": 24.871
+          },
+          "coverage_80": 0.8571,
+          "smape": 42.003,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "climatology",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 46.638,
+          "rmse": 72.988,
+          "mase": 0.488,
+          "bias": -13.429,
+          "bias_pct": -7.496,
+          "pinball": {
+            "q10": 10.106,
+            "q50": 23.319,
+            "q90": 17.285
+          },
+          "coverage_80": 0.8571,
+          "smape": 31.618,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "climatology",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 65.567,
+          "rmse": 83.271,
+          "mase": 0.685,
+          "bias": 23.928,
+          "bias_pct": 16.264,
+          "pinball": {
+            "q10": 12.699,
+            "q50": 32.784,
+            "q90": 12.787
+          },
+          "coverage_80": 0.8125,
+          "smape": 50.199,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "climatology",
+          "bucket": "all",
+          "n": 30,
+          "mae": 78.667,
+          "rmse": 102.06,
+          "mase": 0.822,
+          "bias": -3.205,
+          "bias_pct": -1.965,
+          "pinball": {
+            "q10": 15.38,
+            "q50": 39.333,
+            "q90": 20.255
+          },
+          "coverage_80": 0.8,
+          "smape": 56.55,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "climatology",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 98.847,
+          "rmse": 125.693,
+          "mase": 1.033,
+          "bias": -23.786,
+          "bias_pct": -12.947,
+          "pinball": {
+            "q10": 16.963,
+            "q50": 49.423,
+            "q90": 29.312
+          },
+          "coverage_80": 0.7143,
+          "smape": 60.651,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "climatology",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 75.459,
+          "rmse": 101.702,
+          "mase": 0.789,
+          "bias": -19.214,
+          "bias_pct": -10.726,
+          "pinball": {
+            "q10": 17.115,
+            "q50": 37.73,
+            "q90": 21.214
+          },
+          "coverage_80": 0.7143,
+          "smape": 50.912,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "climatology",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 71.241,
+          "rmse": 89.963,
+          "mase": 0.745,
+          "bias": 12.804,
+          "bias_pct": 8.703,
+          "pinball": {
+            "q10": 13.929,
+            "q50": 35.621,
+            "q90": 15.874
+          },
+          "coverage_80": 0.875,
+          "smape": 57.223,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "climatology",
+          "bucket": "all",
+          "n": 30,
+          "mae": 72.456,
+          "rmse": 94.102,
+          "mase": 0.757,
+          "bias": -35.368,
+          "bias_pct": -21.681,
+          "pinball": {
+            "q10": 12.646,
+            "q50": 36.228,
+            "q90": 20.769
+          },
+          "coverage_80": 0.7667,
+          "smape": 70.986,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "climatology",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 76.603,
+          "rmse": 98.894,
+          "mase": 0.801,
+          "bias": -23.297,
+          "bias_pct": -12.681,
+          "pinball": {
+            "q10": 11.694,
+            "q50": 38.301,
+            "q90": 17.669
+          },
+          "coverage_80": 0.7143,
+          "smape": 63.101,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "climatology",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 49.438,
+          "rmse": 73.241,
+          "mase": 0.517,
+          "bias": -20.503,
+          "bias_pct": -11.445,
+          "pinball": {
+            "q10": 9.326,
+            "q50": 24.719,
+            "q90": 20.696
+          },
+          "coverage_80": 0.8571,
+          "smape": 52.497,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "climatology",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 80.712,
+          "rmse": 99.89,
+          "mase": 0.844,
+          "bias": -47.153,
+          "bias_pct": -32.05,
+          "pinball": {
+            "q10": 14.515,
+            "q50": 40.356,
+            "q90": 22.157
+          },
+          "coverage_80": 0.75,
+          "smape": 82.524,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "climatology",
+          "bucket": "all",
+          "n": 30,
+          "mae": 76.133,
+          "rmse": 102.705,
+          "mase": 0.796,
+          "bias": -14.867,
+          "bias_pct": -9.113,
+          "pinball": {
+            "q10": 13.997,
+            "q50": 38.067,
+            "q90": 34.865
+          },
+          "coverage_80": 0.7,
+          "smape": 57.802,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "climatology",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 95.429,
+          "rmse": 126.669,
+          "mase": 0.998,
+          "bias": -33.143,
+          "bias_pct": -18.04,
+          "pinball": {
+            "q10": 12.335,
+            "q50": 47.714,
+            "q90": 48.295
+          },
+          "coverage_80": 0.7143,
+          "smape": 61.394,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "climatology",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 48.286,
+          "rmse": 65.89,
+          "mase": 0.505,
+          "bias": -28.571,
+          "bias_pct": -15.949,
+          "pinball": {
+            "q10": 10.862,
+            "q50": 24.143,
+            "q90": 27.591
+          },
+          "coverage_80": 0.8571,
+          "smape": 39.582,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "climatology",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 79.875,
+          "rmse": 104.207,
+          "mase": 0.835,
+          "bias": -0.875,
+          "bias_pct": -0.595,
+          "pinball": {
+            "q10": 16.096,
+            "q50": 39.938,
+            "q90": 32.171
+          },
+          "coverage_80": 0.625,
+          "smape": 64.201,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "operational",
+          "bucket": "all",
+          "n": 30,
+          "mae": 62.149,
+          "rmse": 85.929,
+          "mase": 0.65,
+          "bias": -18.288,
+          "bias_pct": -11.21,
+          "pinball": {
+            "q10": 12.209,
+            "q50": 31.074,
+            "q90": 16.729
+          },
+          "coverage_80": 0.9333,
+          "smape": 39.603,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "operational",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 69.426,
+          "rmse": 99.918,
+          "mase": 0.726,
+          "bias": -37.881,
+          "bias_pct": -20.62,
+          "pinball": {
+            "q10": 12.058,
+            "q50": 34.713,
+            "q90": 15.689
+          },
+          "coverage_80": 0.8571,
+          "smape": 33.056,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "operational",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 49.81,
+          "rmse": 79.731,
+          "mase": 0.521,
+          "bias": -22.43,
+          "bias_pct": -12.52,
+          "pinball": {
+            "q10": 10.77,
+            "q50": 24.905,
+            "q90": 18.691
+          },
+          "coverage_80": 1.0,
+          "smape": 30.209,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "operational",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 64.364,
+          "rmse": 81.826,
+          "mase": 0.673,
+          "bias": -7.904,
+          "bias_pct": -5.372,
+          "pinball": {
+            "q10": 12.905,
+            "q50": 32.182,
+            "q90": 16.326
+          },
+          "coverage_80": 0.9375,
+          "smape": 46.577,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "operational",
+          "bucket": "all",
+          "n": 30,
+          "mae": 63.929,
+          "rmse": 86.049,
+          "mase": 0.668,
+          "bias": 5.428,
+          "bias_pct": 3.327,
+          "pinball": {
+            "q10": 11.676,
+            "q50": 31.965,
+            "q90": 16.656
+          },
+          "coverage_80": 0.8333,
+          "smape": 43.951,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "operational",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 77.476,
+          "rmse": 102.747,
+          "mase": 0.81,
+          "bias": -18.001,
+          "bias_pct": -9.798,
+          "pinball": {
+            "q10": 10.905,
+            "q50": 38.738,
+            "q90": 24.871
+          },
+          "coverage_80": 0.8571,
+          "smape": 42.003,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "operational",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 46.638,
+          "rmse": 72.988,
+          "mase": 0.488,
+          "bias": -13.429,
+          "bias_pct": -7.496,
+          "pinball": {
+            "q10": 10.106,
+            "q50": 23.319,
+            "q90": 17.285
+          },
+          "coverage_80": 0.8571,
+          "smape": 31.618,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "operational",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 65.567,
+          "rmse": 83.271,
+          "mase": 0.685,
+          "bias": 23.928,
+          "bias_pct": 16.264,
+          "pinball": {
+            "q10": 12.699,
+            "q50": 32.784,
+            "q90": 12.787
+          },
+          "coverage_80": 0.8125,
+          "smape": 50.199,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "operational",
+          "bucket": "all",
+          "n": 30,
+          "mae": 78.667,
+          "rmse": 102.06,
+          "mase": 0.822,
+          "bias": -3.205,
+          "bias_pct": -1.965,
+          "pinball": {
+            "q10": 15.38,
+            "q50": 39.333,
+            "q90": 20.255
+          },
+          "coverage_80": 0.8,
+          "smape": 56.55,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "operational",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 98.847,
+          "rmse": 125.693,
+          "mase": 1.033,
+          "bias": -23.786,
+          "bias_pct": -12.947,
+          "pinball": {
+            "q10": 16.963,
+            "q50": 49.423,
+            "q90": 29.312
+          },
+          "coverage_80": 0.7143,
+          "smape": 60.651,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "operational",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 75.459,
+          "rmse": 101.702,
+          "mase": 0.789,
+          "bias": -19.214,
+          "bias_pct": -10.726,
+          "pinball": {
+            "q10": 17.115,
+            "q50": 37.73,
+            "q90": 21.214
+          },
+          "coverage_80": 0.7143,
+          "smape": 50.912,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "operational",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 71.241,
+          "rmse": 89.963,
+          "mase": 0.745,
+          "bias": 12.804,
+          "bias_pct": 8.703,
+          "pinball": {
+            "q10": 13.929,
+            "q50": 35.621,
+            "q90": 15.874
+          },
+          "coverage_80": 0.875,
+          "smape": 57.223,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "operational",
+          "bucket": "all",
+          "n": 30,
+          "mae": 71.883,
+          "rmse": 94.587,
+          "mase": 0.751,
+          "bias": -30.92,
+          "bias_pct": -18.954,
+          "pinball": {
+            "q10": 12.701,
+            "q50": 35.942,
+            "q90": 21.929
+          },
+          "coverage_80": 0.7667,
+          "smape": 70.955,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "operational",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 68.349,
+          "rmse": 99.13,
+          "mase": 0.714,
+          "bias": -11.498,
+          "bias_pct": -6.259,
+          "pinball": {
+            "q10": 11.791,
+            "q50": 34.175,
+            "q90": 22.932
+          },
+          "coverage_80": 0.7143,
+          "smape": 58.759,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "operational",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 51.792,
+          "rmse": 77.461,
+          "mase": 0.541,
+          "bias": -16.681,
+          "bias_pct": -9.312,
+          "pinball": {
+            "q10": 10.887,
+            "q50": 25.896,
+            "q90": 22.565
+          },
+          "coverage_80": 0.8571,
+          "smape": 53.18,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "operational",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 82.219,
+          "rmse": 99.252,
+          "mase": 0.859,
+          "bias": -45.646,
+          "bias_pct": -31.025,
+          "pinball": {
+            "q10": 13.892,
+            "q50": 41.109,
+            "q90": 21.212
+          },
+          "coverage_80": 0.75,
+          "smape": 84.067,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "operational",
+          "bucket": "all",
+          "n": 30,
+          "mae": 76.133,
+          "rmse": 102.705,
+          "mase": 0.796,
+          "bias": -14.867,
+          "bias_pct": -9.113,
+          "pinball": {
+            "q10": 13.997,
+            "q50": 38.067,
+            "q90": 34.865
+          },
+          "coverage_80": 0.7,
+          "smape": 57.802,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "operational",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 95.429,
+          "rmse": 126.669,
+          "mase": 0.998,
+          "bias": -33.143,
+          "bias_pct": -18.04,
+          "pinball": {
+            "q10": 12.335,
+            "q50": 47.714,
+            "q90": 48.295
+          },
+          "coverage_80": 0.7143,
+          "smape": 61.394,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "operational",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 48.286,
+          "rmse": 65.89,
+          "mase": 0.505,
+          "bias": -28.571,
+          "bias_pct": -15.949,
+          "pinball": {
+            "q10": 10.862,
+            "q50": 24.143,
+            "q90": 27.591
+          },
+          "coverage_80": 0.8571,
+          "smape": 39.582,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "operational",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 79.875,
+          "rmse": 104.207,
+          "mase": 0.835,
+          "bias": -0.875,
+          "bias_pct": -0.595,
+          "pinball": {
+            "q10": 16.096,
+            "q50": 39.938,
+            "q90": 32.171
+          },
+          "coverage_80": 0.625,
+          "smape": 64.201,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "perfect",
+          "bucket": "all",
+          "n": 30,
+          "mae": 64.92,
+          "rmse": 87.93,
+          "mase": 0.679,
+          "bias": -9.776,
+          "bias_pct": -5.993,
+          "pinball": {
+            "q10": 11.922,
+            "q50": 32.46,
+            "q90": 18.683
+          },
+          "coverage_80": 0.9333,
+          "smape": 40.842,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "perfect",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 69.426,
+          "rmse": 99.918,
+          "mase": 0.726,
+          "bias": -37.881,
+          "bias_pct": -20.62,
+          "pinball": {
+            "q10": 12.058,
+            "q50": 34.713,
+            "q90": 15.689
+          },
+          "coverage_80": 0.8571,
+          "smape": 33.056,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "perfect",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 49.81,
+          "rmse": 79.731,
+          "mase": 0.521,
+          "bias": -22.43,
+          "bias_pct": -12.52,
+          "pinball": {
+            "q10": 10.77,
+            "q50": 24.905,
+            "q90": 18.691
+          },
+          "coverage_80": 1.0,
+          "smape": 30.209,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "perfect",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 69.56,
+          "rmse": 85.72,
+          "mase": 0.727,
+          "bias": 8.056,
+          "bias_pct": 5.476,
+          "pinball": {
+            "q10": 12.366,
+            "q50": 34.78,
+            "q90": 19.988
+          },
+          "coverage_80": 0.9375,
+          "smape": 48.901,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "perfect",
+          "bucket": "all",
+          "n": 30,
+          "mae": 63.929,
+          "rmse": 86.049,
+          "mase": 0.668,
+          "bias": 5.428,
+          "bias_pct": 3.327,
+          "pinball": {
+            "q10": 11.676,
+            "q50": 31.965,
+            "q90": 16.656
+          },
+          "coverage_80": 0.8333,
+          "smape": 43.951,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "perfect",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 77.476,
+          "rmse": 102.747,
+          "mase": 0.81,
+          "bias": -18.001,
+          "bias_pct": -9.798,
+          "pinball": {
+            "q10": 10.905,
+            "q50": 38.738,
+            "q90": 24.871
+          },
+          "coverage_80": 0.8571,
+          "smape": 42.003,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "perfect",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 46.638,
+          "rmse": 72.988,
+          "mase": 0.488,
+          "bias": -13.429,
+          "bias_pct": -7.496,
+          "pinball": {
+            "q10": 10.106,
+            "q50": 23.319,
+            "q90": 17.285
+          },
+          "coverage_80": 0.8571,
+          "smape": 31.618,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "perfect",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 65.567,
+          "rmse": 83.271,
+          "mase": 0.685,
+          "bias": 23.928,
+          "bias_pct": 16.264,
+          "pinball": {
+            "q10": 12.699,
+            "q50": 32.784,
+            "q90": 12.787
+          },
+          "coverage_80": 0.8125,
+          "smape": 50.199,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "perfect",
+          "bucket": "all",
+          "n": 30,
+          "mae": 78.667,
+          "rmse": 102.06,
+          "mase": 0.822,
+          "bias": -3.205,
+          "bias_pct": -1.965,
+          "pinball": {
+            "q10": 15.38,
+            "q50": 39.333,
+            "q90": 20.255
+          },
+          "coverage_80": 0.8,
+          "smape": 56.55,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "perfect",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 98.847,
+          "rmse": 125.693,
+          "mase": 1.033,
+          "bias": -23.786,
+          "bias_pct": -12.947,
+          "pinball": {
+            "q10": 16.963,
+            "q50": 49.423,
+            "q90": 29.312
+          },
+          "coverage_80": 0.7143,
+          "smape": 60.651,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "perfect",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 75.459,
+          "rmse": 101.702,
+          "mase": 0.789,
+          "bias": -19.214,
+          "bias_pct": -10.726,
+          "pinball": {
+            "q10": 17.115,
+            "q50": 37.73,
+            "q90": 21.214
+          },
+          "coverage_80": 0.7143,
+          "smape": 50.912,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "perfect",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 71.241,
+          "rmse": 89.963,
+          "mase": 0.745,
+          "bias": 12.804,
+          "bias_pct": 8.703,
+          "pinball": {
+            "q10": 13.929,
+            "q50": 35.621,
+            "q90": 15.874
+          },
+          "coverage_80": 0.875,
+          "smape": 57.223,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "perfect",
+          "bucket": "all",
+          "n": 30,
+          "mae": 69.765,
+          "rmse": 90.766,
+          "mase": 0.729,
+          "bias": -21.681,
+          "bias_pct": -13.29,
+          "pinball": {
+            "q10": 12.41,
+            "q50": 34.882,
+            "q90": 23.908
+          },
+          "coverage_80": 0.7667,
+          "smape": 68.833,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "perfect",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 68.349,
+          "rmse": 99.13,
+          "mase": 0.714,
+          "bias": -11.498,
+          "bias_pct": -6.259,
+          "pinball": {
+            "q10": 11.791,
+            "q50": 34.175,
+            "q90": 22.932
+          },
+          "coverage_80": 0.7143,
+          "smape": 58.759,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "perfect",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 51.792,
+          "rmse": 77.461,
+          "mase": 0.541,
+          "bias": -16.681,
+          "bias_pct": -9.312,
+          "pinball": {
+            "q10": 10.887,
+            "q50": 25.896,
+            "q90": 22.565
+          },
+          "coverage_80": 0.8571,
+          "smape": 53.18,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "perfect",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 78.247,
+          "rmse": 92.319,
+          "mase": 0.818,
+          "bias": -28.323,
+          "bias_pct": -19.251,
+          "pinball": {
+            "q10": 13.346,
+            "q50": 39.123,
+            "q90": 24.922
+          },
+          "coverage_80": 0.75,
+          "smape": 80.088,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "perfect",
+          "bucket": "all",
+          "n": 30,
+          "mae": 76.133,
+          "rmse": 102.705,
+          "mase": 0.796,
+          "bias": -14.867,
+          "bias_pct": -9.113,
+          "pinball": {
+            "q10": 13.997,
+            "q50": 38.067,
+            "q90": 34.865
+          },
+          "coverage_80": 0.7,
+          "smape": 57.802,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 163.133
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "perfect",
+          "bucket": "1-7",
+          "n": 7,
+          "mae": 95.429,
+          "rmse": 126.669,
+          "mase": 0.998,
+          "bias": -33.143,
+          "bias_pct": -18.04,
+          "pinball": {
+            "q10": 12.335,
+            "q50": 47.714,
+            "q90": 48.295
+          },
+          "coverage_80": 0.7143,
+          "smape": 61.394,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 183.714
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "perfect",
+          "bucket": "8-14",
+          "n": 7,
+          "mae": 48.286,
+          "rmse": 65.89,
+          "mase": 0.505,
+          "bias": -28.571,
+          "bias_pct": -15.949,
+          "pinball": {
+            "q10": 10.862,
+            "q50": 24.143,
+            "q90": 27.591
+          },
+          "coverage_80": 0.8571,
+          "smape": 39.582,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 179.143
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "perfect",
+          "bucket": "15-30",
+          "n": 16,
+          "mae": 79.875,
+          "rmse": 104.207,
+          "mase": 0.835,
+          "bias": -0.875,
+          "bias_pct": -0.595,
+          "pinball": {
+            "q10": 16.096,
+            "q50": 39.938,
+            "q90": 32.171
+          },
+          "coverage_80": 0.625,
+          "smape": 64.201,
+          "smape_reliable": true,
+          "zero_days": 0,
+          "mean_actual": 147.125
+        }
+      ],
+      "totals": [
+        {
+          "model": "baseline",
+          "weather_mode": "perfect",
+          "predicted": 4600.7,
+          "actual": 4894.0,
+          "difference": -293.3,
+          "difference_pct": -5.99,
+          "p10": 4600.7,
+          "p90": 18346.6,
+          "covers_actual": true,
+          "summed_daily_p10": 1862.1,
+          "summed_daily_p90": 10367.5,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 1.104,
+          "is_drifted": false
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "perfect",
+          "predicted": 5056.8,
+          "actual": 4894.0,
+          "difference": 162.8,
+          "difference_pct": 3.33,
+          "p10": 4476.4,
+          "p90": 5711.3,
+          "covers_actual": true,
+          "summed_daily_p10": 2260.6,
+          "summed_daily_p90": 8039.4,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 1.005,
+          "is_drifted": false
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "perfect",
+          "predicted": 4797.9,
+          "actual": 4894.0,
+          "difference": -96.1,
+          "difference_pct": -1.96,
+          "p10": 4143.8,
+          "p90": 5779.6,
+          "covers_actual": true,
+          "summed_daily_p10": 464.5,
+          "summed_daily_p90": 9008.0,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 1.047,
+          "is_drifted": false
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "perfect",
+          "predicted": 4243.6,
+          "actual": 4894.0,
+          "difference": -650.4,
+          "difference_pct": -13.29,
+          "p10": 4243.6,
+          "p90": 14131.5,
+          "covers_actual": true,
+          "summed_daily_p10": 1498.4,
+          "summed_daily_p90": 10536.2,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 332,
+          "is_thin": false,
+          "median_ratio": 1.138,
+          "is_drifted": false
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "perfect",
+          "predicted": 4448.0,
+          "actual": 4894.0,
+          "difference": -446.0,
+          "difference_pct": -9.11,
+          "p10": 4164.4,
+          "p90": 26352.5,
+          "covers_actual": true,
+          "summed_daily_p10": 1982.5,
+          "summed_daily_p90": 8406.1,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 347,
+          "is_thin": false,
+          "median_ratio": 0.993,
+          "is_drifted": false
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "operational",
+          "predicted": 4345.4,
+          "actual": 4894.0,
+          "difference": -548.6,
+          "difference_pct": -11.21,
+          "p10": 4345.4,
+          "p90": 17058.1,
+          "covers_actual": true,
+          "summed_daily_p10": 1820.1,
+          "summed_daily_p90": 9781.5,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 1.146,
+          "is_drifted": false
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "operational",
+          "predicted": 5056.8,
+          "actual": 4894.0,
+          "difference": 162.8,
+          "difference_pct": 3.33,
+          "p10": 4476.4,
+          "p90": 5711.3,
+          "covers_actual": true,
+          "summed_daily_p10": 2260.6,
+          "summed_daily_p90": 8039.4,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 1.005,
+          "is_drifted": false
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "operational",
+          "predicted": 4797.9,
+          "actual": 4894.0,
+          "difference": -96.1,
+          "difference_pct": -1.96,
+          "p10": 4143.8,
+          "p90": 5779.6,
+          "covers_actual": true,
+          "summed_daily_p10": 464.5,
+          "summed_daily_p90": 9008.0,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 1.047,
+          "is_drifted": false
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "operational",
+          "predicted": 3966.4,
+          "actual": 4894.0,
+          "difference": -927.6,
+          "difference_pct": -18.95,
+          "p10": 3966.4,
+          "p90": 12325.5,
+          "covers_actual": true,
+          "summed_daily_p10": 1744.5,
+          "summed_daily_p90": 10099.8,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 335,
+          "is_thin": false,
+          "median_ratio": 1.232,
+          "is_drifted": false
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "operational",
+          "predicted": 4448.0,
+          "actual": 4894.0,
+          "difference": -446.0,
+          "difference_pct": -9.11,
+          "p10": 4164.4,
+          "p90": 26352.5,
+          "covers_actual": true,
+          "summed_daily_p10": 1982.5,
+          "summed_daily_p90": 8406.1,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 347,
+          "is_thin": false,
+          "median_ratio": 0.993,
+          "is_drifted": false
+        },
+        {
+          "model": "baseline",
+          "weather_mode": "climatology",
+          "predicted": 4081.5,
+          "actual": 4894.0,
+          "difference": -812.5,
+          "difference_pct": -16.6,
+          "p10": 4081.5,
+          "p90": 15775.3,
+          "covers_actual": true,
+          "summed_daily_p10": 1833.1,
+          "summed_daily_p90": 9225.9,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 1.172,
+          "is_drifted": false
+        },
+        {
+          "model": "climatology_dow",
+          "weather_mode": "climatology",
+          "predicted": 5056.8,
+          "actual": 4894.0,
+          "difference": 162.8,
+          "difference_pct": 3.33,
+          "p10": 4476.4,
+          "p90": 5711.3,
+          "covers_actual": true,
+          "summed_daily_p10": 2260.6,
+          "summed_daily_p90": 8039.4,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 1.005,
+          "is_drifted": false
+        },
+        {
+          "model": "moving_average_28d",
+          "weather_mode": "climatology",
+          "predicted": 4797.9,
+          "actual": 4894.0,
+          "difference": -96.1,
+          "difference_pct": -1.96,
+          "p10": 4143.8,
+          "p90": 5779.6,
+          "covers_actual": true,
+          "summed_daily_p10": 464.5,
+          "summed_daily_p90": 9008.0,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 360,
+          "is_thin": false,
+          "median_ratio": 1.047,
+          "is_drifted": false
+        },
+        {
+          "model": "prophet_xgb",
+          "weather_mode": "climatology",
+          "predicted": 3833.0,
+          "actual": 4894.0,
+          "difference": -1061.0,
+          "difference_pct": -21.68,
+          "p10": 3833.0,
+          "p90": 10244.0,
+          "covers_actual": true,
+          "summed_daily_p10": 1924.5,
+          "summed_daily_p90": 10054.9,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 328,
+          "is_thin": false,
+          "median_ratio": 1.311,
+          "is_drifted": true
+        },
+        {
+          "model": "seasonal_naive",
+          "weather_mode": "climatology",
+          "predicted": 4448.0,
+          "actual": 4894.0,
+          "difference": -446.0,
+          "difference_pct": -9.11,
+          "p10": 4164.4,
+          "p90": 26352.5,
+          "covers_actual": true,
+          "summed_daily_p10": 1982.5,
+          "summed_daily_p90": 8406.1,
+          "interval_method": "block_bootstrap_of_training_window_relative_errors",
+          "n_ratio_samples": 347,
+          "is_thin": false,
+          "median_ratio": 0.993,
+          "is_drifted": false
+        }
+      ],
+      "worst_days": {
+        "baseline": [
+          {
+            "date": "2026-09-05",
+            "weekday": {
+              "fi": "lauantai",
+              "en": "Saturday"
+            },
+            "y_true": 421.0,
+            "p50": 184.80725427941078,
+            "error": -236.19274572058922,
+            "abs_error": 236.19274572058922,
+            "horizon_days": 5,
+            "note": {
+              "fi": "viikonloppu",
+              "en": "weekend"
+            }
+          },
+          {
+            "date": "2026-09-10",
+            "weekday": {
+              "fi": "torstai",
+              "en": "Thursday"
+            },
+            "y_true": 363.0,
+            "p50": 165.94333021480392,
+            "error": -197.05666978519608,
+            "abs_error": 197.05666978519608,
+            "horizon_days": 10,
+            "note": {
+              "fi": "ei tunnistettua syytä, mahdollisesti tapahtuma jota malli ei tunne",
+              "en": "no identified cause, possibly an event the model does not know about"
+            }
+          },
+          {
+            "date": "2026-09-15",
+            "weekday": {
+              "fi": "tiistai",
+              "en": "Tuesday"
+            },
+            "y_true": 15.0,
+            "p50": 187.4401734431987,
+            "error": 172.4401734431987,
+            "abs_error": 172.4401734431987,
+            "horizon_days": 15,
+            "note": {
+              "fi": "ei tunnistettua syytä, mahdollisesti tapahtuma jota malli ei tunne",
+              "en": "no identified cause, possibly an event the model does not know about"
+            }
+          },
+          {
+            "date": "2026-09-24",
+            "weekday": {
+              "fi": "torstai",
+              "en": "Thursday"
+            },
+            "y_true": 292.0,
+            "p50": 159.32309136728708,
+            "error": -132.67690863271292,
+            "abs_error": 132.67690863271292,
+            "horizon_days": 24,
+            "note": {
+              "fi": "malli sai klimatologiasään (horisontti 24 vrk)",
+              "en": "the model got climatology weather (horizon 24 days)"
+            }
+          },
+          {
+            "date": "2026-09-19",
+            "weekday": {
+              "fi": "lauantai",
+              "en": "Saturday"
+            },
+            "y_true": 301.0,
+            "p50": 175.4043050111743,
+            "error": -125.5956949888257,
+            "abs_error": 125.5956949888257,
+            "horizon_days": 19,
+            "note": {
+              "fi": "runsas sade 9,3 mm; malli sai klimatologiasään (horisontti 19 vrk); viikonloppu",
+              "en": "heavy rain 9.3 mm; the model got climatology weather (horizon 19 days); weekend"
+            }
+          }
+        ],
+        "prophet_xgb": [
+          {
+            "date": "2026-09-05",
+            "weekday": {
+              "fi": "lauantai",
+              "en": "Saturday"
+            },
+            "y_true": 421.0,
+            "p50": 194.20332250807456,
+            "error": -226.79667749192544,
+            "abs_error": 226.79667749192544,
+            "horizon_days": 5,
+            "note": {
+              "fi": "viikonloppu",
+              "en": "weekend"
+            }
+          },
+          {
+            "date": "2026-09-24",
+            "weekday": {
+              "fi": "torstai",
+              "en": "Thursday"
+            },
+            "y_true": 292.0,
+            "p50": 108.8808065112269,
+            "error": -183.1191934887731,
+            "abs_error": 183.1191934887731,
+            "horizon_days": 24,
+            "note": {
+              "fi": "malli sai klimatologiasään (horisontti 24 vrk)",
+              "en": "the model got climatology weather (horizon 24 days)"
+            }
+          },
+          {
+            "date": "2026-09-10",
+            "weekday": {
+              "fi": "torstai",
+              "en": "Thursday"
+            },
+            "y_true": 363.0,
+            "p50": 183.84349764075722,
+            "error": -179.15650235924278,
+            "abs_error": 179.15650235924278,
+            "horizon_days": 10,
+            "note": {
+              "fi": "ei tunnistettua syytä, mahdollisesti tapahtuma jota malli ei tunne",
+              "en": "no identified cause, possibly an event the model does not know about"
+            }
+          },
+          {
+            "date": "2026-09-19",
+            "weekday": {
+              "fi": "lauantai",
+              "en": "Saturday"
+            },
+            "y_true": 301.0,
+            "p50": 134.37365930734146,
+            "error": -166.62634069265854,
+            "abs_error": 166.62634069265854,
+            "horizon_days": 19,
+            "note": {
+              "fi": "runsas sade 9,3 mm; malli sai klimatologiasään (horisontti 19 vrk); viikonloppu",
+              "en": "heavy rain 9.3 mm; the model got climatology weather (horizon 19 days); weekend"
+            }
+          },
+          {
+            "date": "2026-09-15",
+            "weekday": {
+              "fi": "tiistai",
+              "en": "Tuesday"
+            },
+            "y_true": 15.0,
+            "p50": 166.20378299158358,
+            "error": 151.20378299158358,
+            "abs_error": 151.20378299158358,
+            "horizon_days": 15,
+            "note": {
+              "fi": "ei tunnistettua syytä, mahdollisesti tapahtuma jota malli ei tunne",
+              "en": "no identified cause, possibly an event the model does not know about"
+            }
+          }
+        ]
+      },
+      "weather_sensitivity": {
+        "baseline": {
+          "perfect": 64.92025847931534,
+          "operational": 62.148960665367625,
+          "climatology": 61.60996704947602,
+          "gap": -3.3102914298393173,
+          "gap_pct": -5.372980360760428
+        },
+        "prophet_xgb": {
+          "perfect": 69.76459716206463,
+          "operational": 71.88303005432037,
+          "climatology": 72.45571341792142,
+          "gap": 2.691116255856784,
+          "gap_pct": 3.714153279168672
+        }
+      }
+    }
+  ]
+}
