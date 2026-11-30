@@ -1,0 +1,538 @@
+{
+  "in": {
+    "result": [
+      {
+        "calendarId": "20261001 000000",
+        "categoryName": "01/10/2026 00:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 010000",
+        "categoryName": "01/10/2026 01:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 020000",
+        "categoryName": "01/10/2026 02:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 030000",
+        "categoryName": "01/10/2026 03:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 040000",
+        "categoryName": "01/10/2026 04:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 050000",
+        "categoryName": "01/10/2026 05:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 060000",
+        "categoryName": "01/10/2026 06:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 070000",
+        "categoryName": "01/10/2026 07:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 2
+      },
+      {
+        "calendarId": "20261001 080000",
+        "categoryName": "01/10/2026 08:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 090000",
+        "categoryName": "01/10/2026 09:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 100000",
+        "categoryName": "01/10/2026 10:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 4
+      },
+      {
+        "calendarId": "20261001 110000",
+        "categoryName": "01/10/2026 11:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 40
+      },
+      {
+        "calendarId": "20261001 120000",
+        "categoryName": "01/10/2026 12:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 28
+      },
+      {
+        "calendarId": "20261001 130000",
+        "categoryName": "01/10/2026 13:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 56
+      },
+      {
+        "calendarId": "20261001 140000",
+        "categoryName": "01/10/2026 14:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 36
+      },
+      {
+        "calendarId": "20261001 150000",
+        "categoryName": "01/10/2026 15:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 32
+      },
+      {
+        "calendarId": "20261001 160000",
+        "categoryName": "01/10/2026 16:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 13
+      },
+      {
+        "calendarId": "20261001 170000",
+        "categoryName": "01/10/2026 17:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 13
+      },
+      {
+        "calendarId": "20261001 180000",
+        "categoryName": "01/10/2026 18:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 5
+      },
+      {
+        "calendarId": "20261001 190000",
+        "categoryName": "01/10/2026 19:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 200000",
+        "categoryName": "01/10/2026 20:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 210000",
+        "categoryName": "01/10/2026 21:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 220000",
+        "categoryName": "01/10/2026 22:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 230000",
+        "categoryName": "01/10/2026 23:00:00",
+        "directionId": 4,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      }
+    ]
+  },
+  "out": {
+    "result": [
+      {
+        "calendarId": "20261001 000000",
+        "categoryName": "01/10/2026 00:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 010000",
+        "categoryName": "01/10/2026 01:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 020000",
+        "categoryName": "01/10/2026 02:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 030000",
+        "categoryName": "01/10/2026 03:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 040000",
+        "categoryName": "01/10/2026 04:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 050000",
+        "categoryName": "01/10/2026 05:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 060000",
+        "categoryName": "01/10/2026 06:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 070000",
+        "categoryName": "01/10/2026 07:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 1
+      },
+      {
+        "calendarId": "20261001 080000",
+        "categoryName": "01/10/2026 08:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 090000",
+        "categoryName": "01/10/2026 09:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 2
+      },
+      {
+        "calendarId": "20261001 100000",
+        "categoryName": "01/10/2026 10:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 2
+      },
+      {
+        "calendarId": "20261001 110000",
+        "categoryName": "01/10/2026 11:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 32
+      },
+      {
+        "calendarId": "20261001 120000",
+        "categoryName": "01/10/2026 12:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 34
+      },
+      {
+        "calendarId": "20261001 130000",
+        "categoryName": "01/10/2026 13:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 44
+      },
+      {
+        "calendarId": "20261001 140000",
+        "categoryName": "01/10/2026 14:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 41
+      },
+      {
+        "calendarId": "20261001 150000",
+        "categoryName": "01/10/2026 15:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 34
+      },
+      {
+        "calendarId": "20261001 160000",
+        "categoryName": "01/10/2026 16:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 20
+      },
+      {
+        "calendarId": "20261001 170000",
+        "categoryName": "01/10/2026 17:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 17
+      },
+      {
+        "calendarId": "20261001 180000",
+        "categoryName": "01/10/2026 18:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 6
+      },
+      {
+        "calendarId": "20261001 190000",
+        "categoryName": "01/10/2026 19:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 200000",
+        "categoryName": "01/10/2026 20:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 210000",
+        "categoryName": "01/10/2026 21:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 220000",
+        "categoryName": "01/10/2026 22:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261001 230000",
+        "categoryName": "01/10/2026 23:00:00",
+        "directionId": 5,
+        "locationId": 178,
+        "seriesName": "Fotografiska",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      }
+    ]
+  }
+}

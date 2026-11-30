@@ -1,0 +1,538 @@
+{
+  "in": {
+    "result": [
+      {
+        "calendarId": "20261102 000000",
+        "categoryName": "02/11/2026 00:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 010000",
+        "categoryName": "02/11/2026 01:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 020000",
+        "categoryName": "02/11/2026 02:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 030000",
+        "categoryName": "02/11/2026 03:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 040000",
+        "categoryName": "02/11/2026 04:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 050000",
+        "categoryName": "02/11/2026 05:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 060000",
+        "categoryName": "02/11/2026 06:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 070000",
+        "categoryName": "02/11/2026 07:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 080000",
+        "categoryName": "02/11/2026 08:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 1
+      },
+      {
+        "calendarId": "20261102 090000",
+        "categoryName": "02/11/2026 09:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 12
+      },
+      {
+        "calendarId": "20261102 100000",
+        "categoryName": "02/11/2026 10:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 1
+      },
+      {
+        "calendarId": "20261102 110000",
+        "categoryName": "02/11/2026 11:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 120000",
+        "categoryName": "02/11/2026 12:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 4
+      },
+      {
+        "calendarId": "20261102 130000",
+        "categoryName": "02/11/2026 13:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 140000",
+        "categoryName": "02/11/2026 14:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 150000",
+        "categoryName": "02/11/2026 15:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 160000",
+        "categoryName": "02/11/2026 16:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 170000",
+        "categoryName": "02/11/2026 17:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 180000",
+        "categoryName": "02/11/2026 18:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 190000",
+        "categoryName": "02/11/2026 19:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 200000",
+        "categoryName": "02/11/2026 20:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 210000",
+        "categoryName": "02/11/2026 21:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 220000",
+        "categoryName": "02/11/2026 22:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 230000",
+        "categoryName": "02/11/2026 23:00:00",
+        "directionId": 4,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      }
+    ]
+  },
+  "out": {
+    "result": [
+      {
+        "calendarId": "20261102 000000",
+        "categoryName": "02/11/2026 00:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 010000",
+        "categoryName": "02/11/2026 01:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 020000",
+        "categoryName": "02/11/2026 02:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 030000",
+        "categoryName": "02/11/2026 03:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 040000",
+        "categoryName": "02/11/2026 04:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 050000",
+        "categoryName": "02/11/2026 05:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 060000",
+        "categoryName": "02/11/2026 06:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 070000",
+        "categoryName": "02/11/2026 07:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 080000",
+        "categoryName": "02/11/2026 08:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 1
+      },
+      {
+        "calendarId": "20261102 090000",
+        "categoryName": "02/11/2026 09:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 7
+      },
+      {
+        "calendarId": "20261102 100000",
+        "categoryName": "02/11/2026 10:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 8
+      },
+      {
+        "calendarId": "20261102 110000",
+        "categoryName": "02/11/2026 11:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 1
+      },
+      {
+        "calendarId": "20261102 120000",
+        "categoryName": "02/11/2026 12:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 3
+      },
+      {
+        "calendarId": "20261102 130000",
+        "categoryName": "02/11/2026 13:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 140000",
+        "categoryName": "02/11/2026 14:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 150000",
+        "categoryName": "02/11/2026 15:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 1
+      },
+      {
+        "calendarId": "20261102 160000",
+        "categoryName": "02/11/2026 16:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 170000",
+        "categoryName": "02/11/2026 17:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 180000",
+        "categoryName": "02/11/2026 18:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 190000",
+        "categoryName": "02/11/2026 19:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 200000",
+        "categoryName": "02/11/2026 20:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 210000",
+        "categoryName": "02/11/2026 21:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 220000",
+        "categoryName": "02/11/2026 22:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      },
+      {
+        "calendarId": "20261102 230000",
+        "categoryName": "02/11/2026 23:00:00",
+        "directionId": 5,
+        "locationId": 183,
+        "seriesName": "Näyttelytila",
+        "timezoneId": 63,
+        "timezoneName": "Europe/Helsinki",
+        "timezoneOffset": 2,
+        "visitors": 0
+      }
+    ]
+  }
+}

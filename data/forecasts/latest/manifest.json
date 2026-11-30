@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-15T20:53:25Z",
+  "generated_at": "2026-11-30T21:29:34Z",
   "pipeline": "forecast",
   "version": "1.0.0",
   "models": [
@@ -21,8 +21,8 @@
         "fi": "Kävijätapahtumat",
         "en": "Visitor events"
       },
-      "origin_date": "2026-09-15",
-      "n_training_days": 237,
+      "origin_date": "2026-11-30",
+      "n_training_days": 313,
       "n_origins": 12,
       "models": [
         "baseline",
@@ -32,8 +32,8 @@
       "hourly_days": 7,
       "warnings": [
         {
-          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-10-01; niiltä päiviltä oletetaan ettei pyhiä ole.",
-          "en": "The maintained calendar does not reach 2026-10-01; those days assume no holiday."
+          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
+          "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
         }
       ]
     },
@@ -45,8 +45,8 @@
         "fi": "Sisäänmenot",
         "en": "Entries"
       },
-      "origin_date": "2026-09-15",
-      "n_training_days": 237,
+      "origin_date": "2026-11-30",
+      "n_training_days": 313,
       "n_origins": 12,
       "models": [
         "baseline",
@@ -56,8 +56,8 @@
       "hourly_days": 7,
       "warnings": [
         {
-          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-10-01; niiltä päiviltä oletetaan ettei pyhiä ole.",
-          "en": "The maintained calendar does not reach 2026-10-01; those days assume no holiday."
+          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
+          "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
         }
       ]
     },
@@ -69,8 +69,8 @@
         "fi": "Lipunmyynti ilman ryhmiä",
         "en": "Tickets sold, groups excluded"
       },
-      "origin_date": "2026-09-13",
-      "n_training_days": 243,
+      "origin_date": "2026-11-21",
+      "n_training_days": 312,
       "n_origins": 12,
       "models": [
         "baseline",
@@ -80,8 +80,12 @@
       "hourly_days": 0,
       "warnings": [
         {
-          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-10-01; niiltä päiviltä oletetaan ettei pyhiä ole.",
-          "en": "The maintained calendar does not reach 2026-10-01; those days assume no holiday."
+          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
+          "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
+        },
+        {
+          "fi": "Viimeisin havaittu päivä on 2026-11-21, 9 päivää ennen tätä ajoa. Ennuste lähtee vanhentuneesta datasta.",
+          "en": "The last observed day is 2026-11-21, 9 days before this run. The forecast starts from stale data."
         }
       ]
     },
@@ -93,8 +97,8 @@
         "fi": "Kävijätapahtumat",
         "en": "Visitor events"
       },
-      "origin_date": "2026-09-15",
-      "n_training_days": 251,
+      "origin_date": "2026-11-30",
+      "n_training_days": 327,
       "n_origins": 12,
       "models": [
         "baseline",
@@ -104,8 +108,8 @@
       "hourly_days": 7,
       "warnings": [
         {
-          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-10-01; niiltä päiviltä oletetaan ettei pyhiä ole.",
-          "en": "The maintained calendar does not reach 2026-10-01; those days assume no holiday."
+          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
+          "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
         }
       ]
     },
@@ -117,8 +121,8 @@
         "fi": "Sisäänmenot",
         "en": "Entries"
       },
-      "origin_date": "2026-09-15",
-      "n_training_days": 251,
+      "origin_date": "2026-11-30",
+      "n_training_days": 327,
       "n_origins": 12,
       "models": [
         "baseline",
@@ -128,8 +132,8 @@
       "hourly_days": 7,
       "warnings": [
         {
-          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-10-01; niiltä päiviltä oletetaan ettei pyhiä ole.",
-          "en": "The maintained calendar does not reach 2026-10-01; those days assume no holiday."
+          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
+          "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
         }
       ]
     },
@@ -141,8 +145,8 @@
         "fi": "Lipunmyynti ilman ryhmiä",
         "en": "Tickets sold, groups excluded"
       },
-      "origin_date": "2026-09-13",
-      "n_training_days": 243,
+      "origin_date": "2026-11-23",
+      "n_training_days": 314,
       "n_origins": 12,
       "models": [
         "baseline",
@@ -152,18 +156,18 @@
       "hourly_days": 0,
       "warnings": [
         {
-          "fi": "Mallin baseline peittävyys horisontilla 1-7 on 66%, eli hyväksyttävän välin 70%-90% ulkopuolella.",
-          "en": "Model baseline has 66% coverage at horizon 1-7, outside the acceptable 70%-90% range."
+          "fi": "Mallin baseline peittävyys horisontilla 1-7 on 69%, eli hyväksyttävän välin 70%-90% ulkopuolella.",
+          "en": "Model baseline has 69% coverage at horizon 1-7, outside the acceptable 70%-90% range."
         },
         {
-          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-10-01; niiltä päiviltä oletetaan ettei pyhiä ole.",
-          "en": "The maintained calendar does not reach 2026-10-01; those days assume no holiday."
+          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
+          "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
         }
       ]
     }
   ],
   "ingest": {
-    "generated_at": "2026-09-15T08:51:13Z",
+    "generated_at": "2026-11-30T21:29:19Z",
     "quality_gates": {
       "passed": true,
       "warnings": []
@@ -171,12 +175,16 @@
   },
   "warnings": [
     {
-      "fi": "Mallin baseline peittävyys horisontilla 1-7 on 66%, eli hyväksyttävän välin 70%-90% ulkopuolella.",
-      "en": "Model baseline has 66% coverage at horizon 1-7, outside the acceptable 70%-90% range."
+      "fi": "Mallin baseline peittävyys horisontilla 1-7 on 69%, eli hyväksyttävän välin 70%-90% ulkopuolella.",
+      "en": "Model baseline has 69% coverage at horizon 1-7, outside the acceptable 70%-90% range."
     },
     {
-      "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-10-01; niiltä päiviltä oletetaan ettei pyhiä ole.",
-      "en": "The maintained calendar does not reach 2026-10-01; those days assume no holiday."
+      "fi": "Viimeisin havaittu päivä on 2026-11-21, 9 päivää ennen tätä ajoa. Ennuste lähtee vanhentuneesta datasta.",
+      "en": "The last observed day is 2026-11-21, 9 days before this run. The forecast starts from stale data."
+    },
+    {
+      "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
+      "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
     }
   ]
 }

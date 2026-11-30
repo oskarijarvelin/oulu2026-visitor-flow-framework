@@ -11,18 +11,18 @@
     "en": "tickets"
   },
   "series_source": "tickets_daily.tickets_sold",
-  "generated_at": "2026-09-15T20:53:25Z",
-  "trained_at": "2026-09-15T20:53:25Z",
-  "origin_date": "2026-09-13",
-  "n_training_days": 243,
+  "generated_at": "2026-11-30T21:29:34Z",
+  "trained_at": "2026-11-30T21:29:34Z",
+  "origin_date": "2026-11-21",
+  "n_training_days": 312,
   "training_window": [
     "2026-01-14",
-    "2026-09-13"
+    "2026-11-21"
   ],
   "n_origins": 12,
   "backtest_window": [
-    "2026-06-22",
-    "2026-09-13"
+    "2026-08-30",
+    "2026-11-21"
   ],
   "horizon_buckets": [
     "1-7",
@@ -40,105 +40,105 @@
   "metrics": {
     "baseline": {
       "1-7": {
-        "mae": 24.208,
-        "rmse": 31.773,
-        "smape": 40.814,
-        "bias": -4.636,
-        "coverage_80": 0.7619,
+        "mae": 21.5,
+        "rmse": 33.079,
+        "smape": 66.48,
+        "bias": -4.374,
+        "coverage_80": 0.7738,
         "n": 84
       },
       "8-14": {
-        "mae": 31.322,
-        "rmse": 39.159,
-        "smape": 48.985,
-        "bias": -1.552,
-        "coverage_80": 0.7273,
+        "mae": 23.956,
+        "rmse": 33.526,
+        "smape": 68.815,
+        "bias": -1.924,
+        "coverage_80": 0.7143,
         "n": 77
       },
       "15-30": {
-        "mae": 47.65,
-        "rmse": 55.272,
-        "smape": 70.228,
-        "bias": 8.044,
-        "coverage_80": 0.7248,
+        "mae": 24.094,
+        "rmse": 34.506,
+        "smape": 66.906,
+        "bias": 3.613,
+        "coverage_80": 0.7651,
         "n": 149
       }
     },
     "moving_average_28d": {
       "1-7": {
-        "mae": 27.695,
-        "rmse": 34.994,
-        "smape": 43.104,
-        "bias": 2.354,
-        "coverage_80": 0.7381,
+        "mae": 24.569,
+        "rmse": 33.165,
+        "smape": 66.94,
+        "bias": 0.244,
+        "coverage_80": 0.7619,
         "n": 84
       },
       "8-14": {
-        "mae": 35.715,
-        "rmse": 41.404,
-        "smape": 54.554,
-        "bias": 4.529,
-        "coverage_80": 0.7532,
+        "mae": 26.561,
+        "rmse": 34.618,
+        "smape": 72.384,
+        "bias": 0.084,
+        "coverage_80": 0.7662,
         "n": 77
       },
       "15-30": {
-        "mae": 44.481,
-        "rmse": 50.428,
-        "smape": 66.909,
-        "bias": 9.083,
-        "coverage_80": 0.745,
+        "mae": 27.541,
+        "rmse": 36.862,
+        "smape": 75.917,
+        "bias": -2.375,
+        "coverage_80": 0.7517,
         "n": 149
       }
     },
     "prophet_xgb": {
       "1-7": {
-        "mae": 28.682,
-        "rmse": 37.577,
-        "smape": 48.848,
-        "bias": -1.418,
-        "coverage_80": 0.7619,
+        "mae": 22.155,
+        "rmse": 31.667,
+        "smape": 72.714,
+        "bias": -4.602,
+        "coverage_80": 0.75,
         "n": 84
       },
       "8-14": {
-        "mae": 37.213,
-        "rmse": 45.687,
-        "smape": 59.234,
-        "bias": 3.59,
-        "coverage_80": 0.7273,
+        "mae": 27.117,
+        "rmse": 35.293,
+        "smape": 88.066,
+        "bias": -6.205,
+        "coverage_80": 0.7532,
         "n": 77
       },
       "15-30": {
-        "mae": 59.72,
-        "rmse": 68.144,
-        "smape": 85.685,
-        "bias": 16.59,
-        "coverage_80": 0.7517,
+        "mae": 26.987,
+        "rmse": 38.723,
+        "smape": 94.925,
+        "bias": -13.776,
+        "coverage_80": 0.6913,
         "n": 149
       }
     },
     "seasonal_naive": {
       "1-7": {
-        "mae": 25.786,
-        "rmse": 32.528,
-        "smape": 42.696,
-        "bias": 0.81,
-        "coverage_80": 0.7857,
+        "mae": 25.655,
+        "rmse": 42.555,
+        "smape": 75.262,
+        "bias": -2.179,
+        "coverage_80": 0.7143,
         "n": 84
       },
       "8-14": {
-        "mae": 29.286,
-        "rmse": 36.795,
-        "smape": 45.573,
-        "bias": 3.727,
-        "coverage_80": 0.7922,
+        "mae": 27.896,
+        "rmse": 40.929,
+        "smape": 77.387,
+        "bias": -2.13,
+        "coverage_80": 0.7273,
         "n": 77
       },
       "15-30": {
-        "mae": 43.55,
-        "rmse": 50.957,
-        "smape": 63.222,
-        "bias": 12.342,
-        "coverage_80": 0.7584,
+        "mae": 24.658,
+        "rmse": 35.167,
+        "smape": 72.879,
+        "bias": -3.45,
+        "coverage_80": 0.7785,
         "n": 149
       }
     }
@@ -147,41 +147,41 @@
     "baseline": {
       "1-7": {
         "beats_seasonal_naive": true,
-        "mae_ratio_vs_seasonal_naive": 0.9388,
+        "mae_ratio_vs_seasonal_naive": 0.838,
         "beats_moving_average_28d": true,
-        "mae_ratio_vs_moving_average_28d": 0.8741
+        "mae_ratio_vs_moving_average_28d": 0.8751
       },
       "8-14": {
-        "beats_seasonal_naive": false,
-        "mae_ratio_vs_seasonal_naive": 1.0695,
+        "beats_seasonal_naive": true,
+        "mae_ratio_vs_seasonal_naive": 0.8588,
         "beats_moving_average_28d": true,
-        "mae_ratio_vs_moving_average_28d": 0.877
+        "mae_ratio_vs_moving_average_28d": 0.9019
       },
       "15-30": {
-        "beats_seasonal_naive": false,
-        "mae_ratio_vs_seasonal_naive": 1.0941,
-        "beats_moving_average_28d": false,
-        "mae_ratio_vs_moving_average_28d": 1.0712
+        "beats_seasonal_naive": true,
+        "mae_ratio_vs_seasonal_naive": 0.9771,
+        "beats_moving_average_28d": true,
+        "mae_ratio_vs_moving_average_28d": 0.8748
       }
     },
     "prophet_xgb": {
       "1-7": {
-        "beats_seasonal_naive": false,
-        "mae_ratio_vs_seasonal_naive": 1.1123,
-        "beats_moving_average_28d": false,
-        "mae_ratio_vs_moving_average_28d": 1.0356
+        "beats_seasonal_naive": true,
+        "mae_ratio_vs_seasonal_naive": 0.8636,
+        "beats_moving_average_28d": true,
+        "mae_ratio_vs_moving_average_28d": 0.9017
       },
       "8-14": {
-        "beats_seasonal_naive": false,
-        "mae_ratio_vs_seasonal_naive": 1.2707,
+        "beats_seasonal_naive": true,
+        "mae_ratio_vs_seasonal_naive": 0.9721,
         "beats_moving_average_28d": false,
-        "mae_ratio_vs_moving_average_28d": 1.0419
+        "mae_ratio_vs_moving_average_28d": 1.0209
       },
       "15-30": {
         "beats_seasonal_naive": false,
-        "mae_ratio_vs_seasonal_naive": 1.3713,
-        "beats_moving_average_28d": false,
-        "mae_ratio_vs_moving_average_28d": 1.3426
+        "mae_ratio_vs_seasonal_naive": 1.0945,
+        "beats_moving_average_28d": true,
+        "mae_ratio_vs_moving_average_28d": 0.9799
       }
     }
   },
@@ -190,22 +190,22 @@
     "baseline": [
       {
         "bucket": "1-7",
-        "q10": 0.5174,
-        "q90": 1.8812,
+        "q10": 0.1211,
+        "q90": 2.1938,
         "n": 84,
         "is_default": false
       },
       {
         "bucket": "8-14",
-        "q10": 0.4524,
-        "q90": 2.3276,
+        "q10": 0.0467,
+        "q90": 2.1847,
         "n": 77,
         "is_default": false
       },
       {
         "bucket": "15-30",
-        "q10": 0.3341,
-        "q90": 3.0576,
+        "q10": 0.0162,
+        "q90": 1.5971,
         "n": 149,
         "is_default": false
       }
@@ -213,22 +213,22 @@
     "moving_average_28d": [
       {
         "bucket": "1-7",
-        "q10": 0.4607,
-        "q90": 1.7126,
+        "q10": 0.0525,
+        "q90": 2.162,
         "n": 84,
         "is_default": false
       },
       {
         "bucket": "8-14",
-        "q10": 0.4039,
-        "q90": 1.8782,
+        "q10": 0.0368,
+        "q90": 2.0242,
         "n": 77,
         "is_default": false
       },
       {
         "bucket": "15-30",
-        "q10": 0.2895,
-        "q90": 2.2384,
+        "q10": 0.018,
+        "q90": 2.1035,
         "n": 149,
         "is_default": false
       }
@@ -236,45 +236,45 @@
     "prophet_xgb": [
       {
         "bucket": "1-7",
-        "q10": 0.5178,
-        "q90": 2.3963,
-        "n": 83,
+        "q10": 0.1023,
+        "q90": 4.2532,
+        "n": 84,
         "is_default": false
       },
       {
         "bucket": "8-14",
-        "q10": 0.3785,
-        "q90": 3.1487,
-        "n": 75,
+        "q10": 0.0483,
+        "q90": 5.4759,
+        "n": 76,
         "is_default": false
       },
       {
         "bucket": "15-30",
-        "q10": 0.2838,
-        "q90": 4.8288,
-        "n": 145,
+        "q10": 0.037,
+        "q90": 5.8196,
+        "n": 132,
         "is_default": false
       }
     ],
     "seasonal_naive": [
       {
         "bucket": "1-7",
-        "q10": 0.4549,
-        "q90": 1.9161,
-        "n": 84,
-        "is_default": false
-      },
-      {
-        "bucket": "8-14",
-        "q10": 0.4224,
-        "q90": 2.0172,
+        "q10": 0.1008,
+        "q90": 2.4471,
         "n": 77,
         "is_default": false
       },
       {
+        "bucket": "8-14",
+        "q10": 0.0539,
+        "q90": 2.3235,
+        "n": 72,
+        "is_default": false
+      },
+      {
         "bucket": "15-30",
-        "q10": 0.3204,
-        "q90": 2.3067,
+        "q10": 0.0145,
+        "q90": 2.5475,
         "n": 149,
         "is_default": false
       }
@@ -282,7 +282,7 @@
   },
   "hourly_profile": {
     "lookback_days": 56,
-    "observed_days": 56,
+    "observed_days": 50,
     "open_hours": [
       7,
       8,
@@ -296,7 +296,9 @@
       16,
       17,
       18,
-      19
+      19,
+      20,
+      21
     ]
   },
   "weather": {
@@ -328,8 +330,12 @@
   ],
   "warnings": [
     {
-      "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-10-01; niiltä päiviltä oletetaan ettei pyhiä ole.",
-      "en": "The maintained calendar does not reach 2026-10-01; those days assume no holiday."
+      "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
+      "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
+    },
+    {
+      "fi": "Viimeisin havaittu päivä on 2026-11-21, 9 päivää ennen tätä ajoa. Ennuste lähtee vanhentuneesta datasta.",
+      "en": "The last observed day is 2026-11-21, 9 days before this run. The forecast starts from stale data."
     }
   ]
 }
