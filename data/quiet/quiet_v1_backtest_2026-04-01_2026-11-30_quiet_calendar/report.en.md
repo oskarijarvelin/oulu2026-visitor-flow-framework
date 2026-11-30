@@ -4,8 +4,8 @@ Run id: `quiet_v1_backtest_2026-04-01_2026-11-30_quiet_calendar`
 
 ## 1. Verdict
 
-- Pekuri (1) / `quiet_calendar`: the chosen days were 9 % quieter than the median day (95 % interval 2 % … 17 %, 8 windows), the benefit is verified; the hit rate is 36 % where a random choice would give 21 %.
-- Kaupungintalo (2) / `quiet_calendar`: the chosen days were 5 % quieter than the median day (95 % interval -9 % … 20 %, 8 windows), the benefit is not verified; the hit rate is 33 % where a random choice would give 22 %.
+- Pekuri (1) / `quiet_calendar`: the chosen days were 11 % quieter than the median day (95 % interval 3 % … 20 %, 8 windows), the benefit is verified; the hit rate is 38 % where a random choice would give 21 %.
+- Kaupungintalo (2) / `quiet_calendar`: the chosen days were 9 % quieter than the median day (95 % interval -4 % … 22 %, 8 windows), the benefit is not verified; the hit rate is 33 % where a random choice would give 22 %.
 
 ## 2. Method
 
@@ -21,12 +21,12 @@ Every window is trained up to its own origin, then names the quietest days of th
 
 | Venue | Rule | Windows | Benefit | 95 % interval | Hit rate | Chance | Capture | Spearman | Verdict |
 | --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| Pekuri | `quiet_calendar` | 8 | 9 % | 2 % … 17 % | 36 % | 21 % | 21 % | 0.38 | the benefit is verified |
-| Kaupungintalo | `quiet_calendar` | 8 | 5 % | -9 % … 20 % | 33 % | 22 % | 12 % | 0.16 | the benefit is not verified |
+| Pekuri | `quiet_calendar` | 8 | 11 % | 3 % … 20 % | 38 % | 21 % | 28 % | 0.40 | the benefit is verified |
+| Kaupungintalo | `quiet_calendar` | 8 | 9 % | -4 % … 22 % | 33 % | 22 % | 22 % | 0.20 | the benefit is not verified |
 
 **Benefit** is 1 − (the mean of the chosen days ÷ the month's median day): how much quieter the recommendation was than an arbitrary day. **Capture** compares that against what would have been possible with hindsight. **Hit rate** is the share of the named days that genuinely belonged to the quietest, and **chance** is what a guess would give.
 
-- Kaupungintalo / `quiet_calendar`: the minimum detectable benefit is 22 %, so 8 windows only resolve a difference larger than that. The result is "no verified benefit", not "no benefit". On the hit rate the verdict is: the hit rate beats a random choice.
+- Kaupungintalo / `quiet_calendar`: the minimum detectable benefit is 20 %, so 8 windows only resolve a difference larger than that. The result is "no verified benefit", not "no benefit". On the hit rate the verdict is: the hit rate beats a random choice.
 
 ## 4. Per-window results
 
@@ -39,13 +39,13 @@ Every window is trained up to its own origin, then names the quietest days of th
 | 1 | `quiet_calendar` | 2026-08-01 – 2026-08-31 | 31 | 7 | -0 % | 32 % | 43 % | 78 % |
 | 1 | `quiet_calendar` | 2026-09-01 – 2026-09-30 | 30 | 6 | 32 % | 42 % | 50 % | 49 % |
 | 1 | `quiet_calendar` | 2026-10-01 – 2026-10-31 | 30 | 6 | 16 % | 36 % | 33 % | 57 % |
-| 1 | `quiet_calendar` | 2026-11-01 – 2026-11-30 | 24 | 5 | 12 % | 88 % | 20 % | 52 % |
-| 2 | `quiet_calendar` | 2026-04-01 – 2026-04-30 | 25 | 5 | 1 % | 69 % | 20 % | 182 % |
+| 1 | `quiet_calendar` | 2026-11-01 – 2026-11-30 | 21 | 5 | 28 % | 62 % | 40 % | 42 % |
+| 2 | `quiet_calendar` | 2026-04-01 – 2026-04-30 | 24 | 5 | 6 % | 61 % | 20 % | 173 % |
 | 2 | `quiet_calendar` | 2026-05-01 – 2026-05-31 | 27 | 6 | -27 % | 39 % | 17 % | 56 % |
 | 2 | `quiet_calendar` | 2026-06-01 – 2026-06-30 | 22 | 5 | 23 % | 28 % | 40 % | 57 % |
-| 2 | `quiet_calendar` | 2026-07-01 – 2026-07-31 | 27 | 6 | 17 % | 44 % | 50 % | 63 % |
+| 2 | `quiet_calendar` | 2026-07-01 – 2026-07-31 | 26 | 6 | 17 % | 31 % | 50 % | 63 % |
 | 2 | `quiet_calendar` | 2026-08-01 – 2026-08-31 | 26 | 6 | 16 % | 33 % | 50 % | 92 % |
-| 2 | `quiet_calendar` | 2026-09-01 – 2026-09-30 | 26 | 6 | -18 % | 49 % | 17 % | 56 % |
+| 2 | `quiet_calendar` | 2026-09-01 – 2026-09-30 | 26 | 6 | 7 % | 49 % | 17 % | 56 % |
 | 2 | `quiet_calendar` | 2026-10-01 – 2026-10-31 | 26 | 6 | -10 % | 38 % | 33 % | 134 % |
 | 2 | `quiet_calendar` | 2026-11-01 – 2026-11-30 | 25 | 5 | 41 % | 51 % | 40 % | 44 % |
 
@@ -55,14 +55,14 @@ Every candidate day produces one pair: the probability the model gave and whethe
 
 | Venue | Rule | Bucket | n | Predicted | Observed |
 | --- | --- | --- | ---: | ---: | ---: |
-| Pekuri | `quiet_calendar` | 0.00-0.10 | 51 | 3 % | 16 % |
-| Pekuri | `quiet_calendar` | 0.10-0.25 | 107 | 17 % | 15 % |
-| Pekuri | `quiet_calendar` | 0.25-0.50 | 76 | 38 % | 33 % |
-| Pekuri | `quiet_calendar` | 0.50-0.75 | 3 | 52 % | 33 % |
+| Pekuri | `quiet_calendar` | 0.00-0.10 | 50 | 3 % | 14 % |
+| Pekuri | `quiet_calendar` | 0.10-0.25 | 105 | 17 % | 14 % |
+| Pekuri | `quiet_calendar` | 0.25-0.50 | 72 | 38 % | 36 % |
+| Pekuri | `quiet_calendar` | 0.50-0.75 | 7 | 52 % | 29 % |
 | Kaupungintalo | `quiet_calendar` | 0.00-0.10 | 3 | 9 % | 33 % |
-| Kaupungintalo | `quiet_calendar` | 0.10-0.25 | 163 | 19 % | 19 % |
-| Kaupungintalo | `quiet_calendar` | 0.25-0.50 | 37 | 36 % | 35 % |
-| Kaupungintalo | `quiet_calendar` | 0.75-0.90 | 1 | 78 % | 0 % |
+| Kaupungintalo | `quiet_calendar` | 0.10-0.25 | 159 | 19 % | 20 % |
+| Kaupungintalo | `quiet_calendar` | 0.25-0.50 | 39 | 36 % | 33 % |
+| Kaupungintalo | `quiet_calendar` | 0.75-0.90 | 1 | 79 % | 0 % |
 
 ## 6. What this does not prove
 
