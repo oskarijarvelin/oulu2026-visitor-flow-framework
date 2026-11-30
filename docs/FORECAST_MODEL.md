@@ -135,6 +135,30 @@ asentamattomasta sensorista, ei tyhjästä museosta. Näiden päivien nollat pud
 ennen koulutusta (`dataset.venue_history`), koska muuten ne vetäisivät kaikki
 tasopiirteet alaspäin. Venue 1:lle jää 121 ja venue 2:lle 135 koulutuspäivää.
 
+#### Konfiguroidut sulkupäivät
+
+Kertaluonteiset sulut luetaan kohteen `closed_dates`-listasta (`config/venues.json`):
+Pekurin remontti 3.–11.11.2026 ja Kaupungintalon kolme Suljettu-päivää. Ne käsitellään
+kolmessa kohdassa:
+
+- **Historia.** `dataset.venue_history` pudottaa ne. Piirteet rakennetaan päiväruudukolle,
+  joten pudotettu päivä on aukko, jonka liukuvat tasot ohittavat, eikä nolla, jonka ne
+  keskiarvoistaisivat. Sama koskee backtestiä ja evaluointia: suljettua päivää ei
+  pisteytetä.
+- **Tuntiprofiili.** Suljetun päivän muutama anturiohitus ei kerro avoimen päivän
+  muodosta, joten `profile.build_profile` jättää ne pois.
+- **Ennuste.** Ennustejaksolle osuva sulkupäivä asetetaan nollaan (p10, p50 ja p90), ja
+  `metrics.json`in varoituksissa luetellaan nollatut päivät.
+
+Vaikutus 30.11.2026 ajossa, Pekurin kävijätapahtumat, perusmalli: MAE horisontilla 1–7
+laski 236:sta 171:een ja sMAPE 62 %:sta 34 %:iin, ja malli voittaa nyt 28 päivän
+keskiarvon kaikilla horisonteilla. Remonttiviikon nollat olivat backtestissä sekä
+koulutuksessa että pisteytyksessä ja levensivät myös ennustevälejä.
+
+Toistuvat suljetut arkipäivät (`closed_weekdays`) eivät vaikuta tasoennusteeseen: malli
+oppii viikonpäivärytmin itse, ja maanantain ennuste pysyy pienenä ilman erillistä
+sääntöä.
+
 #### Mitatut piirretärkeydet
 
 Permutaatiotärkeys, MAE-asteikolla, koko koulutusjoukossa:

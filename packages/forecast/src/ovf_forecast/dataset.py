@@ -169,6 +169,35 @@ def _closed_weekdays(raw: Any, venue_id: Any) -> tuple[int, ...]:
     return days
 
 
+def closed_dates_for(data: ProcessedData, venue_id: int) -> frozenset[date]:
+    """The venue's configured one-off closures, or none for an unknown venue."""
+    try:
+        return data.venue(venue_id).closed_dates
+    except KeyError:
+        return frozenset()
+
+
+def _drop_closed_dates(
+    data: ProcessedData, rows: pd.DataFrame, venue_id: int, series: Series
+) -> pd.DataFrame:
+    """Remove configured closed days from a venue's observed rows."""
+    closed = closed_dates_for(data, venue_id)
+    if not closed or rows.empty:
+        return rows
+    mask = pd.to_datetime(rows["date"]).dt.date.isin(closed)
+    dropped = int(mask.sum())
+    if dropped:
+        log_event(
+            "info",
+            "dataset",
+            "Dropped configured closed days",
+            venue_id=venue_id,
+            series=series.series_id,
+            days=dropped,
+        )
+    return rows.loc[~mask].reset_index(drop=True)
+
+
 def _closed_dates(raw: Any, venue_id: Any) -> frozenset[date]:
     """Expand ``closed_dates`` ranges into individual days.
 
@@ -418,6 +447,12 @@ def venue_history(
     the box office did, so the trim is made against the series being forecast rather
     than against the visitor count.
 
+    Days listed in the venue's ``closed_dates`` (``config/venues.json``) are dropped
+    too. A renovation week is neither a quiet week nor a level the venue returns to, so
+    it must not train the model, set a level feature or be scored in a backtest. The
+    feature builder reindexes onto a daily grid, so a dropped day becomes a gap that the
+    rolling levels skip rather than a zero they average in.
+
     ``trim_leading_zeros=False`` keeps them. The evaluation package asks for that,
     because there the training window is whatever the caller named and the series has
     to start where the file starts; see ``docs/EVALUATION.md``.
@@ -438,6 +473,7 @@ def venue_history(
         return rows
     rows = rows.sort_values("date").reset_index(drop=True)
     rows = _with_target(rows, series)
+    rows = _drop_closed_dates(data, rows, venue_id, series)
     if not trim_leading_zeros:
         return _join_covariates(data, rows, venue_id)
     nonzero = rows.index[rows[TARGET_COLUMN] > 0]

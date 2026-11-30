@@ -26,6 +26,8 @@ FI: dict[str, str] = {
     "lähtee vanhentuneesta datasta.",
     "thin_profile": "Tuntiprofiili lepää {days} havaitun päivän varassa tavanomaisen 56 sijaan.",
     "degraded_sources": "Ingest-manifesti raportoi heikentyneitä lähteitä: {sources}.",
+    "closed_in_horizon": "Konfiguroidut sulkupäivät ennustejaksolla ({dates}) on asetettu "
+    "nollaan.",
     "skipped_model": "Malli {model} ohitettiin: sen valinnaisia riippuvuuksia ei ole asennettu "
     "tai ne eivät lataudu.",
     "trust_horizon": "Yli 14 vuorokauden horisontit: sää on klimatologiaa ja taso on lukittu "
@@ -50,6 +52,8 @@ EN: dict[str, str] = {
     "starts from stale data.",
     "thin_profile": "The hourly profile rests on {days} observed days instead of the usual 56.",
     "degraded_sources": "The ingest manifest reports degraded sources: {sources}.",
+    "closed_in_horizon": "Configured closed days in the forecast horizon ({dates}) are set to "
+    "zero.",
     "skipped_model": "Model {model} was skipped: its optional dependencies are not installed or "
     "not usable.",
     "trust_horizon": "Horizons past 14 days: the weather is climatology and the level is frozen "

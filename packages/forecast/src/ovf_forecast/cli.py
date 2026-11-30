@@ -168,14 +168,21 @@ def forecast_venue(
     training = build_training_frame(history, origin)
     covariates = venue_future(data, venue.venue_id, origin, config.horizon_days)
     future = build_future_frame(history, covariates, origin)
+    future_days = pd.to_datetime(future["date"]).dt.date
+    closed_mask = pd.Series(future_days.isin(venue.closed_dates).to_numpy(), index=future.index)
+    if closed_mask.any():
+        closed_in_horizon = sorted(day.isoformat() for day in future_days[closed_mask])
+        warnings.append(note("closed_in_horizon", dates=", ".join(closed_in_horizon)))
 
     predictions: dict[str, pd.Series] = {}
     intervals: dict[str, tuple[pd.Series, pd.Series]] = {}
     for model in models:
         model.fit(training)
         predicted = model.predict(future)
-        predictions[model.name] = predicted
-        intervals[model.name] = apply_bands(predicted, future["horizon_days"], bands, model.name)
+        p10, p90 = apply_bands(predicted, future["horizon_days"], bands, model.name)
+        # A configured closure is known in advance: the venue takes no visitors that day.
+        predictions[model.name] = predicted.where(~closed_mask, 0.0)
+        intervals[model.name] = (p10.where(~closed_mask, 0.0), p90.where(~closed_mask, 0.0))
 
     daily = build_daily_rows(venue.venue_id, future, predictions, intervals, stamp)
     # A series with no hourly measurement gets no hourly file; see ``series.Series``.
@@ -184,6 +191,7 @@ def forecast_venue(
         venue.venue_id,
         origin,
         column=series.hourly_column or DEFAULT_SERIES.column,
+        closed_dates=venue.closed_dates,
     )
     hourly: pd.DataFrame | None = None
     if series.has_hourly:

@@ -63,6 +63,7 @@ def build_profile(
     lookback_days: int = LOOKBACK_DAYS,
     shrink_k: float = SHRINK_K,
     closed_threshold: float = CLOSED_THRESHOLD,
+    closed_dates: frozenset[date] = frozenset(),
 ) -> HourProfile:
     """Build the shrunk, opening-hour-aware hourly profile as it stands at ``origin``.
 
@@ -79,6 +80,9 @@ def build_profile(
     selected = hourly.loc[
         (hourly["venue_id"] == venue_id) & (hourly["date"] <= stamp) & (hourly["date"] >= window_start)
     ]
+    if closed_dates:
+        # A closed day's handful of sensor passes says nothing about an open day's shape.
+        selected = selected.loc[~pd.to_datetime(selected["date"]).dt.date.isin(closed_dates)]
     if selected.empty:
         log_event("warning", "profile", "No hourly data in window, using a flat profile", venue_id=venue_id)
         return _flat_profile(venue_id, origin, lookback_days, observed_days=0)

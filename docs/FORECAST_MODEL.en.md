@@ -136,6 +136,28 @@ uninstalled sensor, not an empty museum. The zeros of these days are dropped bef
 (`dataset.venue_history`), because otherwise they would drag all the level features
 downwards. That leaves 121 training days for venue 1 and 135 for venue 2.
 
+#### Configured closed days
+
+One-off closures are read from the venue's `closed_dates` list (`config/venues.json`):
+Pekuri's renovation 3–11 Nov 2026 and Kaupungintalo's three days marked Suljettu. They are
+handled in three places:
+
+- **History.** `dataset.venue_history` drops them. Features are built on a daily grid, so a
+  dropped day is a gap the rolling levels skip, not a zero they average in. The same holds
+  for the backtest and the evaluation: a closed day is not scored.
+- **Hourly profile.** A closed day's few sensor passes say nothing about an open day's
+  shape, so `profile.build_profile` leaves them out.
+- **Forecast.** A closed day inside the horizon is set to zero (p10, p50 and p90), and the
+  warnings in `metrics.json` list the zeroed days.
+
+Effect in the 30 Nov 2026 run, Pekuri visitor events, baseline model: MAE at horizon 1-7
+fell from 236 to 171 and sMAPE from 62 % to 34 %, and the model now beats the 28-day mean at
+every horizon. The renovation week's zeros had been in the backtest's training and scoring
+alike, and they had also widened the prediction intervals.
+
+Recurring closed weekdays (`closed_weekdays`) do not affect the level forecast: the model
+learns the weekday rhythm itself, and Monday's forecast stays small without a separate rule.
+
 #### Measured feature importances
 
 Permutation importance, on the MAE scale, over the whole training set:
