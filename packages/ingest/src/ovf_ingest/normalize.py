@@ -126,7 +126,11 @@ CALENDAR_DAILY_COLUMNS = [
     "week_of_year",
     "month",
     "year",
+    "school_holiday_name",
+    "is_school_holiday",
 ]
+
+TOURISM_MONTHLY_COLUMNS = ["month", "hotel_nights", "airport_passengers"]
 
 SENSOR_TO_COLUMN = {"JK_IN": "jk_in", "JK_OUT": "jk_out", "PP_IN": "pp_in", "PP_OUT": "pp_out"}
 TRAFFIC_COUNT_COLUMNS = ["jk_in", "jk_out", "pp_in", "pp_out"]
@@ -715,7 +719,27 @@ def parse_ticket_dates(series: pd.Series) -> pd.Series:
     return parsed
 
 
-def build_calendar_daily(first_day: date, last_day: date, holidays: pd.DataFrame) -> pd.DataFrame:
+def school_holiday_names(school_holidays: pd.DataFrame | None) -> dict[date, str]:
+    """Expand the maintained school holiday ranges into one name per day."""
+    names: dict[date, str] = {}
+    if school_holidays is None or school_holidays.empty:
+        return names
+    for _, row in school_holidays.iterrows():
+        first = datetime.strptime(str(row["from"]).strip(), "%Y-%m-%d").date()
+        last = datetime.strptime(str(row["to"]).strip(), "%Y-%m-%d").date()
+        if last < first:
+            raise ValueError(f"School holiday range ends before it starts: {row['from']}..{row['to']}")
+        for day in iter_days(first, last):
+            names[day] = str(row["name"])
+    return names
+
+
+def build_calendar_daily(
+    first_day: date,
+    last_day: date,
+    holidays: pd.DataFrame,
+    school_holidays: pd.DataFrame | None = None,
+) -> pd.DataFrame:
     """Build the daily calendar table over the inclusive local day range."""
     days = list(iter_days(first_day, last_day))
     if not days:
@@ -726,6 +750,7 @@ def build_calendar_daily(first_day: date, last_day: date, holidays: pd.DataFrame
             parsed = datetime.strptime(str(row["date"]).strip(), "%Y-%m-%d").date()
             holiday_names[parsed] = str(row["holiday_name"])
     holiday_days = set(holiday_names)
+    school_names = school_holiday_names(school_holidays)
     records: list[dict[str, Any]] = []
     for day in days:
         records.append(
@@ -740,12 +765,15 @@ def build_calendar_daily(first_day: date, last_day: date, holidays: pd.DataFrame
                 "week_of_year": day.isocalendar().week,
                 "month": day.month,
                 "year": day.year,
+                "school_holiday_name": school_names.get(day, pd.NA),
+                "is_school_holiday": day in school_names,
             }
         )
     frame = pd.DataFrame.from_records(records)
     frame["date"] = frame["date"].astype("string")
     frame["holiday_name"] = frame["holiday_name"].astype("string")
-    for column in ("is_holiday", "is_weekend", "is_last_workday_before_holiday"):
+    frame["school_holiday_name"] = frame["school_holiday_name"].astype("string")
+    for column in ("is_holiday", "is_weekend", "is_last_workday_before_holiday", "is_school_holiday"):
         frame[column] = frame[column].astype("boolean")
     for column in ("day_of_week", "days_before_next_holiday", "week_of_year", "month", "year"):
         frame[column] = frame[column].astype("int64")
@@ -768,3 +796,56 @@ def is_last_workday_before_holiday(day: date, holiday_days: set[date]) -> bool:
     while candidate.weekday() >= 5:
         candidate += timedelta(days=1)
     return candidate in holiday_days
+
+
+# --------------------------------------------------------------------------------------
+# Monthly tourism (Statistics Finland PxWeb, json-stat2)
+# --------------------------------------------------------------------------------------
+
+
+def parse_pxweb_monthly(payload: dict[str, Any], time_code: str = "timeperiod_m") -> dict[str, float]:
+    """Map ``YYYY-MM`` to the value of a json-stat2 answer that varies only by month.
+
+    Every other dimension of the query is pinned to a single value, so the value list
+    runs in the order of the month index. Missing values (``null`` or the PxWeb dot
+    markers) are left out rather than read as zero.
+    """
+    dimension = (payload.get("dimension") or {}).get(time_code) or {}
+    index = (dimension.get("category") or {}).get("index") or {}
+    values = payload.get("value") or []
+    sizes = payload.get("size") or []
+    dimension_ids = payload.get("id") or []
+    varying = [
+        code for code, size in zip(dimension_ids, sizes, strict=False) if code != time_code and size != 1
+    ]
+    if varying:
+        raise ValueError("PxWeb answer varies along more than the month dimension")
+    result: dict[str, float] = {}
+    for label, position in sorted(index.items(), key=lambda item: item[1]):
+        if position >= len(values):
+            continue
+        value = values[position]
+        if isinstance(value, int | float):
+            year, month = str(label).split("M")
+            result[f"{int(year):04d}-{int(month):02d}"] = float(value)
+    return result
+
+
+def build_tourism_monthly(hotel: dict[str, Any] | None, airport: dict[str, Any] | None) -> pd.DataFrame:
+    """One row per month with Oulu hotel nights and Oulu airport passengers."""
+    nights = parse_pxweb_monthly(hotel) if hotel else {}
+    passengers = parse_pxweb_monthly(airport) if airport else {}
+    months = sorted(set(nights) | set(passengers))
+    if not months:
+        return empty_table(TOURISM_MONTHLY_COLUMNS)
+    frame = pd.DataFrame(
+        {
+            "month": months,
+            "hotel_nights": [nights.get(month) for month in months],
+            "airport_passengers": [passengers.get(month) for month in months],
+        }
+    )
+    frame["month"] = frame["month"].astype("string")
+    for column in ("hotel_nights", "airport_passengers"):
+        frame[column] = pd.to_numeric(frame[column], errors="coerce").astype("Int64")
+    return frame[TOURISM_MONTHLY_COLUMNS]

@@ -16,6 +16,7 @@ and documented weakness rather than a hidden one.
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from datetime import date, timedelta
 
@@ -36,6 +37,7 @@ CALENDAR_FEATURES = (
     "is_last_workday_before_holiday",
     "month",
     "week_of_year",
+    "is_school_holiday",
 )
 SEASONAL_FEATURES = ("year_sin", "year_cos", "half_year_sin", "half_year_cos")
 TREND_FEATURES = ("days_since_start",)
@@ -49,13 +51,28 @@ WEATHER_FEATURES = (
     "weather_group",
 )
 LEVEL_FEATURES = ("level_7d", "level_28d", "dow_index_28d")
+# Outside signals. ``traffic_7d`` is the city-centre counters' recent level, frozen at
+# the origin; the two ``*_expected`` columns are the month's expected hotel nights and
+# airport passengers as they could be known at the origin (``dataset.tourism_expected``).
+EXTERNAL_FEATURES = ("traffic_7d", "hotel_nights_expected", "airport_passengers_expected")
 
-FEATURE_COLUMNS: tuple[str, ...] = (
-    *CALENDAR_FEATURES,
-    *SEASONAL_FEATURES,
-    *TREND_FEATURES,
-    *WEATHER_FEATURES,
-    *LEVEL_FEATURES,
+# An experiment knob, not a setting: ``OVF_EXCLUDE_FEATURES=traffic_7d,is_school_holiday``
+# trains without those columns, which is how each input's measured effect is obtained.
+EXCLUDED_FEATURES = frozenset(
+    name.strip() for name in os.environ.get("OVF_EXCLUDE_FEATURES", "").split(",") if name.strip()
+)
+
+FEATURE_COLUMNS: tuple[str, ...] = tuple(
+    column
+    for column in (
+        *CALENDAR_FEATURES,
+        *SEASONAL_FEATURES,
+        *TREND_FEATURES,
+        *WEATHER_FEATURES,
+        *LEVEL_FEATURES,
+        *EXTERNAL_FEATURES,
+    )
+    if column not in EXCLUDED_FEATURES
 )
 CATEGORICAL_FEATURES = ("day_of_week", "weather_group")
 # Prophet takes only the three continuous regressors; the rest is its own seasonality.
@@ -103,13 +120,14 @@ def build_future_frame(history: pd.DataFrame, future: pd.DataFrame, origin: date
     levels = origin_levels(observed, origin)
     frame["level_7d"] = levels.level_7d
     frame["level_28d"] = levels.level_28d
+    frame["traffic_7d"] = levels.traffic_7d
     frame["dow_index_28d"] = [
         levels.dow_index.get(int(day_of_week), 1.0)
         for day_of_week in pd.to_numeric(frame["day_of_week"], errors="coerce")
     ]
     frame["days_before_next_holiday"] = _clip_holiday_distance(frame["days_before_next_holiday"])
     frame["day_of_week"] = pd.Categorical(frame["day_of_week"].astype("int64"), categories=range(7))
-    for column in ("is_weekend", "is_holiday", "is_last_workday_before_holiday"):
+    for column in ("is_weekend", "is_holiday", "is_last_workday_before_holiday", "is_school_holiday"):
         frame[column] = _as_float_flag(frame[column])
     for column in ("month", "week_of_year"):
         frame[column] = pd.to_numeric(frame[column], errors="coerce").astype("float64")
@@ -123,6 +141,7 @@ class OriginLevels:
     level_7d: float
     level_28d: float
     dow_index: dict[int, float]
+    traffic_7d: float = float("nan")
 
 
 def origin_levels(observed: pd.DataFrame, origin: date) -> OriginLevels:
@@ -145,7 +164,12 @@ def origin_levels(observed: pd.DataFrame, origin: date) -> OriginLevels:
     if not window.empty and level_28d and np.isfinite(level_28d) and level_28d > 0:
         by_dow = window.groupby(window["date"].dt.dayofweek)[TARGET].mean()
         dow_index = {int(str(day)): float(value) / level_28d for day, value in by_dow.items()}
-    return OriginLevels(level_7d=level_7d, level_28d=level_28d, dow_index=dow_index)
+    traffic_7d = float("nan")
+    if "traffic_total" in short.columns:
+        traffic = pd.to_numeric(short["traffic_total"], errors="coerce")
+        if traffic.notna().any():
+            traffic_7d = float(traffic.mean())
+    return OriginLevels(level_7d=level_7d, level_28d=level_28d, dow_index=dow_index, traffic_7d=traffic_7d)
 
 
 def model_matrix(frame: pd.DataFrame) -> pd.DataFrame:
@@ -178,6 +202,8 @@ def _add_calendar(frame: pd.DataFrame) -> pd.DataFrame:
         result["is_weekend"].where(result["is_weekend"].notna(), result["date"].dt.dayofweek >= 5)
     )
     result["is_holiday"] = _as_float_flag(result["is_holiday"])
+    school = result.get("is_school_holiday", pd.Series(False, index=result.index))
+    result["is_school_holiday"] = _as_float_flag(school)
     result["is_last_workday_before_holiday"] = _as_float_flag(result["is_last_workday_before_holiday"])
     result["days_before_next_holiday"] = _clip_holiday_distance(result["days_before_next_holiday"])
     result["month"] = pd.to_numeric(
@@ -235,6 +261,11 @@ def _add_causal_levels(frame: pd.DataFrame) -> pd.DataFrame:
     with np.errstate(divide="ignore", invalid="ignore"):
         index = same_dow / result["level_28d"]
     result["dow_index_28d"] = index.replace([np.inf, -np.inf], np.nan)
+    if "traffic_total" in result.columns:
+        traffic = pd.to_numeric(result["traffic_total"], errors="coerce").astype("float64").shift(1)
+        result["traffic_7d"] = traffic.rolling(LEVEL_SHORT_DAYS, min_periods=MIN_LEVEL_SHORT_DAYS).mean()
+    else:
+        result["traffic_7d"] = np.nan
     return result
 
 
@@ -253,6 +284,9 @@ def _as_float_weather(frame: pd.DataFrame) -> pd.DataFrame:
     result = frame.copy()
     for column in ("temp_mean", "temp_max", "precip_sum", "precip_hours", "wind_mean", "is_rainy_day"):
         result[column] = pd.to_numeric(result[column], errors="coerce").astype("float64")
+    for column in EXTERNAL_FEATURES:
+        values = result[column] if column in result.columns else pd.Series(np.nan, index=result.index)
+        result[column] = pd.to_numeric(values, errors="coerce").astype("float64")
     return result
 
 

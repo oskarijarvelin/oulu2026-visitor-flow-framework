@@ -10,7 +10,7 @@ import pytest
 
 from ovf_ingest.cli import EXIT_ALL_SOURCES_FAILED, EXIT_GATE_FAILED, EXIT_OK, main
 from ovf_ingest.validate import validate_manifest
-from support import TICKETS_CSV_FINNISH, FakeEcoCounter, FakeJaskaretail, FakeOpenMeteo
+from support import TICKETS_CSV_FINNISH, FakeEcoCounter, FakeJaskaretail, FakeOpenMeteo, FakeStatFin
 
 RUN_ARGS = ["run", "--start", "2026-05-01", "--end", "2026-05-20", "--today", "2026-05-21"]
 PROCESSED = (
@@ -216,6 +216,7 @@ def test_every_source_failing_exits_with_two(repo: Path, fake_clients: type[Fake
     FakeJaskaretail.fail_venues = {1, 2}
     FakeOpenMeteo.fail = True
     FakeEcoCounter.fail = True
+    FakeStatFin.fail = True
     assert run(repo) == EXIT_ALL_SOURCES_FAILED
 
 

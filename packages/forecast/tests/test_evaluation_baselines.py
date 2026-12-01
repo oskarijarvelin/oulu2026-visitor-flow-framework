@@ -9,6 +9,10 @@ They also pin the one decision that is easy to make silently. The evaluation rea
 venue series *untrimmed*, leading zero days included, because the training window is
 whatever the caller named. Trimming them would move ``climatology_dow`` from 96.20 to
 164.73 and the MASE denominator from 141.18 to 123.69.
+
+Configured closures (``closed_dates`` in ``config/venues.json``) are not scored. Venue 2
+was closed on 23 April, so its window holds 29 scored days, and its training window
+leaves out 13 February.
 """
 
 from __future__ import annotations
@@ -49,13 +53,14 @@ EXPECTED: dict[int, dict[str, tuple[float, float, float, float]]] = {
         CLIMATOLOGY_DOW: (96.20, 122.72, 3.44, 13292.0),
     },
     2: {
-        SEASONAL_NAIVE: (138.57, 171.31, 128.83, 7656.0),
-        MOVING_AVERAGE_28D: (88.16, 106.26, 67.03, 5802.0),
-        CLIMATOLOGY_DOW: (75.14, 95.56, 51.83, 5346.0),
+        SEASONAL_NAIVE: (131.14, 161.36, 121.07, 7275.0),
+        MOVING_AVERAGE_28D: (85.46, 103.56, 63.60, 5608.0),
+        CLIMATOLOGY_DOW: (73.68, 94.11, 49.57, 5201.0),
     },
 }
-EXPECTED_ACTUAL_TOTAL = {1: 13189.0, 2: 3791.0}
-EXPECTED_MASE_DENOMINATOR = {1: 141.18, 2: 128.57}
+EXPECTED_ACTUAL_TOTAL = {1: 13189.0, 2: 3764.0}
+EXPECTED_SCORED_DAYS = {1: 30, 2: 29}
+EXPECTED_MASE_DENOMINATOR = {1: 141.18, 2: 126.86}
 EXPECTED_LEADING_ZEROS = {1: 21, 2: 7}
 
 
@@ -86,12 +91,12 @@ def measured(real_repo: Path) -> dict[int, Measured]:
         training = build_training_frame(history, ORIGIN)
         wanted = [pd.Timestamp(day) for day in test_dates]
         actual = history.loc[history["date"].isin(wanted)].sort_values("date")
+        scored = [stamp.date() for stamp in actual["date"]]
         results[venue_id] = Measured(
             training=training,
             actual=actual["visitors_total"].to_numpy(dtype="float64"),
             forecasts={
-                name: predict_baseline(name, training, ORIGIN, test_dates)
-                for name in BASELINE_NAMES
+                name: predict_baseline(name, training, ORIGIN, scored) for name in BASELINE_NAMES
             },
         )
     return results
@@ -120,7 +125,7 @@ def test_the_actual_period_total_is_what_the_criteria_say(
 ) -> None:
     """The truth the totals are measured against."""
     actual = measured[venue_id].actual
-    assert len(actual) == TEST_DAYS
+    assert len(actual) == EXPECTED_SCORED_DAYS[venue_id]
     assert float(actual.sum()) == pytest.approx(EXPECTED_ACTUAL_TOTAL[venue_id], abs=0.5)
 
 

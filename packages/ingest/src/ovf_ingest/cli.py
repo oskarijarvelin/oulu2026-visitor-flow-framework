@@ -21,12 +21,15 @@ from . import LogLevel, __version__, log_event, set_log_level
 from .clients.ecocounter import EcoCounterClient
 from .clients.jaskaretail import JaskaretailClient
 from .clients.openmeteo import ARCHIVE, FORECAST, OpenMeteoClient
+from .clients.statfin import StatFinClient
 from .climatology import run_climatology
 from .config import AppConfig, SiteConfig, VenueConfig, load_config
 from .normalize import (
     SENSOR_TO_COLUMN,
     TICKETS_DAILY_COLUMNS,
+    TOURISM_MONTHLY_COLUMNS,
     build_calendar_daily,
+    build_tourism_monthly,
     build_traffic_hourly,
     build_visitors_daily,
     build_visitors_hourly,
@@ -53,6 +56,7 @@ from .store import (
     read_holidays,
     read_manifest,
     read_raw_day,
+    read_school_holidays,
     read_table,
     read_tickets_csv,
     rejected_path,
@@ -64,6 +68,7 @@ from .strings import message
 from .validate import (
     CALENDAR_DAILY,
     TICKETS_DAILY,
+    TOURISM_MONTHLY,
     TRAFFIC_HOURLY,
     VISITORS_DAILY,
     VISITORS_HOURLY,
@@ -81,12 +86,13 @@ EXIT_OK = 0
 EXIT_GATE_FAILED = 1
 EXIT_ALL_SOURCES_FAILED = 2
 
-NETWORK_SOURCES = ("visitors", "weather", "traffic")
+NETWORK_SOURCES = ("visitors", "weather", "traffic", "tourism")
 ALL_SOURCES = (*NETWORK_SOURCES, "tickets", "calendar")
 
 VISITOR_CHUNK_DAYS = 31
 ARCHIVE_CHUNK_DAYS = 366
 TRAFFIC_CHUNK_DAYS = 62
+CALENDAR_LOOKAHEAD_DAYS = 45
 
 # Server-side request timing, not data: keeping it would make every re-run dirty the cache.
 VOLATILE_WEATHER_KEYS = frozenset({"hourly", "generationtime_ms"})
@@ -104,6 +110,7 @@ TABLE_FILES = {
     TRAFFIC_HOURLY: "traffic_hourly.csv",
     TICKETS_DAILY: "tickets_daily.csv",
     CALENDAR_DAILY: "calendar_daily.csv",
+    TOURISM_MONTHLY: "tourism_monthly.csv",
 }
 
 
@@ -548,6 +555,37 @@ def build_traffic_table(config: AppConfig, tz: ZoneInfo) -> pd.DataFrame:
     return build_traffic_hourly(observations, spans, site_names, tz)
 
 
+def build_tourism_table(config: AppConfig) -> pd.DataFrame:
+    """Rebuild the monthly tourism table from the newest cached answer.
+
+    Every fetch returns the whole series, revisions included, so only the newest file
+    is read; older ones stay in the cache as the record of what was known when.
+    """
+    source = config.sources.tourism
+    if source is None:
+        return empty_table(TOURISM_MONTHLY_COLUMNS)
+    days = list_raw_days(raw_dir(config, source.raw_dir, source.key))
+    if not days:
+        return empty_table(TOURISM_MONTHLY_COLUMNS)
+    payload = read_raw_day(days[max(days)])
+    return build_tourism_monthly(payload.get("hotel"), payload.get("airport"))
+
+
+def fetch_tourism(config: AppConfig, today: date, session: requests.Session) -> SourceReport:
+    """Fetch both monthly series and cache them under today's date."""
+    source = config.sources.tourism
+    if source is None:
+        return SourceReport("tourism", STATUS_SKIPPED)
+    try:
+        payload = StatFinClient(config, session=session).fetch()
+    except Exception as exc:
+        log_event("error", source.name, "Tourism fetch failed", error=str(exc))
+        return SourceReport(source.name, STATUS_FAILED, error=str(exc))
+    write_raw_day(raw_day_path(config, source.raw_dir, source.key, today), payload)
+    rows = len(build_tourism_monthly(payload.get("hotel"), payload.get("airport")))
+    return SourceReport(source.name, STATUS_OK, rows=rows)
+
+
 def build_tickets_table(config: AppConfig) -> pd.DataFrame:
     """Rebuild the ticket sales table from the maintained CSV files."""
     frames: list[pd.DataFrame] = []
@@ -579,8 +617,13 @@ def build_calendar_table(config: AppConfig, tables: dict[str, pd.DataFrame]) -> 
         local_days = traffic["ts_local"].astype("string").str.slice(0, 10).dropna().unique()
         days.extend(date.fromisoformat(str(value)) for value in local_days)
     if not days:
-        return build_calendar_daily(date.today(), date.today(), read_holidays(config))
-    return build_calendar_daily(min(days), max(days), read_holidays(config))
+        return build_calendar_daily(
+            date.today(), date.today(), read_holidays(config), read_school_holidays(config)
+        )
+    # Reach past the data so a 30-day forecast from the last observed day still knows
+    # its holidays and school breaks instead of falling back to "no holiday".
+    last_day = max(days) + timedelta(days=CALENDAR_LOOKAHEAD_DAYS)
+    return build_calendar_daily(min(days), last_day, read_holidays(config), read_school_holidays(config))
 
 
 def build_all_tables(config: AppConfig) -> dict[str, pd.DataFrame]:
@@ -597,6 +640,7 @@ def build_all_tables(config: AppConfig) -> dict[str, pd.DataFrame]:
         TICKETS_DAILY: build_tickets_table(config),
     }
     tables[CALENDAR_DAILY] = build_calendar_table(config, tables)
+    tables[TOURISM_MONTHLY] = build_tourism_table(config)
     return tables
 
 
@@ -671,6 +715,8 @@ def command_run(config: AppConfig, args: argparse.Namespace) -> int:
         reports.append(fetch_traffic(config, config.sites, first_day, last_day, session))
     else:
         reports.append(SourceReport(config.sources.traffic.name, STATUS_SKIPPED))
+    if "tourism" in selected and config.sources.tourism is not None:
+        reports.append(fetch_tourism(config, today, session))
 
     tables = build_all_tables(config)
     reports.append(SourceReport(config.sources.tickets.name, STATUS_OK, rows=len(tables[TICKETS_DAILY])))
@@ -751,6 +797,7 @@ def _network_source_names(config: AppConfig) -> set[str]:
         config.sources.visitors.name,
         config.sources.weather.name,
         config.sources.traffic.name,
+        *([config.sources.tourism.name] if config.sources.tourism is not None else []),
     }
 
 

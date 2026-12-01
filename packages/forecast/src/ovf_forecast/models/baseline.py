@@ -46,6 +46,7 @@ class BaselineModel:
         self._random_state = random_state
         self._model: HistGradientBoostingRegressor | None = None
         self._fallback: float = 0.0
+        self._columns: list[str] = list(FEATURE_COLUMNS)
 
     def fit(self, daily: pd.DataFrame) -> None:
         """Fit on every observed day of the training window."""
@@ -62,6 +63,12 @@ class BaselineModel:
             )
             self._model = None
             return
+        # A column with no value at all in the training window (an outside source that is
+        # not configured, or not yet published for these days) carries nothing to learn
+        # and breaks the binning, so it is left out of this fit and of its predictions.
+        matrix = model_matrix(usable)
+        self._columns = [column for column in matrix.columns if matrix[column].notna().any()]
+        categorical = [column for column in CATEGORICAL_FEATURES if column in self._columns]
         model = HistGradientBoostingRegressor(
             loss="poisson",
             learning_rate=0.05,
@@ -71,17 +78,17 @@ class BaselineModel:
             min_samples_leaf=8,
             l2_regularization=1.0,
             early_stopping=False,
-            categorical_features=list(CATEGORICAL_FEATURES),
+            categorical_features=categorical,
             random_state=self._random_state,
         )
-        model.fit(model_matrix(usable), target.loc[usable.index])
+        model.fit(matrix[self._columns], target.loc[usable.index])
         self._model = model
 
     def predict(self, future: pd.DataFrame) -> pd.Series:
         """Daily p50 for each future row."""
         if self._model is None:
             return pd.Series(np.full(len(future), self._fallback), index=future.index, dtype="float64")
-        values = np.asarray(self._model.predict(model_matrix(future)), dtype="float64")
+        values = np.asarray(self._model.predict(model_matrix(future)[self._columns]), dtype="float64")
         return pd.Series(np.maximum(values, 0.0), index=future.index, dtype="float64")
 
     def feature_importance(self, frame: pd.DataFrame) -> dict[str, float]:
@@ -92,7 +99,7 @@ class BaselineModel:
 
         result = permutation_importance(
             self._model,
-            model_matrix(frame),
+            model_matrix(frame)[self._columns],
             pd.to_numeric(frame[TARGET], errors="coerce").astype("float64"),
             n_repeats=5,
             random_state=self._random_state,
@@ -100,7 +107,7 @@ class BaselineModel:
         )
         return {
             column: float(value)
-            for column, value in zip(FEATURE_COLUMNS, result.importances_mean, strict=True)
+            for column, value in zip(self._columns, result.importances_mean, strict=True)
         }
 
 

@@ -25,6 +25,7 @@ WEATHER_DAILY = "weather_daily"
 TRAFFIC_HOURLY = "traffic_hourly"
 TICKETS_DAILY = "tickets_daily"
 CALENDAR_DAILY = "calendar_daily"
+TOURISM_MONTHLY = "tourism_monthly"
 
 HOURLY_TABLES = (VISITORS_HOURLY, WEATHER_HOURLY, TRAFFIC_HOURLY)
 

@@ -15,7 +15,10 @@ contract changes. Run order is **1 → 3 → 2**.
 
 `ovf_forecast` never calls an API. It reads `data/processed/` and writes
 `data/forecasts/`. The models and their measured backtest numbers are documented in
-[`docs/FORECAST_MODEL.md`](docs/FORECAST_MODEL.md).
+[`docs/FORECAST_MODEL.md`](docs/FORECAST_MODEL.md). Its `annual` command, a provisional
+monthly forecast for a whole year, is a separate and transparent construction rather than
+a fitted model; [`docs/ANNUAL_FORECAST.md`](docs/ANNUAL_FORECAST.md) explains every factor
+and its source.
 
 `packages/web` calls nothing at all, at build time or in the browser. It reads the same
 two directories from disk, writes six JSON files, and renders them into static HTML.
@@ -77,7 +80,7 @@ cp .env.example .env
 
 Real values are read from the process environment first, and from a repository-root
 `.env` (or `.env.local`) only as a fallback. Both are gitignored; `.env.example` is
-the template and holds no secrets. Open-Meteo and Eco-Counter need no authentication.
+the template and holds no secrets. Open-Meteo, Eco-Counter and Statistics Finland need no authentication.
 
 ## Commands
 
@@ -97,6 +100,7 @@ python -m ovf_forecast run --model baseline     # skip the slow comparison model
 python -m ovf_forecast run --venue 1 --horizon-days 30
 python -m ovf_forecast backtest --origins 12    # validate, write nothing
 python -m ovf_forecast report                   # print the last run's metrics
+python -m ovf_forecast annual --year 2027       # provisional monthly forecast for a whole year
 ```
 
 Accuracy evaluation trains on a window you choose, forecasts another, and says whether
@@ -141,7 +145,7 @@ Or through the Makefile: `make ingest`, `make ingest-full`, `make climatology`,
 | --- | --- |
 | `--days-back N` | Window is the last N days, ending today. Default 7. |
 | `--start` / `--end` | Explicit local day window. `--end` requires `--start` and defaults to today. |
-| `--source` | Repeatable or comma-separated: `visitors`, `weather`, `traffic`, `tickets`, `calendar`. |
+| `--source` | Repeatable or comma-separated: `visitors`, `weather`, `traffic`, `tourism`, `tickets`, `calendar`. |
 | `--venue` | Repeatable venue id. Limits *fetching* only, see below. |
 | `--today` | Override today's date, for reproducible runs. |
 | `--log-level` | `debug`, `info` (default), `warning`, `error`. |
@@ -283,6 +287,29 @@ either venue's door, and the configuration does not even record where it is: `si
 holds its sensor ids and nothing that would let anyone compute a distance. Any link to a
 venue belongs in the presentation layer and must be labelled as ambient context.
 
+Three sites are configured. The original `raatti` site reads the **Karjasilta** sensors
+(1.3 km from the venues; the id predates the naming and is kept so the raw cache stays
+valid). `etelainen_alikulku` (Eteläinen alikulku, 0.7 km) and `raatti_kapy` (the actual
+Raatti counter, 0.8 km) are the nearest city-centre counters that report the whole of 2026;
+Pikisaarensilta, Hollihaka, Patosilta and Erkkolan silta were checked and return little or
+no 2026 data. The forecast reads only the two centre sites, as their combined daily total
+(`ovf_forecast.dataset.TRAFFIC_FEATURE_SITES`).
+
+### Monthly tourism and school holidays
+
+`tourism_monthly.csv` holds `month, hotel_nights, airport_passengers` for Oulu: hotel nights
+from Statistics Finland table `matk/11lm` (municipality 564) and passengers at Oulu airport
+(EFOU) from `ilma/12ib`, both through the open PxWeb API. Every `run` that includes the
+`tourism` source refetches the whole series, because recent months get revised, and caches
+it under `data/raw/tourism/statfin/<fetch day>.json`; the table is built from the newest
+file. Figures appear about a month after the month ends.
+
+`config/school_holidays.csv` lists school breaks as `from, to, name, source` ranges.
+`calendar_daily.csv` carries them as `school_holiday_name` and `is_school_holiday`, and
+the calendar now reaches 45 days past the last data day, so a 30-day forecast knows its
+holidays. The `source` column says where each range comes from; spring 2026's winter
+break is inferred (week 10, as in 2027), and summer 2027's end is a placeholder.
+
 ### `weather_hourly.source`
 
 | Value | Meaning |
@@ -382,6 +409,7 @@ It fetches ten years of hourly history per venue and reduces it to
 | `config/sites.json` | Eco-Counter sites: `site_id`, display name, GraphQL `domain`, and the four sensor ids |
 | `config/sources.json` | Endpoints, cache directories, default window, HTTP timeout and retry policy, quality-gate thresholds |
 | `config/holidays.csv` | Maintained Finnish holiday calendar |
+| `config/school_holidays.csv` | Maintained Oulu school breaks as date ranges, with their source |
 
 Venues:
 

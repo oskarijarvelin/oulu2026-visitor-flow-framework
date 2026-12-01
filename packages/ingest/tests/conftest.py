@@ -19,6 +19,7 @@ from support import (
     FakeEcoCounter,
     FakeJaskaretail,
     FakeOpenMeteo,
+    FakeStatFin,
 )
 
 
@@ -64,4 +65,6 @@ def fake_clients(monkeypatch: pytest.MonkeyPatch) -> type[FakeJaskaretail]:
     monkeypatch.setattr(cli, "JaskaretailClient", FakeJaskaretail)
     monkeypatch.setattr(cli, "OpenMeteoClient", FakeOpenMeteo)
     monkeypatch.setattr(cli, "EcoCounterClient", FakeEcoCounter)
+    FakeStatFin.fail = False
+    monkeypatch.setattr(cli, "StatFinClient", FakeStatFin)
     return FakeJaskaretail

@@ -14,7 +14,7 @@ from __future__ import annotations
 import calendar
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
@@ -58,7 +58,21 @@ CALENDAR_FEATURES = (
     "is_last_workday_before_holiday",
     "week_of_year",
     "month",
+    "is_school_holiday",
 )
+
+# The two city-centre Eco-Counter sites closest to the venues (0.7-0.8 km) that report
+# a full year. Their daily total is a measure of how busy the centre is, not of the
+# venues; the model sees only its recent level, frozen at the origin like the visitor
+# level, because future traffic is no better known than future visitors.
+TRAFFIC_FEATURE_SITES = ("etelainen_alikulku", "raatti_kapy")
+TRAFFIC_COLUMNS = ("jk_in", "jk_out", "pp_in", "pp_out")
+
+# Statistics Finland publishes a month's tourism figures roughly a month after it ends.
+# A month counts as known only from its last day plus this many days, in training and
+# in forecasting alike, so no row ever sees a figure that had not been published yet.
+TOURISM_PUBLICATION_LAG_DAYS = 30
+TOURISM_SERIES = ("hotel_nights", "airport_passengers")
 
 # WMO code groups. The daily model sees the group, not the code, because 4.5 months of
 # data does not contain enough of any single code to learn from.
@@ -109,6 +123,12 @@ class ProcessedData:
     calendar_daily: pd.DataFrame
     climatology: dict[int, pd.DataFrame]
     ingest_manifest: dict[str, Any] | None
+    traffic_daily: pd.DataFrame = field(
+        default_factory=lambda: pd.DataFrame(columns=["date", "traffic_total"])
+    )
+    tourism_monthly: pd.DataFrame = field(
+        default_factory=lambda: pd.DataFrame(columns=["month", *TOURISM_SERIES])
+    )
 
     def venue(self, venue_id: int) -> Venue:
         """Return one venue by id."""
@@ -252,9 +272,11 @@ def load_dataset(root: Path | None = None) -> ProcessedData:
         tickets_daily=_read_optional_daily(processed / "tickets_daily.csv"),
         weather_daily=_read_daily(processed / "weather_daily.csv"),
         weather_hourly=_read_hourly(processed / "weather_hourly.csv"),
-        calendar_daily=_read_daily(processed / "calendar_daily.csv"),
+        calendar_daily=_with_school_holidays(_read_daily(processed / "calendar_daily.csv")),
         climatology=climatology,
         ingest_manifest=_read_json(processed / "manifest.json"),
+        traffic_daily=_read_traffic_daily(processed / "traffic_hourly.csv"),
+        tourism_monthly=_read_tourism(processed / "tourism_monthly.csv"),
     )
     log_event(
         "info",
@@ -266,6 +288,86 @@ def load_dataset(root: Path | None = None) -> ProcessedData:
         weather_days=len(data.weather_daily),
     )
     return data
+
+
+def _with_school_holidays(calendar: pd.DataFrame) -> pd.DataFrame:
+    """Make sure the calendar carries ``is_school_holiday``; an older ingest lacks it."""
+    if "is_school_holiday" not in calendar.columns:
+        calendar = calendar.assign(is_school_holiday=False)
+    return calendar
+
+
+def _read_traffic_daily(path: Path) -> pd.DataFrame:
+    """Daily total of the feature sites' counters, by local day.
+
+    A day counts only when every feature site answered for it, so a counter outage
+    shows up as a missing day rather than as a dip in the city's activity.
+    """
+    empty = pd.DataFrame(columns=["date", "traffic_total"])
+    if not path.is_file():
+        return empty
+    frame = pd.read_csv(path)
+    frame = frame.loc[frame["site_id"].isin(TRAFFIC_FEATURE_SITES)]
+    if frame.empty:
+        return empty
+    frame = frame.assign(
+        date=pd.to_datetime(frame["ts_local"].astype(str).str.slice(0, 10), format="%Y-%m-%d"),
+        total=frame[list(TRAFFIC_COLUMNS)].apply(pd.to_numeric, errors="coerce").sum(axis=1, min_count=1),
+    )
+    per_site = frame.groupby(["date", "site_id"])["total"].sum(min_count=1).unstack("site_id")
+    per_site = per_site.reindex(columns=list(TRAFFIC_FEATURE_SITES))
+    complete = per_site.dropna()
+    complete = complete.loc[(complete > 0).all(axis=1)]
+    return pd.DataFrame({"date": complete.index, "traffic_total": complete.sum(axis=1).to_numpy()})
+
+
+def _read_tourism(path: Path) -> pd.DataFrame:
+    """Monthly hotel nights and airport passengers, or an empty frame."""
+    if not path.is_file():
+        return pd.DataFrame(columns=["month", *TOURISM_SERIES])
+    frame = pd.read_csv(path, dtype={"month": str})
+    for column in TOURISM_SERIES:
+        frame[column] = pd.to_numeric(frame[column], errors="coerce").astype("float64")
+    return frame
+
+
+def tourism_expected(
+    tourism: pd.DataFrame, target_days: pd.Series, as_of_days: pd.Series
+) -> pd.DataFrame:
+    """Expected monthly tourism for each target day, as it could be known on ``as_of``.
+
+    For each series: last year's value for the target's month, scaled by the
+    year-on-year change of the newest month published by ``as_of``. The scale carries
+    the current year's momentum (the culture capital year runs well above 2025) and the
+    base carries the season, and both are known in advance.
+    """
+    columns = [f"{name}_expected" for name in TOURISM_SERIES]
+    result = pd.DataFrame(np.nan, index=target_days.index, columns=columns, dtype="float64")
+    if tourism.empty:
+        return result
+    series = {
+        name: {pd.Period(str(month), freq="M"): float(value)
+               for month, value in zip(tourism["month"], tourism[name], strict=True) if pd.notna(value)}
+        for name in TOURISM_SERIES
+    }
+    lag = pd.Timedelta(days=TOURISM_PUBLICATION_LAG_DAYS)
+    for index, (target, as_of) in enumerate(zip(target_days, as_of_days, strict=True)):
+        if pd.isna(target) or pd.isna(as_of):
+            continue
+        target_month = pd.Timestamp(target).to_period("M")
+        newest = (pd.Timestamp(as_of) - lag).to_period("M")
+        # The newest month whose publication date has passed.
+        if (newest.end_time.normalize() + lag) > pd.Timestamp(as_of):
+            newest -= 1
+        for name in TOURISM_SERIES:
+            values = series[name]
+            base = values.get(target_month - 12)
+            latest = values.get(newest)
+            previous = values.get(newest - 12)
+            if base is None or latest is None or not previous:
+                continue
+            result.iat[index, columns.index(f"{name}_expected")] = base * latest / previous
+    return result
 
 
 def _read_json(path: Path) -> dict[str, Any] | None:
@@ -535,6 +637,12 @@ def _join_covariates(data: ProcessedData, frame: pd.DataFrame, venue_id: int) ->
     )
     calendar_columns = ["date", "holiday_name", *CALENDAR_FEATURES]
     merged = merged.merge(data.calendar_daily[calendar_columns], on="date", how="left")
+    merged = merged.merge(data.traffic_daily, on="date", how="left")
+    # A training row may only know the tourism figures published before its own day.
+    expected = tourism_expected(
+        data.tourism_monthly, merged["date"], merged["date"] - pd.Timedelta(days=1)
+    )
+    merged = pd.concat([merged.reset_index(drop=True), expected.reset_index(drop=True)], axis=1)
     return add_derived_weather(merged)
 
 
@@ -604,6 +712,11 @@ def venue_future(
             record.update(_calendar_fallback(day))
         records.append(record)
     frame = pd.DataFrame.from_records(records)
+    # A forecast knows only what was published by its origin.
+    expected = tourism_expected(
+        data.tourism_monthly, frame["date"], pd.Series(pd.Timestamp(origin), index=frame.index)
+    )
+    frame = pd.concat([frame, expected], axis=1)
     return add_derived_weather(frame)
 
 
@@ -622,6 +735,7 @@ def _calendar_fallback(day: date) -> dict[str, Any]:
         "is_last_workday_before_holiday": False,
         "week_of_year": int(iso.week),
         "month": day.month,
+        "is_school_holiday": False,
     }
 
 

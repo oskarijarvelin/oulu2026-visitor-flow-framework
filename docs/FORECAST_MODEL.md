@@ -159,6 +159,31 @@ Toistuvat suljetut arkipäivät (`closed_weekdays`) eivät vaikuta tasoennustees
 oppii viikonpäivärytmin itse, ja maanantain ennuste pysyy pienenä ilman erillistä
 sääntöä.
 
+#### Ulkoiset syötteet: koululomat, matkailu ja keskustan laskurit
+
+Malli saa kolme uutta syötettä (`features.EXTERNAL_FEATURES` ja `is_school_holiday`):
+
+| Piirre | Mistä | Miten se pysyy vuotamattomana |
+| --- | --- | --- |
+| `is_school_holiday` | `config/school_holidays.csv` kalenterin kautta | Tiedetään etukäteen |
+| `traffic_7d` | Eteläisen alikulun ja Raatin laskurien päiväsumma, edellisten 7 päivän keskiarvo | Lukitaan origoon kuten kävijätaso |
+| `hotel_nights_expected`, `airport_passengers_expected` | Kohdekuukauden edellisvuoden arvo × uusimman julkaistun kuukauden vuosimuutos | Kuukausi tunnetaan vasta 30 päivää päättymisensä jälkeen, koulutuksessa ja ennustaessa |
+
+Vaikutus mitattiin poistamalla syöte kerrallaan (`OVF_EXCLUDE_FEATURES`), perusmalli,
+12 origon backtest 30.11.2026 aineistolla. MAE kaikki syötteet / ilman uusia:
+
+| Venue | 1–7 | 8–14 | 15–30 |
+| --- | --- | --- | --- |
+| Pekuri | 171,9 / 171,3 | 232,3 / 235,3 | 176,6 / 180,5 |
+| Kaupungintalo | 62,6 / 61,8 | 66,0 / 63,7 | 71,1 / 66,6 |
+
+Pekurilla matkailu ja laskurit parantavat pitkää horisonttia 1–2 %, Kaupungintalolla
+samat syötteet heikentävät sitä 4–7 %. Koululomien vaikutus on molemmilla nolla. Erot
+ovat pieniä ja osin kohinan rajoilla; syötteet pidetään mallissa, koska ne pyydettiin
+mukaan, ja ne voi poistaa ympäristömuuttujalla (esim. `OVF_EXCLUDE_FEATURES=traffic_7d`).
+Vuositason ennusteessa (`docs/ANNUAL_FORECAST.md`) samat lähteet ovat perustellumpia,
+koska siellä ne kantavat kuukausitason kehitystä eivätkä yksittäisen päivän vaihtelua.
+
 #### Mitatut piirretärkeydet
 
 Permutaatiotärkeys, MAE-asteikolla, koko koulutusjoukossa:

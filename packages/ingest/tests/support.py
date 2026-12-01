@@ -138,6 +138,30 @@ class FakeEcoCounter:
         return {"data": {"ecoCounterSiteData": rows}}
 
 
+class FakeStatFin:
+    """Two short monthly series in json-stat2, or an outage."""
+
+    fail = False
+
+    def __init__(self, config: AppConfig, session: Any = None) -> None:
+        self.config = config
+
+    @staticmethod
+    def _series(values: list[int]) -> dict[str, Any]:
+        months = [f"2025M{month:02d}" for month in range(1, len(values) + 1)]
+        return {
+            "id": ["timeperiod_m"],
+            "size": [len(values)],
+            "dimension": {"timeperiod_m": {"category": {"index": {m: i for i, m in enumerate(months)}}}},
+            "value": values,
+        }
+
+    def fetch(self) -> dict[str, Any]:
+        if self.fail:
+            raise RuntimeError("synthetic statfin outage")
+        return {"hotel": self._series([40000, 42000, 45000]), "airport": self._series([50000, 51000, 52000])}
+
+
 def helsinki_midnight_utc(day: date) -> datetime:
     """Local midnight of a day, as a UTC instant."""
     return local_midnight(day, tz_of("Europe/Helsinki")).astimezone(UTC)

@@ -158,6 +158,32 @@ alike, and they had also widened the prediction intervals.
 Recurring closed weekdays (`closed_weekdays`) do not affect the level forecast: the model
 learns the weekday rhythm itself, and Monday's forecast stays small without a separate rule.
 
+#### Outside inputs: school holidays, tourism and city-centre counters
+
+The model takes three new inputs (`features.EXTERNAL_FEATURES` and `is_school_holiday`):
+
+| Feature | Where from | How it stays leak-free |
+| --- | --- | --- |
+| `is_school_holiday` | `config/school_holidays.csv` via the calendar | Known in advance |
+| `traffic_7d` | Daily total of the Eteläinen alikulku and Raatti counters, mean of the previous 7 days | Frozen at the origin like the visitor level |
+| `hotel_nights_expected`, `airport_passengers_expected` | Last year's value for the target month × the newest published month's year-on-year change | A month counts as known only 30 days after it ends, in training and in forecasting |
+
+The effect was measured by removing one input at a time (`OVF_EXCLUDE_FEATURES`), baseline
+model, 12-origin backtest on the 30 Nov 2026 data. MAE with all inputs / without the new ones:
+
+| Venue | 1–7 | 8–14 | 15–30 |
+| --- | --- | --- | --- |
+| Pekuri | 171.9 / 171.3 | 232.3 / 235.3 | 176.6 / 180.5 |
+| Kaupungintalo | 62.6 / 61.8 | 66.0 / 63.7 | 71.1 / 66.6 |
+
+At Pekuri tourism and the counters improve the long horizon by 1–2%; at Kaupungintalo the
+same inputs worsen it by 4–7%. School holidays have no effect at either venue. The
+differences are small and partly within the noise; the inputs stay in the model because they
+were asked for, and an environment variable removes them (e.g.
+`OVF_EXCLUDE_FEATURES=traffic_7d`). In the annual forecast (`docs/ANNUAL_FORECAST.md`) the
+same sources are better justified, because there they carry the monthly trend rather than a
+single day's variation.
+
 #### Measured feature importances
 
 Permutation importance, on the MAE scale, over the whole training set:

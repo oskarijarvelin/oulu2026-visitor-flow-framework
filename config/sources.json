@@ -42,7 +42,19 @@
   },
   "calendar": {
     "name": "calendar",
-    "holidays_path": "config/holidays.csv"
+    "holidays_path": "config/holidays.csv",
+    "school_holidays_path": "config/school_holidays.csv"
+  },
+  "tourism": {
+    "name": "statfin-tourism",
+    "api_url": "https://pxdata.stat.fi/PXWeb/api/v1/en/StatFin",
+    "hotel_table": "matk/11lm.px",
+    "municipality_code": "564",
+    "airport_table": "ilma/12ib.px",
+    "airport_code": "EFOU",
+    "first_month": "2019M01",
+    "raw_dir": "data/raw/tourism",
+    "key": "statfin"
   },
   "quality_gates": {
     "max_visitor_gap_hours": 48,

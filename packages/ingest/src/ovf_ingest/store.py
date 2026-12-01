@@ -156,6 +156,19 @@ def read_holidays(config: AppConfig) -> pd.DataFrame:
     return frame
 
 
+def read_school_holidays(config: AppConfig) -> pd.DataFrame:
+    """Read the maintained school holiday ranges (``from``, ``to``, ``name``)."""
+    path = config.path(config.sources.calendar.school_holidays_path)
+    if not path.is_file():
+        log_event("warning", "calendar", "School holiday file missing", path=str(path))
+        return pd.DataFrame(columns=["from", "to", "name"])
+    frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+    missing = {"from", "to", "name"} - set(frame.columns)
+    if missing:
+        raise ValueError(f"School holiday file {path} is missing columns: {sorted(missing)}")
+    return frame
+
+
 def read_tickets_csv(path: Path) -> pd.DataFrame:
     """Read a manually maintained ticket sales CSV as raw strings."""
     if not path.is_file():

@@ -111,6 +111,27 @@ class CalendarSourceConfig(BaseModel):
 
     name: str = "calendar"
     holidays_path: str = "config/holidays.csv"
+    school_holidays_path: str = "config/school_holidays.csv"
+
+
+class TourismSourceConfig(BaseModel):
+    """Statistics Finland PxWeb tables for monthly hotel nights and airport passengers.
+
+    Both are published about a month after the month ends, so they describe the level
+    of tourism rather than any single day.
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    name: str = "statfin-tourism"
+    api_url: str = "https://pxdata.stat.fi/PXWeb/api/v1/en/StatFin"
+    hotel_table: str = "matk/11lm.px"
+    municipality_code: str = "564"
+    airport_table: str = "ilma/12ib.px"
+    airport_code: str = "EFOU"
+    first_month: str = "2019M01"
+    raw_dir: str = "data/raw/tourism"
+    key: str = "statfin"
 
 
 class QualityGateConfig(BaseModel):
@@ -145,6 +166,7 @@ class SourcesConfig(BaseModel):
     traffic: TrafficSourceConfig
     tickets: TicketsSourceConfig = Field(default_factory=TicketsSourceConfig)
     calendar: CalendarSourceConfig = Field(default_factory=CalendarSourceConfig)
+    tourism: TourismSourceConfig | None = None
     quality_gates: QualityGateConfig = Field(default_factory=QualityGateConfig)
     climatology: ClimatologyConfig = Field(default_factory=ClimatologyConfig)
     processed_dir: str = "data/processed"

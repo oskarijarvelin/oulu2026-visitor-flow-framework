@@ -10,6 +10,28 @@
         "PP_IN": "karjasilta_4",
         "PP_OUT": "karjasilta_3"
       }
+    },
+    {
+      "site_id": "etelainen_alikulku",
+      "name": "Eteläinen alikulku",
+      "domain": "Oulu_Kapy",
+      "sensors": {
+        "JK_IN": "etelainen-alikulku_1",
+        "JK_OUT": "etelainen-alikulku_2",
+        "PP_IN": "etelainen-alikulku_3",
+        "PP_OUT": "etelainen-alikulku_4"
+      }
+    },
+    {
+      "site_id": "raatti_kapy",
+      "name": "Raatti",
+      "domain": "Oulu_Kapy",
+      "sensors": {
+        "JK_IN": "raatti_1",
+        "JK_OUT": "raatti_2",
+        "PP_IN": "raatti_3",
+        "PP_OUT": "raatti_4"
+      }
     }
   ]
 }
