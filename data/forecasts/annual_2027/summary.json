@@ -1,0 +1,113 @@
+{
+  "year": 2027,
+  "kind": "provisional monthly forecast from named factors, not a fitted model",
+  "assumptions_file": "config/annual_assumptions.json",
+  "venues": [
+    {
+      "venue_id": 1,
+      "venue_name": "Pekuri",
+      "series": "visitor_events",
+      "base_year": 2026,
+      "weekday_factors": {
+        "0": 0.714,
+        "1": 0.962,
+        "2": 0.934,
+        "3": 1.032,
+        "4": 1.097,
+        "5": 1.505,
+        "6": 0.756
+      },
+      "holiday_factor": 0.863,
+      "school_holiday_factor": 1.043,
+      "weather_coefficients": {
+        "per_degree": -0.0096,
+        "per_mm": 0.0081
+      },
+      "tourism_ratio_by_month": {
+        "01": 0.9338,
+        "02": 0.9062,
+        "03": 0.9497,
+        "04": 0.867,
+        "05": 0.8864,
+        "06": 0.7887,
+        "07": 0.7963,
+        "08": 0.8995,
+        "09": 0.8573,
+        "10": 0.8595,
+        "11": 0.8715,
+        "12": 0.8715
+      },
+      "traffic_ratio": 0.7911,
+      "population_ratio": 1.0101,
+      "derived_base_months": {
+        "01": [
+          "02",
+          "11"
+        ],
+        "12": [
+          "11",
+          "10"
+        ]
+      },
+      "total": {
+        "low": 108754,
+        "p50": 169999,
+        "high": 214291,
+        "actual_base_year_observed_months": 151143
+      }
+    },
+    {
+      "venue_id": 2,
+      "venue_name": "Kaupungintalo",
+      "series": "visitor_events",
+      "base_year": 2026,
+      "weekday_factors": {
+        "0": 0.143,
+        "1": 1.202,
+        "2": 1.164,
+        "3": 1.331,
+        "4": 1.163,
+        "5": 1.223,
+        "6": 0.772
+      },
+      "holiday_factor": 0.926,
+      "school_holiday_factor": 0.881,
+      "weather_coefficients": {
+        "per_degree": 0.02,
+        "per_mm": 0.009
+      },
+      "tourism_ratio_by_month": {
+        "01": 0.9338,
+        "02": 0.9062,
+        "03": 0.9497,
+        "04": 0.867,
+        "05": 0.8864,
+        "06": 0.7887,
+        "07": 0.7963,
+        "08": 0.8995,
+        "09": 0.8573,
+        "10": 0.8595,
+        "11": 0.8715,
+        "12": 0.8715
+      },
+      "traffic_ratio": 0.7911,
+      "population_ratio": 1.0101,
+      "derived_base_months": {
+        "01": [
+          "02",
+          "11"
+        ],
+        "12": [
+          "11",
+          "10"
+        ]
+      },
+      "total": {
+        "low": 32255,
+        "p50": 54159,
+        "high": 71993,
+        "actual_base_year_observed_months": 54773
+      }
+    }
+  ]
+}

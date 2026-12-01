@@ -1,0 +1,46 @@
+{
+  "description": "Inputs for the annual (monthly) forecast that are not in data/processed: published forecasts for the economy and the population, and the elasticities that turn each driver into a visitor effect. Every number carries its source; an elasticity is a modelling assumption, stated as such, with the range used for the low and high scenarios.",
+  "year": 2027,
+  "population": {
+    "municipality": "Oulu (564)",
+    "values": {"2026": 222209, "2027": 224449},
+    "source": "Statistics Finland, population projection 2024, table vaenn/14wx (fetched 30 Nov 2026)",
+    "elasticity": {"central": 1.0, "low": 0.5, "high": 1.0},
+    "note": "A visit rate per resident held constant means visits grow with the population."
+  },
+  "economy": {
+    "real_private_consumption_growth_2027": {"central": 0.015, "low": 0.008, "high": 0.020},
+    "gdp_growth_2027": 0.016,
+    "unemployment_rate": {"2026": 0.104, "2027": 0.098},
+    "inflation_2027": 0.016,
+    "sources": [
+      "Ministry of Finance, Economic Survey summer 2026: GDP +1.6% in 2027, private consumption strengthening after +0.8% in 2026",
+      "Kuntarahoitus economic forecast, September 2026: private consumption volume +2.0% in 2027",
+      "Bank of Finland interim forecast 15 Sep 2026: unemployment 10.4% in 2026, 9.8% in 2027",
+      "Bank of Finland forecast June 2026: inflation 1.6% in 2027"
+    ],
+    "elasticity": {"central": 1.0, "low": 0.5, "high": 1.5},
+    "note": "Museum and culture visits are discretionary leisure spending; an elasticity of about one to real private consumption is assumed, not measured."
+  },
+  "tourism": {
+    "scenario": "The European Capital of Culture year lifts 2026 above trend. 2027 is assumed to return to the 2025 level grown by the pre-2026 trend, so the 2026 bump fades.",
+    "trend_years": [2022, 2023, 2024, 2025],
+    "elasticity": {"central": 0.5, "low": 0.75, "high": 0.25},
+    "note": "Share of venue visits that move with Oulu's hotel nights and airport passengers. Not identifiable from one year of venue data; 0.5 is an assumption. The low scenario uses the larger elasticity because the tourism factor is below one."
+  },
+  "traffic": {
+    "sites": ["etelainen_alikulku", "raatti_kapy", "raatti"],
+    "recent_months": 4,
+    "elasticity": {"central": 0.3, "low": 0.5, "high": 0.0},
+    "note": "City-centre counter totals, latest months against the same months a year earlier. The counters have known outages, so the trend gets a small weight."
+  },
+  "programme": {
+    "factor": {"central": 1.0, "low": 0.8, "high": 1.0},
+    "note": "2026 venue programme was part of the culture capital year. The low scenario assumes 20% fewer visits if the 2027 programme is lighter. No 2027 programme data was available."
+  },
+  "monthly_error": {
+    "1": 0.12,
+    "2": 0.18,
+    "note": "Average monthly-total miss of the weekday-average rule in the April-November 2026 replay, per venue; widens the scenario band."
+  }
+}

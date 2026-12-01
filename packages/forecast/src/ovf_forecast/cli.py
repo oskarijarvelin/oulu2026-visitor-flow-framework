@@ -506,6 +506,16 @@ def _available_series(
     return tuple(available)
 
 
+def command_annual(data: ProcessedData, args: argparse.Namespace) -> int:
+    """Write ``data/forecasts/annual_<year>/``: one monthly table per venue plus a summary."""
+    from .annual import run_annual
+
+    year = args.year or (max(data.visitors_daily["date"]).year + 1)
+    out_dir = run_annual(data, int(year))
+    log_event("info", "annual", "Annual forecast finished", path=str(out_dir))
+    return EXIT_OK
+
+
 def command_backtest(data: ProcessedData, args: argparse.Namespace) -> int:
     """Run the rolling origin backtest and print the metrics, writing nothing."""
     config = BacktestConfig(horizon_days=args.horizon_days, max_origins=args.origins)
@@ -995,6 +1005,12 @@ def build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("--as-of", default=None, help="Override the run timestamp, for reproducible runs")
     _add_language_argument(run_parser, default=None)
     run_parser.set_defaults(handler=command_run)
+
+    annual_parser = subparsers.add_parser(
+        "annual", help="Provisional monthly forecast for a whole year, from named factors"
+    )
+    annual_parser.add_argument("--year", type=int, default=None, help="Target year (default: next year)")
+    annual_parser.set_defaults(handler=command_annual)
 
     backtest_parser = subparsers.add_parser("backtest", help="Validate without writing forecasts")
     _add_shared_arguments(backtest_parser)
