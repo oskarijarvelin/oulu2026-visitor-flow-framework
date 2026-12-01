@@ -4,7 +4,7 @@ Run id: `eval_v1_2026-09-30_2026-10-01_2026-10-31_baseline-prophet_xgb`
 
 ## 1. Verdict
 
-Window 2026-10-01–2026-10-31 (31 days), training ends 2026-09-30, training window all, weather mode operational. Venue 1 (Pekuri): the model baseline made a mean daily error of 100.9 visitors, the main reference climatology_dow 112.0. No difference was detected: -11.1 visitors per day (95 % interval -20.9…+15.5). This sample (31 days) would only have resolved a difference of 39.7 visitors, i.e. 35.4 % of the reference's MAE; "no difference" therefore does not mean equivalence. The total for the period: forecast 12,493, actual 12,198, difference +2.4 %, 80 % interval 11,319–18,665. Venue 1 (Pekuri): the model prophet_xgb made a mean daily error of 149.7 visitors, the main reference climatology_dow 112.0. The model loses to the reference statistically: a difference of +37.7 visitors per day (95 % interval +2.9…+100.0). The simple rule climatology_dow is better than the model on this window. This sample (31 days) would only have resolved a difference of 46.9 visitors, i.e. 41.9 % of the reference's MAE. The total for the period: forecast 16,245, actual 12,198, difference +33.2 %, 80 % interval 13,196–21,232. Venue 2 (Kaupungintalo): the model baseline made a mean daily error of 49.0 visitors, the main reference climatology_dow 57.1. No difference was detected: -8.2 visitors per day (95 % interval -18.6…+6.1). This sample (31 days) would only have resolved a difference of 15.7 visitors, i.e. 27.5 % of the reference's MAE; "no difference" therefore does not mean equivalence. The total for the period: forecast 4,446, actual 3,840, difference +15.8 %, 80 % interval 4,161–29,819. Venue 2 (Kaupungintalo): the model prophet_xgb made a mean daily error of 42.5 visitors, the main reference climatology_dow 57.1. No difference was detected: -14.6 visitors per day (95 % interval -29.4…+1.9). This sample (31 days) would only have resolved a difference of 22.9 visitors, i.e. 40.1 % of the reference's MAE; "no difference" therefore does not mean equivalence. The total for the period: forecast 3,149, actual 3,840, difference -18.0 %, 80 % interval 2,925–6,345. A single window's result is descriptive, not probative: the actual evidence comes from pooling several windows.
+Window 2026-10-01–2026-10-31 (31 days), training ends 2026-09-30, training window all, weather mode operational. Venue 1 (Pekuri): the model baseline made a mean daily error of 103.1 visitors, the main reference climatology_dow 112.0. No difference was detected: -9.0 visitors per day (95 % interval -17.1…+18.4). This sample (31 days) would only have resolved a difference of 42.1 visitors, i.e. 37.6 % of the reference's MAE; "no difference" therefore does not mean equivalence. The total for the period: forecast 12,678, actual 12,198, difference +3.9 %, 80 % interval 11,833–19,306. Venue 1 (Pekuri): the model prophet_xgb made a mean daily error of 166.1 visitors, the main reference climatology_dow 112.0. The model loses to the reference statistically: a difference of +54.1 visitors per day (95 % interval +15.7…+116.3). The simple rule climatology_dow is better than the model on this window. This sample (31 days) would only have resolved a difference of 51.8 visitors, i.e. 46.2 % of the reference's MAE. The total for the period: forecast 17,007, actual 12,198, difference +39.4 %, 80 % interval 14,183–22,347. Venue 2 (Kaupungintalo): the model baseline made a mean daily error of 50.1 visitors, the main reference climatology_dow 57.1. No difference was detected: -7.0 visitors per day (95 % interval -21.5…+7.5). This sample (31 days) would only have resolved a difference of 15.4 visitors, i.e. 26.9 % of the reference's MAE; "no difference" therefore does not mean equivalence. The total for the period: forecast 4,586, actual 3,840, difference +19.4 %, 80 % interval 4,480–30,722. Venue 2 (Kaupungintalo): the model prophet_xgb made a mean daily error of 42.1 visitors, the main reference climatology_dow 57.1. No difference was detected: -15.0 visitors per day (95 % interval -31.6…+3.2). This sample (31 days) would only have resolved a difference of 23.7 visitors, i.e. 41.5 % of the reference's MAE; "no difference" therefore does not mean equivalence. The total for the period: forecast 3,145, actual 3,840, difference -18.1 %, 80 % interval 3,088–6,750. A single window's result is descriptive, not probative: the actual evidence comes from pooling several windows.
 
 ## 2. The window and the setup
 
@@ -30,10 +30,10 @@ The prediction interval quantiles come from a nested backtest run entirely insid
 
 | Model | Forecast | Actual | Difference | Difference % | 80 % interval | Interval covers | Naive daily sum interval |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | 12,493 | 12,198 | +295 | +2.4 % | 11,319 – 18,665 | yes | 6,974 – 26,171 |
+| baseline | 12,678 | 12,198 | +480 | +3.9 % | 11,833 – 19,306 | yes | 7,235 – 27,253 |
 | climatology_dow | 14,380 | 12,198 | +2,182 | +17.9 % | 13,568 – 18,141 | no | 8,872 – 24,859 |
 | moving_average_28d | 15,304 | 12,198 | +3,106 | +25.5 % | 13,161 – 18,911 | no | 8,570 – 26,253 |
-| prophet_xgb | 16,245 | 12,198 | +4,047 | +33.2 % | 13,196 – 21,232 | no | 8,245 – 28,850 |
+| prophet_xgb | 17,007 | 12,198 | +4,809 | +39.4 % | 14,183 – 22,347 | no | 8,824 – 30,381 |
 | seasonal_naive | 13,874 | 12,198 | +1,676 | +13.7 % | 12,618 – 18,808 | no | 7,555 – 25,952 |
 
 The interval for the total is simulated: the daily relative errors of the backtest inside the training window are bootstrapped in blocks into whole periods, each simulated path is summed, and the interval is read from the distribution of those sums. The last column shows where summing the daily p10 and p90 values would have led; it assumes every day's error points the same way and is not an interval for the total.
@@ -44,10 +44,10 @@ Weather mode `operational`. Pinball loss for the quantiles 0.1 / 0.5 / 0.9.
 
 | Model | Horizon | MAE | RMSE | MASE | Bias | Pinball 0.1 | Pinball 0.5 | Pinball 0.9 | Coverage 80 % | sMAPE | n |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | all | 100.9 | 121.6 | 0.566 | +9.5 | 21.0 | 50.5 | 45.1 | 0.97 | 25.2 | 31 |
-| baseline | 1-7 | 86.9 | 92.5 | 0.487 | +29.5 | 14.4 | 43.5 | 27.1 | 1.00 | 25.0 | 7 |
-| baseline | 8-14 | 121.9 | 152.2 | 0.683 | +93.9 | 24.4 | 60.9 | 44.2 | 0.86 | 30.3 | 7 |
-| baseline | 15-30 | 98.1 | 118.0 | 0.550 | -33.5 | 22.3 | 49.0 | 52.8 | 1.00 | 23.3 | 17 |
+| baseline | all | 103.1 | 124.9 | 0.578 | +15.5 | 21.4 | 51.5 | 48.6 | 0.87 | 25.8 | 31 |
+| baseline | 1-7 | 90.9 | 102.7 | 0.510 | +46.8 | 14.7 | 45.5 | 34.2 | 0.86 | 26.0 | 7 |
+| baseline | 8-14 | 131.6 | 158.2 | 0.738 | +108.3 | 26.8 | 65.8 | 56.5 | 0.57 | 32.4 | 7 |
+| baseline | 15-30 | 96.3 | 117.5 | 0.540 | -35.6 | 22.0 | 48.1 | 51.2 | 1.00 | 23.0 | 17 |
 | climatology_dow | all | 112.0 | 132.9 | 0.628 | +70.4 | 16.5 | 56.0 | 40.8 | 0.81 | 27.9 | 31 |
 | climatology_dow | 1-7 | 102.0 | 120.8 | 0.572 | +89.6 | 12.2 | 51.0 | 37.1 | 0.71 | 28.4 | 7 |
 | climatology_dow | 8-14 | 131.4 | 151.0 | 0.737 | +95.2 | 18.6 | 65.7 | 39.6 | 0.86 | 32.6 | 7 |
@@ -56,10 +56,10 @@ Weather mode `operational`. Pinball loss for the quantiles 0.1 / 0.5 / 0.9.
 | moving_average_28d | 1-7 | 146.7 | 179.7 | 0.823 | +126.2 | 26.7 | 73.4 | 39.2 | 0.71 | 38.2 | 7 |
 | moving_average_28d | 8-14 | 131.8 | 151.4 | 0.739 | +131.8 | 15.3 | 65.9 | 41.0 | 0.86 | 32.6 | 7 |
 | moving_average_28d | 15-30 | 129.6 | 150.4 | 0.726 | +76.4 | 17.6 | 64.8 | 49.7 | 0.88 | 30.3 | 17 |
-| prophet_xgb | all | 149.7 | 187.7 | 0.839 | +130.5 | 21.2 | 74.9 | 53.7 | 0.87 | 33.8 | 31 |
-| prophet_xgb | 1-7 | 93.8 | 113.5 | 0.526 | +74.5 | 12.7 | 46.9 | 32.8 | 1.00 | 26.4 | 7 |
-| prophet_xgb | 8-14 | 273.5 | 303.0 | 1.534 | +273.5 | 37.8 | 136.8 | 66.3 | 0.43 | 54.8 | 7 |
-| prophet_xgb | 15-30 | 121.8 | 145.4 | 0.683 | +94.7 | 17.9 | 60.9 | 57.2 | 1.00 | 28.1 | 17 |
+| prophet_xgb | all | 166.1 | 206.8 | 0.931 | +155.1 | 24.7 | 83.1 | 58.7 | 0.84 | 36.5 | 31 |
+| prophet_xgb | 1-7 | 97.5 | 114.9 | 0.547 | +80.9 | 12.4 | 48.8 | 38.1 | 1.00 | 26.9 | 7 |
+| prophet_xgb | 8-14 | 296.8 | 326.7 | 1.664 | +296.8 | 57.4 | 148.4 | 70.8 | 0.43 | 57.9 | 7 |
+| prophet_xgb | 15-30 | 140.6 | 169.1 | 0.788 | +127.4 | 16.4 | 70.3 | 62.1 | 0.94 | 31.6 | 17 |
 | seasonal_naive | all | 113.4 | 143.5 | 0.636 | +54.1 | 21.1 | 56.7 | 44.4 | 0.90 | 27.4 | 31 |
 | seasonal_naive | 1-7 | 117.4 | 142.4 | 0.658 | +68.0 | 16.7 | 58.7 | 39.0 | 0.86 | 30.8 | 7 |
 | seasonal_naive | 8-14 | 131.3 | 168.2 | 0.736 | +73.6 | 28.2 | 65.6 | 41.7 | 0.86 | 32.0 | 7 |
@@ -73,8 +73,8 @@ The main reference on this window: **climatology_dow** (MAE 112.0). The referenc
 
 | Model | Mean difference d | 95 % interval | Verdict | Skill score | Skill 95 % interval | MDE | MDE / reference MAE | DM | DM p (raw) | DM p (Holm) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | -11.1 | -20.9 … +15.5 | no detectable difference from the reference | 0.099 | -0.157 … 0.176 | 39.7 | 35.4 % | -0.81 | 0.511 | 0.815 |
-| prophet_xgb | +37.7 | +2.9 … +100.0 | worse than the reference | -0.336 | -0.923 … -0.027 | 46.9 | 41.9 % | 1.31 | 0.272 | 0.815 |
+| baseline | -9.0 | -17.1 … +18.4 | no detectable difference from the reference | 0.080 | -0.191 … 0.142 | 42.1 | 37.6 % | -0.59 | 0.728 | 0.918 |
+| prophet_xgb | +54.1 | +15.7 … +116.3 | worse than the reference | -0.483 | -1.060 … -0.144 | 51.8 | 46.2 % | 1.86 | 0.126 | 0.504 |
 
 `d` is the difference between the model's and the reference's absolute daily errors; negative means the model is closer. The interval comes from a moving block bootstrap (block 7 days), which is this assessment's primary method.
 
@@ -86,8 +86,8 @@ The main reference on this window: **climatology_dow** (MAE 112.0). The referenc
 
 | Model | Coverage 80 % | Clopper-Pearson 95 % | Calibration | Bias | Bias 95 % interval | Bias % of actual | Bias verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | 0.97 (30/31) | 0.83 … 1.00 | too wide | +9.5 | -44.0 … +65.5 | +2.4 % | no systematic bias |
-| prophet_xgb | 0.87 (27/31) | 0.70 … 0.96 | calibrated | +130.5 | +77.0 … +207.3 | +33.2 % | systematically overestimates |
+| baseline | 0.87 (27/31) | 0.70 … 0.96 | calibrated | +15.5 | -37.6 … +75.9 | +3.9 % | no systematic bias |
+| prophet_xgb | 0.84 (26/31) | 0.66 … 0.95 | calibrated | +155.1 | +103.9 … +227.4 | +39.4 % | systematically overestimates |
 
 Calibration is "calibrated" when 0.80 falls inside the Clopper-Pearson exact binomial interval. Bias is the mean signed error (forecast minus actual); if its interval does not contain zero, the model systematically over- or underestimates.
 
@@ -95,8 +95,8 @@ Calibration is "calibrated" when 0.80 falls inside the Clopper-Pearson exact bin
 
 | Model | perfect MAE | operational MAE | climatology MAE | Improvement from the weather (climatology − perfect) | Share of the climatology MAE |
 | --- | --- | --- | --- | --- | --- |
-| baseline | 110.0 | 100.9 | 108.6 | -1.4 | -1.3 % |
-| prophet_xgb | 151.2 | 149.7 | 156.5 | +5.3 | 3.4 % |
+| baseline | 114.8 | 103.1 | 111.1 | -3.7 | -3.3 % |
+| prophet_xgb | 162.3 | 166.1 | 172.4 | +10.2 | 5.9 % |
 
 `perfect` is the upper bound: what the model could do if the weather were known exactly. `climatology` is the lower bound: what it can do without a weather forecast. `operational` is the most realistic estimate and assumes a good weather forecast. The improvement from the weather is the `climatology` MAE minus the `perfect` MAE: **a positive figure means that knowing the weather helps**, and it is the share of the model's accuracy that rests on knowing the weather.
 
@@ -115,20 +115,20 @@ Calibration is "calibrated" when 0.80 falls inside the Clopper-Pearson exact bin
 | Day | Weekday | Actual | Forecast | Error | Possible cause |
 | --- | --- | --- | --- | --- | --- |
 | 2026-10-09 | Friday | 232 | 546 | +314 | heavy rain 6.8 mm |
-| 2026-10-17 | Saturday | 691 | 459 | -232 | the model got climatology weather (horizon 17 days); weekend |
-| 2026-10-22 | Thursday | 660 | 451 | -209 | the model got climatology weather (horizon 22 days) |
-| 2026-10-25 | Sunday | 464 | 295 | -169 | the model got climatology weather (horizon 25 days); weekend |
-| 2026-10-23 | Friday | 509 | 350 | -159 | the model got climatology weather (horizon 23 days) |
+| 2026-10-17 | Saturday | 691 | 458 | -233 | the model got climatology weather (horizon 17 days); weekend |
+| 2026-10-22 | Thursday | 660 | 447 | -213 | the model got climatology weather (horizon 22 days) |
+| 2026-10-05 | Monday | 228 | 419 | +191 | no identified cause, possibly an event the model does not know about |
+| 2026-10-14 | Wednesday | 345 | 526 | +181 | no identified cause, possibly an event the model does not know about |
 
 **prophet_xgb**
 
 | Day | Weekday | Actual | Forecast | Error | Possible cause |
 | --- | --- | --- | --- | --- | --- |
-| 2026-10-09 | Friday | 232 | 686 | +454 | heavy rain 6.8 mm |
-| 2026-10-10 | Saturday | 455 | 820 | +365 | weekend |
-| 2026-10-13 | Tuesday | 297 | 649 | +352 | no identified cause, possibly an event the model does not know about |
-| 2026-10-14 | Wednesday | 345 | 665 | +320 | no identified cause, possibly an event the model does not know about |
-| 2026-10-26 | Monday | 240 | 483 | +243 | the model got climatology weather (horizon 26 days) |
+| 2026-10-09 | Friday | 232 | 739 | +507 | heavy rain 6.8 mm |
+| 2026-10-10 | Saturday | 455 | 862 | +407 | weekend |
+| 2026-10-13 | Tuesday | 297 | 658 | +361 | no identified cause, possibly an event the model does not know about |
+| 2026-10-14 | Wednesday | 345 | 670 | +325 | no identified cause, possibly an event the model does not know about |
+| 2026-10-31 | Saturday | 418 | 713 | +295 | public holiday: Pyhäinpäivä; the model got climatology weather (horizon 31 days); weekend |
 
 This is the most practical part of the report: it says what the model is missing. A recurring cause in the same column is a direct proposal for the next feature.
 
@@ -138,10 +138,10 @@ This is the most practical part of the report: it says what the model is missing
 
 | Model | Forecast | Actual | Difference | Difference % | 80 % interval | Interval covers | Naive daily sum interval |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | 4,446 | 3,840 | +606 | +15.8 % | 4,161 – 29,819 | no | 2,003 – 10,196 |
+| baseline | 4,586 | 3,840 | +746 | +19.4 % | 4,480 – 30,722 | no | 2,303 – 10,896 |
 | climatology_dow | 5,278 | 3,840 | +1,438 | +37.5 % | 4,740 – 5,967 | no | 2,736 – 8,566 |
 | moving_average_28d | 5,023 | 3,840 | +1,183 | +30.8 % | 4,307 – 6,170 | no | 450 – 9,638 |
-| prophet_xgb | 3,149 | 3,840 | -691 | -18.0 % | 2,925 – 6,345 | yes | 1,058 – 7,534 |
+| prophet_xgb | 3,145 | 3,840 | -695 | -18.1 % | 3,088 – 6,750 | yes | 1,456 – 7,830 |
 | seasonal_naive | 5,313 | 3,840 | +1,473 | +38.4 % | 4,913 – 7,922 | no | 2,359 – 9,498 |
 
 The interval for the total is simulated: the daily relative errors of the backtest inside the training window are bootstrapped in blocks into whole periods, each simulated path is summed, and the interval is read from the distribution of those sums. The last column shows where summing the daily p10 and p90 values would have led; it assumes every day's error points the same way and is not an interval for the total.
@@ -152,10 +152,10 @@ Weather mode `operational`. Pinball loss for the quantiles 0.1 / 0.5 / 0.9.
 
 | Model | Horizon | MAE | RMSE | MASE | Bias | Pinball 0.1 | Pinball 0.5 | Pinball 0.9 | Coverage 80 % | sMAPE | n |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | all | 49.0 | 60.4 | 0.527 | +19.6 | 8.0 | 24.5 | 20.5 | 0.90 | 39.0 | 31 |
-| baseline | 1-7 | 54.1 | 62.4 | 0.582 | -10.3 | 11.0 | 27.1 | 28.0 | 1.00 | 36.2 | 7 |
-| baseline | 8-14 | 29.9 | 36.9 | 0.322 | +29.1 | 3.3 | 14.9 | 20.8 | 0.86 | 21.3 | 7 |
-| baseline | 15-30 | 54.7 | 67.0 | 0.589 | +27.9 | 8.7 | 27.4 | 17.3 | 0.88 | 47.4 | 17 |
+| baseline | all | 50.1 | 65.6 | 0.539 | +24.1 | 8.5 | 25.1 | 22.8 | 0.90 | 38.9 | 31 |
+| baseline | 1-7 | 64.8 | 73.5 | 0.697 | -17.1 | 10.4 | 32.4 | 27.0 | 1.00 | 44.1 | 7 |
+| baseline | 8-14 | 28.6 | 38.8 | 0.308 | +27.2 | 5.2 | 14.3 | 22.1 | 0.86 | 23.5 | 7 |
+| baseline | 15-30 | 52.9 | 70.7 | 0.569 | +39.7 | 9.1 | 26.4 | 21.3 | 0.88 | 43.0 | 17 |
 | climatology_dow | all | 57.1 | 70.7 | 0.615 | +46.4 | 8.6 | 28.6 | 15.4 | 0.81 | 42.1 | 31 |
 | climatology_dow | 1-7 | 43.2 | 48.3 | 0.465 | -4.4 | 8.1 | 21.6 | 9.9 | 0.86 | 31.2 | 7 |
 | climatology_dow | 8-14 | 45.6 | 61.0 | 0.491 | +45.6 | 9.2 | 22.8 | 15.3 | 0.57 | 30.7 | 7 |
@@ -164,10 +164,10 @@ Weather mode `operational`. Pinball loss for the quantiles 0.1 / 0.5 / 0.9.
 | moving_average_28d | 1-7 | 75.1 | 79.9 | 0.809 | -9.4 | 15.9 | 37.6 | 12.1 | 1.00 | 50.0 | 7 |
 | moving_average_28d | 8-14 | 55.7 | 68.6 | 0.600 | +40.6 | 10.3 | 27.9 | 18.2 | 1.00 | 47.5 | 7 |
 | moving_average_28d | 15-30 | 60.1 | 75.4 | 0.647 | +56.7 | 9.2 | 30.1 | 21.6 | 1.00 | 54.6 | 17 |
-| prophet_xgb | all | 42.5 | 49.5 | 0.457 | -22.3 | 9.1 | 21.3 | 20.1 | 0.74 | 64.7 | 31 |
-| prophet_xgb | 1-7 | 54.6 | 58.7 | 0.588 | -38.2 | 13.4 | 27.3 | 17.2 | 0.86 | 56.2 | 7 |
-| prophet_xgb | 8-14 | 32.7 | 37.5 | 0.352 | -16.2 | 6.1 | 16.3 | 20.7 | 0.71 | 60.1 | 7 |
-| prophet_xgb | 15-30 | 41.6 | 49.8 | 0.447 | -18.2 | 8.6 | 20.8 | 21.1 | 0.71 | 70.2 | 17 |
+| prophet_xgb | all | 42.1 | 49.8 | 0.453 | -22.4 | 8.7 | 21.1 | 20.5 | 0.71 | 63.6 | 31 |
+| prophet_xgb | 1-7 | 59.1 | 63.1 | 0.636 | -43.1 | 12.6 | 29.6 | 18.2 | 0.86 | 59.3 | 7 |
+| prophet_xgb | 8-14 | 34.1 | 38.1 | 0.367 | -20.0 | 6.6 | 17.0 | 21.4 | 0.71 | 61.4 | 7 |
+| prophet_xgb | 15-30 | 38.4 | 47.9 | 0.413 | -14.9 | 8.0 | 19.2 | 21.0 | 0.65 | 66.2 | 17 |
 | seasonal_naive | all | 71.0 | 89.4 | 0.764 | +47.5 | 9.2 | 35.5 | 21.8 | 0.68 | 54.6 | 31 |
 | seasonal_naive | 1-7 | 78.0 | 90.2 | 0.839 | -7.1 | 11.2 | 39.0 | 28.3 | 0.71 | 61.1 | 7 |
 | seasonal_naive | 8-14 | 51.7 | 72.3 | 0.556 | +42.9 | 9.0 | 25.9 | 16.6 | 0.57 | 43.4 | 7 |
@@ -181,8 +181,8 @@ The main reference on this window: **climatology_dow** (MAE 57.1). The reference
 
 | Model | Mean difference d | 95 % interval | Verdict | Skill score | Skill 95 % interval | MDE | MDE / reference MAE | DM | DM p (raw) | DM p (Holm) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | -8.2 | -18.6 … +6.1 | no detectable difference from the reference | 0.143 | -0.136 … 0.317 | 15.7 | 27.5 % | -1.05 | 0.326 | 0.815 |
-| prophet_xgb | -14.6 | -29.4 … +1.9 | no detectable difference from the reference | 0.256 | -0.043 … 0.425 | 22.9 | 40.1 % | -1.41 | 0.187 | 0.748 |
+| baseline | -7.0 | -21.5 … +7.5 | no detectable difference from the reference | 0.123 | -0.159 … 0.408 | 15.4 | 26.9 % | -0.80 | 0.459 | 0.918 |
+| prophet_xgb | -15.0 | -31.6 … +3.2 | no detectable difference from the reference | 0.263 | -0.074 … 0.458 | 23.7 | 41.5 % | -1.30 | 0.228 | 0.684 |
 
 `d` is the difference between the model's and the reference's absolute daily errors; negative means the model is closer. The interval comes from a moving block bootstrap (block 7 days), which is this assessment's primary method.
 
@@ -194,8 +194,8 @@ The main reference on this window: **climatology_dow** (MAE 57.1). The reference
 
 | Model | Coverage 80 % | Clopper-Pearson 95 % | Calibration | Bias | Bias 95 % interval | Bias % of actual | Bias verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | 0.90 (28/31) | 0.74 … 0.98 | calibrated | +19.6 | -5.9 … +44.4 | +15.8 % | no systematic bias |
-| prophet_xgb | 0.74 (23/31) | 0.55 … 0.88 | calibrated | -22.3 | -34.6 … -12.3 | -18.0 % | systematically underestimates |
+| baseline | 0.90 (28/31) | 0.74 … 0.98 | calibrated | +24.1 | -3.3 … +50.7 | +19.4 % | no systematic bias |
+| prophet_xgb | 0.71 (22/31) | 0.52 … 0.86 | calibrated | -22.4 | -35.7 … -10.7 | -18.1 % | systematically underestimates |
 
 Calibration is "calibrated" when 0.80 falls inside the Clopper-Pearson exact binomial interval. Bias is the mean signed error (forecast minus actual); if its interval does not contain zero, the model systematically over- or underestimates.
 
@@ -203,8 +203,8 @@ Calibration is "calibrated" when 0.80 falls inside the Clopper-Pearson exact bin
 
 | Model | perfect MAE | operational MAE | climatology MAE | Improvement from the weather (climatology − perfect) | Share of the climatology MAE |
 | --- | --- | --- | --- | --- | --- |
-| baseline | 48.2 | 49.0 | 51.1 | +2.9 | 5.7 % |
-| prophet_xgb | 42.3 | 42.5 | 47.3 | +4.9 | 10.4 % |
+| baseline | 49.9 | 50.1 | 50.3 | +0.4 | 0.9 % |
+| prophet_xgb | 42.5 | 42.1 | 46.8 | +4.3 | 9.3 % |
 
 `perfect` is the upper bound: what the model could do if the weather were known exactly. `climatology` is the lower bound: what it can do without a weather forecast. `operational` is the most realistic estimate and assumes a good weather forecast. The improvement from the weather is the `climatology` MAE minus the `perfect` MAE: **a positive figure means that knowing the weather helps**, and it is the share of the model's accuracy that rests on knowing the weather.
 
@@ -220,21 +220,21 @@ Calibration is "calibrated" when 0.80 falls inside the Clopper-Pearson exact bin
 
 | Day | Weekday | Actual | Forecast | Error | Possible cause |
 | --- | --- | --- | --- | --- | --- |
-| 2026-10-27 | Tuesday | 21 | 164 | +143 | heavy rain 5.1 mm; the model got climatology weather (horizon 27 days) |
-| 2026-10-29 | Thursday | 67 | 199 | +132 | the model got climatology weather (horizon 29 days) |
-| 2026-10-22 | Thursday | 109 | 220 | +111 | the model got climatology weather (horizon 22 days) |
-| 2026-10-07 | Wednesday | 233 | 145 | -88 | no identified cause, possibly an event the model does not know about |
-| 2026-10-03 | Saturday | 123 | 207 | +84 | weekend |
+| 2026-10-27 | Tuesday | 21 | 173 | +152 | heavy rain 5.1 mm; the model got climatology weather (horizon 27 days) |
+| 2026-10-29 | Thursday | 67 | 212 | +145 | the model got climatology weather (horizon 29 days) |
+| 2026-10-22 | Thursday | 109 | 234 | +125 | the model got climatology weather (horizon 22 days) |
+| 2026-10-07 | Wednesday | 233 | 129 | -104 | no identified cause, possibly an event the model does not know about |
+| 2026-10-03 | Saturday | 123 | 224 | +101 | weekend |
 
 **prophet_xgb**
 
 | Day | Weekday | Actual | Forecast | Error | Possible cause |
 | --- | --- | --- | --- | --- | --- |
-| 2026-10-18 | Sunday | 108 | 7 | -101 | the model got climatology weather (horizon 18 days); weekend |
-| 2026-10-07 | Wednesday | 233 | 141 | -92 | no identified cause, possibly an event the model does not know about |
-| 2026-10-27 | Tuesday | 21 | 99 | +78 | heavy rain 5.1 mm; the model got climatology weather (horizon 27 days) |
-| 2026-10-29 | Thursday | 67 | 141 | +74 | the model got climatology weather (horizon 29 days) |
-| 2026-10-25 | Sunday | 97 | 23 | -74 | the model got climatology weather (horizon 25 days); weekend |
+| 2026-10-18 | Sunday | 108 | 9 | -99 | the model got climatology weather (horizon 18 days); weekend |
+| 2026-10-07 | Wednesday | 233 | 138 | -95 | no identified cause, possibly an event the model does not know about |
+| 2026-10-27 | Tuesday | 21 | 107 | +86 | heavy rain 5.1 mm; the model got climatology weather (horizon 27 days) |
+| 2026-10-01 | Thursday | 249 | 172 | -77 | no identified cause, possibly an event the model does not know about |
+| 2026-10-29 | Thursday | 67 | 138 | +71 | the model got climatology weather (horizon 29 days) |
 
 This is the most practical part of the report: it says what the model is missing. A recurring cause in the same column is a direct proposal for the next feature.
 

@@ -1,0 +1,344 @@
+{
+  "venue_id": 2,
+  "venue_name": "Kaupungintalo",
+  "series": "tickets_sold",
+  "series_label": {
+    "fi": "Lipunmyynti ilman ryhmiä",
+    "en": "Tickets sold, groups excluded"
+  },
+  "series_unit": {
+    "fi": "lippua",
+    "en": "tickets"
+  },
+  "series_source": "tickets_daily.tickets_sold",
+  "generated_at": "2026-12-01T05:01:41Z",
+  "trained_at": "2026-12-01T05:01:41Z",
+  "origin_date": "2026-11-23",
+  "n_training_days": 312,
+  "training_window": [
+    "2026-01-13",
+    "2026-11-23"
+  ],
+  "n_origins": 12,
+  "backtest_window": [
+    "2026-09-01",
+    "2026-11-23"
+  ],
+  "horizon_buckets": [
+    "1-7",
+    "8-14",
+    "15-30"
+  ],
+  "models": [
+    "baseline",
+    "prophet_xgb"
+  ],
+  "benchmarks": [
+    "seasonal_naive",
+    "moving_average_28d"
+  ],
+  "metrics": {
+    "baseline": {
+      "1-7": {
+        "mae": 19.346,
+        "rmse": 32.847,
+        "smape": 55.618,
+        "bias": -4.732,
+        "coverage_80": 0.6548,
+        "n": 84
+      },
+      "8-14": {
+        "mae": 20.168,
+        "rmse": 35.058,
+        "smape": 58.707,
+        "bias": -5.663,
+        "coverage_80": 0.6364,
+        "n": 77
+      },
+      "15-30": {
+        "mae": 20.225,
+        "rmse": 35.459,
+        "smape": 57.816,
+        "bias": -0.941,
+        "coverage_80": 0.6711,
+        "n": 149
+      }
+    },
+    "moving_average_28d": {
+      "1-7": {
+        "mae": 22.879,
+        "rmse": 35.968,
+        "smape": 73.192,
+        "bias": -2.613,
+        "coverage_80": 0.8929,
+        "n": 84
+      },
+      "8-14": {
+        "mae": 23.665,
+        "rmse": 37.375,
+        "smape": 75.245,
+        "bias": -1.636,
+        "coverage_80": 0.8831,
+        "n": 77
+      },
+      "15-30": {
+        "mae": 24.111,
+        "rmse": 37.71,
+        "smape": 76.04,
+        "bias": 1.305,
+        "coverage_80": 0.8926,
+        "n": 149
+      }
+    },
+    "prophet_xgb": {
+      "1-7": {
+        "mae": 17.157,
+        "rmse": 31.104,
+        "smape": 52.249,
+        "bias": -2.334,
+        "coverage_80": 0.7857,
+        "n": 84
+      },
+      "8-14": {
+        "mae": 19.837,
+        "rmse": 35.442,
+        "smape": 60.36,
+        "bias": -5.164,
+        "coverage_80": 0.7662,
+        "n": 77
+      },
+      "15-30": {
+        "mae": 19.321,
+        "rmse": 35.428,
+        "smape": 61.738,
+        "bias": -6.762,
+        "coverage_80": 0.7852,
+        "n": 149
+      }
+    },
+    "seasonal_naive": {
+      "1-7": {
+        "mae": 22.286,
+        "rmse": 34.623,
+        "smape": 70.255,
+        "bias": -3.833,
+        "coverage_80": 0.7619,
+        "n": 84
+      },
+      "8-14": {
+        "mae": 22.195,
+        "rmse": 36.089,
+        "smape": 70.809,
+        "bias": -3.987,
+        "coverage_80": 0.7792,
+        "n": 77
+      },
+      "15-30": {
+        "mae": 23.799,
+        "rmse": 38.367,
+        "smape": 73.199,
+        "bias": -1.248,
+        "coverage_80": 0.7987,
+        "n": 149
+      }
+    }
+  },
+  "benchmark_comparison": {
+    "baseline": {
+      "1-7": {
+        "beats_seasonal_naive": true,
+        "mae_ratio_vs_seasonal_naive": 0.8681,
+        "beats_moving_average_28d": true,
+        "mae_ratio_vs_moving_average_28d": 0.8456
+      },
+      "8-14": {
+        "beats_seasonal_naive": true,
+        "mae_ratio_vs_seasonal_naive": 0.9087,
+        "beats_moving_average_28d": true,
+        "mae_ratio_vs_moving_average_28d": 0.8522
+      },
+      "15-30": {
+        "beats_seasonal_naive": true,
+        "mae_ratio_vs_seasonal_naive": 0.8498,
+        "beats_moving_average_28d": true,
+        "mae_ratio_vs_moving_average_28d": 0.8388
+      }
+    },
+    "prophet_xgb": {
+      "1-7": {
+        "beats_seasonal_naive": true,
+        "mae_ratio_vs_seasonal_naive": 0.7699,
+        "beats_moving_average_28d": true,
+        "mae_ratio_vs_moving_average_28d": 0.7499
+      },
+      "8-14": {
+        "beats_seasonal_naive": true,
+        "mae_ratio_vs_seasonal_naive": 0.8938,
+        "beats_moving_average_28d": true,
+        "mae_ratio_vs_moving_average_28d": 0.8382
+      },
+      "15-30": {
+        "beats_seasonal_naive": true,
+        "mae_ratio_vs_seasonal_naive": 0.8118,
+        "beats_moving_average_28d": true,
+        "mae_ratio_vs_moving_average_28d": 0.8013
+      }
+    }
+  },
+  "coverage_method": "leave_one_origin_out",
+  "interval_bands": {
+    "baseline": [
+      {
+        "bucket": "1-7",
+        "q10": 0.3797,
+        "q90": 2.2315,
+        "n": 72,
+        "is_default": false
+      },
+      {
+        "bucket": "8-14",
+        "q10": 0.3333,
+        "q90": 2.4168,
+        "n": 66,
+        "is_default": false
+      },
+      {
+        "bucket": "15-30",
+        "q10": 0.2884,
+        "q90": 2.1404,
+        "n": 130,
+        "is_default": false
+      }
+    ],
+    "moving_average_28d": [
+      {
+        "bucket": "1-7",
+        "q10": 0.0,
+        "q90": 2.1377,
+        "n": 84,
+        "is_default": false
+      },
+      {
+        "bucket": "8-14",
+        "q10": 0.0,
+        "q90": 2.177,
+        "n": 77,
+        "is_default": false
+      },
+      {
+        "bucket": "15-30",
+        "q10": 0.0,
+        "q90": 2.1788,
+        "n": 149,
+        "is_default": false
+      }
+    ],
+    "prophet_xgb": [
+      {
+        "bucket": "1-7",
+        "q10": 0.3717,
+        "q90": 1.9332,
+        "n": 72,
+        "is_default": false
+      },
+      {
+        "bucket": "8-14",
+        "q10": 0.3169,
+        "q90": 3.478,
+        "n": 67,
+        "is_default": false
+      },
+      {
+        "bucket": "15-30",
+        "q10": 0.3005,
+        "q90": 2.9116,
+        "n": 130,
+        "is_default": false
+      }
+    ],
+    "seasonal_naive": [
+      {
+        "bucket": "1-7",
+        "q10": 0.388,
+        "q90": 2.8657,
+        "n": 69,
+        "is_default": false
+      },
+      {
+        "bucket": "8-14",
+        "q10": 0.3292,
+        "q90": 3.72,
+        "n": 63,
+        "is_default": false
+      },
+      {
+        "bucket": "15-30",
+        "q10": 0.3058,
+        "q90": 2.6746,
+        "n": 125,
+        "is_default": false
+      }
+    ]
+  },
+  "hourly_profile": {
+    "lookback_days": 56,
+    "observed_days": 56,
+    "open_hours": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "weather": {
+    "forecast_days": 16,
+    "climatology_days": 14,
+    "max_forecast_days": 16
+  },
+  "do_not_trust": [
+    {
+      "fi": "Yli 14 vuorokauden horisontit: sää on klimatologiaa ja taso on lukittu ennusteen origoon.",
+      "en": "Horizons past 14 days: the weather is climatology and the level is frozen at the origin."
+    },
+    {
+      "fi": "Päivät joilla on ohjelmistoa tai tapahtuma, jota malli ei ole nähnyt.",
+      "en": "Days with programming or an event the model has never seen."
+    },
+    {
+      "fi": "Kaksi ensimmäistä viikkoa uuden venuen tai uuden sensorin käyttöönotosta.",
+      "en": "The first two weeks after a new venue or a new sensor comes online."
+    },
+    {
+      "fi": "Jaksot joilla ingest-manifesti raportoi heikentyneen lähteen.",
+      "en": "Periods where the ingest manifest reports a degraded source."
+    },
+    {
+      "fi": "Koulujen loma-ajat ja juhannus, joista aineistossa on korkeintaan yksi havainto.",
+      "en": "School holidays and midsummer, of which this dataset holds at most one observation."
+    }
+  ],
+  "warnings": [
+    {
+      "fi": "Mallin baseline peittävyys horisontilla 1-7 on 65%, eli hyväksyttävän välin 70%-90% ulkopuolella.",
+      "en": "Model baseline has 65% coverage at horizon 1-7, outside the acceptable 70%-90% range."
+    },
+    {
+      "fi": "Viimeisin havaittu päivä on 2026-11-23, 8 päivää ennen tätä ajoa. Ennuste lähtee vanhentuneesta datasta.",
+      "en": "The last observed day is 2026-11-23, 8 days before this run. The forecast starts from stale data."
+    },
+    {
+      "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+      "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
+    }
+  ]
+}

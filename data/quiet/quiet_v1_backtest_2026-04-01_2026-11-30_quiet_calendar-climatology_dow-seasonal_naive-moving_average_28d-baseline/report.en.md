@@ -4,16 +4,16 @@ Run id: `quiet_v1_backtest_2026-04-01_2026-11-30_quiet_calendar-climatology_dow-
 
 ## 1. Verdict
 
-- Pekuri (1) / `baseline`: the chosen days were 15 % quieter than the median day (95 % interval 5 % … 26 %, 8 windows), the benefit is verified; the hit rate is 40 % where a random choice would give 21 %.
+- Pekuri (1) / `baseline`: the chosen days were 13 % quieter than the median day (95 % interval 1 % … 25 %, 8 windows), the benefit is verified; the hit rate is 38 % where a random choice would give 21 %.
 - Pekuri (1) / `climatology_dow`: the chosen days were 11 % quieter than the median day (95 % interval 3 % … 20 %, 8 windows), the benefit is verified; the hit rate is 38 % where a random choice would give 21 %.
 - Pekuri (1) / `moving_average_28d`: the chosen days were -9 % quieter than the median day (95 % interval -18 % … 2 %, 8 windows), the benefit is not verified; the hit rate is 26 % where a random choice would give 21 %.
 - Pekuri (1) / `quiet_calendar`: the chosen days were 11 % quieter than the median day (95 % interval 3 % … 20 %, 8 windows), the benefit is verified; the hit rate is 38 % where a random choice would give 21 %.
 - Pekuri (1) / `seasonal_naive`: the chosen days were 10 % quieter than the median day (95 % interval 2 % … 18 %, 8 windows), the benefit is verified; the hit rate is 36 % where a random choice would give 21 %.
-- Kaupungintalo (2) / `baseline`: the chosen days were 9 % quieter than the median day (95 % interval -2 % … 20 %, 8 windows), the benefit is not verified; the hit rate is 24 % where a random choice would give 22 %.
-- Kaupungintalo (2) / `climatology_dow`: the chosen days were 6 % quieter than the median day (95 % interval -8 % … 21 %, 8 windows), the benefit is not verified; the hit rate is 33 % where a random choice would give 22 %.
+- Kaupungintalo (2) / `baseline`: the chosen days were 3 % quieter than the median day (95 % interval -7 % … 16 %, 8 windows), the benefit is not verified; the hit rate is 18 % where a random choice would give 22 %.
+- Kaupungintalo (2) / `climatology_dow`: the chosen days were 10 % quieter than the median day (95 % interval -2 % … 22 %, 8 windows), the benefit is not verified; the hit rate is 35 % where a random choice would give 22 %.
 - Kaupungintalo (2) / `moving_average_28d`: the chosen days were -21 % quieter than the median day (95 % interval -37 % … -4 %, 8 windows), the choice lands on busier days than average; the hit rate is 22 % where a random choice would give 22 %.
 - Kaupungintalo (2) / `quiet_calendar`: the chosen days were 9 % quieter than the median day (95 % interval -4 % … 22 %, 8 windows), the benefit is not verified; the hit rate is 33 % where a random choice would give 22 %.
-- Kaupungintalo (2) / `seasonal_naive`: the chosen days were -14 % quieter than the median day (95 % interval -28 % … -1 %, 8 windows), the choice lands on busier days than average; the hit rate is 22 % where a random choice would give 22 %.
+- Kaupungintalo (2) / `seasonal_naive`: the chosen days were -14 % quieter than the median day (95 % interval -29 % … -2 %, 8 windows), the choice lands on busier days than average; the hit rate is 20 % where a random choice would give 22 %.
 
 ## 2. Method
 
@@ -29,22 +29,22 @@ Every window is trained up to its own origin, then names the quietest days of th
 
 | Venue | Rule | Windows | Benefit | 95 % interval | Hit rate | Chance | Capture | Spearman | Verdict |
 | --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| Pekuri | `baseline` | 8 | 15 % | 5 % … 26 % | 40 % | 21 % | 40 % | 0.38 | the benefit is verified |
+| Pekuri | `baseline` | 8 | 13 % | 1 % … 25 % | 38 % | 21 % | 33 % | 0.40 | the benefit is verified |
 | Pekuri | `climatology_dow` | 8 | 11 % | 3 % … 20 % | 38 % | 21 % | 29 % | 0.38 | the benefit is verified |
 | Pekuri | `moving_average_28d` | 8 | -9 % | -18 % … 2 % | 26 % | 21 % | -22 % | – | the benefit is not verified |
 | Pekuri | `quiet_calendar` | 8 | 11 % | 3 % … 20 % | 38 % | 21 % | 28 % | 0.40 | the benefit is verified |
 | Pekuri | `seasonal_naive` | 8 | 10 % | 2 % … 18 % | 36 % | 21 % | 26 % | 0.30 | the benefit is verified |
-| Kaupungintalo | `baseline` | 8 | 9 % | -2 % … 20 % | 24 % | 22 % | 21 % | 0.26 | the benefit is not verified |
-| Kaupungintalo | `climatology_dow` | 8 | 6 % | -8 % … 21 % | 33 % | 22 % | 15 % | 0.20 | the benefit is not verified |
+| Kaupungintalo | `baseline` | 8 | 3 % | -7 % … 16 % | 18 % | 22 % | 8 % | 0.15 | the benefit is not verified |
+| Kaupungintalo | `climatology_dow` | 8 | 10 % | -2 % … 22 % | 35 % | 22 % | 25 % | 0.22 | the benefit is not verified |
 | Kaupungintalo | `moving_average_28d` | 8 | -21 % | -37 % … -4 % | 22 % | 22 % | -50 % | – | the choice lands on busier days than average |
 | Kaupungintalo | `quiet_calendar` | 8 | 9 % | -4 % … 22 % | 33 % | 22 % | 22 % | 0.20 | the benefit is not verified |
-| Kaupungintalo | `seasonal_naive` | 8 | -14 % | -28 % … -1 % | 22 % | 22 % | -33 % | 0.02 | the choice lands on busier days than average |
+| Kaupungintalo | `seasonal_naive` | 8 | -14 % | -29 % … -2 % | 20 % | 22 % | -35 % | 0.05 | the choice lands on busier days than average |
 
 **Benefit** is 1 − (the mean of the chosen days ÷ the month's median day): how much quieter the recommendation was than an arbitrary day. **Capture** compares that against what would have been possible with hindsight. **Hit rate** is the share of the named days that genuinely belonged to the quietest, and **chance** is what a guess would give.
 
 - Pekuri / `moving_average_28d`: the minimum detectable benefit is 15 %, so 8 windows only resolve a difference larger than that. The result is "no verified benefit", not "no benefit". On the hit rate the verdict is: the hit rate does not differ from a random choice.
-- Kaupungintalo / `baseline`: the minimum detectable benefit is 17 %, so 8 windows only resolve a difference larger than that. The result is "no verified benefit", not "no benefit". On the hit rate the verdict is: the hit rate does not differ from a random choice.
-- Kaupungintalo / `climatology_dow`: the minimum detectable benefit is 22 %, so 8 windows only resolve a difference larger than that. The result is "no verified benefit", not "no benefit". On the hit rate the verdict is: the hit rate beats a random choice.
+- Kaupungintalo / `baseline`: the minimum detectable benefit is 18 %, so 8 windows only resolve a difference larger than that. The result is "no verified benefit", not "no benefit". On the hit rate the verdict is: the hit rate does not differ from a random choice.
+- Kaupungintalo / `climatology_dow`: the minimum detectable benefit is 19 %, so 8 windows only resolve a difference larger than that. The result is "no verified benefit", not "no benefit". On the hit rate the verdict is: the hit rate beats a random choice.
 - Kaupungintalo / `quiet_calendar`: the minimum detectable benefit is 20 %, so 8 windows only resolve a difference larger than that. The result is "no verified benefit", not "no benefit". On the hit rate the verdict is: the hit rate beats a random choice.
 
 ## 4. Per-window results
@@ -60,7 +60,7 @@ Every window is trained up to its own origin, then names the quietest days of th
 | 1 | `climatology_dow` | 2026-05-01 – 2026-05-31 | 31 | 7 | 2 % | 35 % | 43 % | 84 % |
 | 1 | `seasonal_naive` | 2026-05-01 – 2026-05-31 | 31 | 7 | -14 % | 35 % | 29 % | 84 % |
 | 1 | `moving_average_28d` | 2026-05-01 – 2026-05-31 | 31 | 7 | -28 % | 35 % | 14 % | 97 % |
-| 1 | `baseline` | 2026-05-01 – 2026-05-31 | 31 | 7 | 1 % | 35 % | 29 % | 62 % |
+| 1 | `baseline` | 2026-05-01 – 2026-05-31 | 31 | 7 | -17 % | 35 % | 29 % | 62 % |
 | 1 | `quiet_calendar` | 2026-06-01 – 2026-06-30 | 30 | 6 | -1 % | 39 % | 33 % | 79 % |
 | 1 | `climatology_dow` | 2026-06-01 – 2026-06-30 | 30 | 6 | -1 % | 39 % | 33 % | 79 % |
 | 1 | `seasonal_naive` | 2026-06-01 – 2026-06-30 | 30 | 6 | 11 % | 39 % | 50 % | 44 % |
@@ -75,17 +75,17 @@ Every window is trained up to its own origin, then names the quietest days of th
 | 1 | `climatology_dow` | 2026-08-01 – 2026-08-31 | 31 | 7 | -0 % | 32 % | 43 % | 78 % |
 | 1 | `seasonal_naive` | 2026-08-01 – 2026-08-31 | 31 | 7 | 8 % | 32 % | 29 % | 131 % |
 | 1 | `moving_average_28d` | 2026-08-01 – 2026-08-31 | 31 | 7 | -9 % | 32 % | 14 % | 120 % |
-| 1 | `baseline` | 2026-08-01 – 2026-08-31 | 31 | 7 | 17 % | 32 % | 43 % | 109 % |
+| 1 | `baseline` | 2026-08-01 – 2026-08-31 | 31 | 7 | 20 % | 32 % | 43 % | 109 % |
 | 1 | `quiet_calendar` | 2026-09-01 – 2026-09-30 | 30 | 6 | 32 % | 42 % | 50 % | 49 % |
 | 1 | `climatology_dow` | 2026-09-01 – 2026-09-30 | 30 | 6 | 32 % | 42 % | 50 % | 49 % |
 | 1 | `seasonal_naive` | 2026-09-01 – 2026-09-30 | 30 | 6 | 4 % | 42 % | 33 % | 75 % |
 | 1 | `moving_average_28d` | 2026-09-01 – 2026-09-30 | 30 | 6 | 20 % | 42 % | 33 % | 101 % |
-| 1 | `baseline` | 2026-09-01 – 2026-09-30 | 30 | 6 | 15 % | 42 % | 33 % | 77 % |
+| 1 | `baseline` | 2026-09-01 – 2026-09-30 | 30 | 6 | 15 % | 42 % | 33 % | 49 % |
 | 1 | `quiet_calendar` | 2026-10-01 – 2026-10-31 | 30 | 6 | 16 % | 36 % | 33 % | 57 % |
 | 1 | `climatology_dow` | 2026-10-01 – 2026-10-31 | 30 | 6 | 16 % | 36 % | 33 % | 57 % |
 | 1 | `seasonal_naive` | 2026-10-01 – 2026-10-31 | 30 | 6 | 6 % | 36 % | 17 % | 57 % |
 | 1 | `moving_average_28d` | 2026-10-01 – 2026-10-31 | 30 | 6 | -0 % | 36 % | 33 % | 123 % |
-| 1 | `baseline` | 2026-10-01 – 2026-10-31 | 30 | 6 | 21 % | 36 % | 50 % | 57 % |
+| 1 | `baseline` | 2026-10-01 – 2026-10-31 | 30 | 6 | 14 % | 36 % | 33 % | 79 % |
 | 1 | `quiet_calendar` | 2026-11-01 – 2026-11-30 | 21 | 5 | 28 % | 62 % | 40 % | 42 % |
 | 1 | `climatology_dow` | 2026-11-01 – 2026-11-30 | 21 | 5 | 28 % | 62 % | 40 % | 42 % |
 | 1 | `seasonal_naive` | 2026-11-01 – 2026-11-30 | 21 | 5 | 29 % | 62 % | 40 % | 5 % |
@@ -100,32 +100,32 @@ Every window is trained up to its own origin, then names the quietest days of th
 | 2 | `climatology_dow` | 2026-05-01 – 2026-05-31 | 27 | 6 | -27 % | 39 % | 17 % | 56 % |
 | 2 | `seasonal_naive` | 2026-05-01 – 2026-05-31 | 27 | 6 | -30 % | 39 % | 33 % | 151 % |
 | 2 | `moving_average_28d` | 2026-05-01 – 2026-05-31 | 27 | 6 | -54 % | 39 % | 17 % | 82 % |
-| 2 | `baseline` | 2026-05-01 – 2026-05-31 | 27 | 6 | 18 % | 39 % | 33 % | 98 % |
+| 2 | `baseline` | 2026-05-01 – 2026-05-31 | 27 | 6 | -18 % | 39 % | 0 % | 71 % |
 | 2 | `quiet_calendar` | 2026-06-01 – 2026-06-30 | 22 | 5 | 23 % | 28 % | 40 % | 57 % |
 | 2 | `climatology_dow` | 2026-06-01 – 2026-06-30 | 22 | 5 | 23 % | 28 % | 40 % | 57 % |
 | 2 | `seasonal_naive` | 2026-06-01 – 2026-06-30 | 22 | 5 | 6 % | 28 % | 40 % | 91 % |
 | 2 | `moving_average_28d` | 2026-06-01 – 2026-06-30 | 22 | 5 | 6 % | 28 % | 20 % | 100 % |
-| 2 | `baseline` | 2026-06-01 – 2026-06-30 | 22 | 5 | 7 % | 28 % | 20 % | 114 % |
+| 2 | `baseline` | 2026-06-01 – 2026-06-30 | 22 | 5 | 12 % | 28 % | 20 % | 57 % |
 | 2 | `quiet_calendar` | 2026-07-01 – 2026-07-31 | 26 | 6 | 17 % | 31 % | 50 % | 63 % |
 | 2 | `climatology_dow` | 2026-07-01 – 2026-07-31 | 26 | 6 | 17 % | 31 % | 50 % | 63 % |
 | 2 | `seasonal_naive` | 2026-07-01 – 2026-07-31 | 26 | 6 | -5 % | 31 % | 17 % | 88 % |
 | 2 | `moving_average_28d` | 2026-07-01 – 2026-07-31 | 26 | 6 | 19 % | 31 % | 67 % | 68 % |
-| 2 | `baseline` | 2026-07-01 – 2026-07-31 | 26 | 6 | 8 % | 31 % | 17 % | 85 % |
+| 2 | `baseline` | 2026-07-01 – 2026-07-31 | 26 | 6 | -1 % | 31 % | 0 % | 85 % |
 | 2 | `quiet_calendar` | 2026-08-01 – 2026-08-31 | 26 | 6 | 16 % | 33 % | 50 % | 92 % |
 | 2 | `climatology_dow` | 2026-08-01 – 2026-08-31 | 26 | 6 | 16 % | 33 % | 50 % | 92 % |
-| 2 | `seasonal_naive` | 2026-08-01 – 2026-08-31 | 26 | 6 | -19 % | 33 % | 17 % | 121 % |
+| 2 | `seasonal_naive` | 2026-08-01 – 2026-08-31 | 26 | 6 | -26 % | 33 % | 0 % | 102 % |
 | 2 | `moving_average_28d` | 2026-08-01 – 2026-08-31 | 26 | 6 | -9 % | 33 % | 0 % | 121 % |
-| 2 | `baseline` | 2026-08-01 – 2026-08-31 | 26 | 6 | 13 % | 33 % | 50 % | 84 % |
+| 2 | `baseline` | 2026-08-01 – 2026-08-31 | 26 | 6 | 5 % | 33 % | 50 % | 74 % |
 | 2 | `quiet_calendar` | 2026-09-01 – 2026-09-30 | 26 | 6 | 7 % | 49 % | 17 % | 56 % |
-| 2 | `climatology_dow` | 2026-09-01 – 2026-09-30 | 26 | 6 | -18 % | 49 % | 17 % | 56 % |
+| 2 | `climatology_dow` | 2026-09-01 – 2026-09-30 | 26 | 6 | 7 % | 49 % | 17 % | 56 % |
 | 2 | `seasonal_naive` | 2026-09-01 – 2026-09-30 | 26 | 6 | 11 % | 49 % | 33 % | 128 % |
 | 2 | `moving_average_28d` | 2026-09-01 – 2026-09-30 | 26 | 6 | -25 % | 49 % | 17 % | 83 % |
-| 2 | `baseline` | 2026-09-01 – 2026-09-30 | 26 | 6 | 7 % | 49 % | 17 % | 70 % |
+| 2 | `baseline` | 2026-09-01 – 2026-09-30 | 26 | 6 | 8 % | 49 % | 17 % | 56 % |
 | 2 | `quiet_calendar` | 2026-10-01 – 2026-10-31 | 26 | 6 | -10 % | 38 % | 33 % | 134 % |
-| 2 | `climatology_dow` | 2026-10-01 – 2026-10-31 | 26 | 6 | -8 % | 38 % | 33 % | 73 % |
+| 2 | `climatology_dow` | 2026-10-01 – 2026-10-31 | 26 | 6 | -0 % | 38 % | 50 % | 73 % |
 | 2 | `seasonal_naive` | 2026-10-01 – 2026-10-31 | 26 | 6 | -15 % | 38 % | 17 % | 200 % |
 | 2 | `moving_average_28d` | 2026-10-01 – 2026-10-31 | 26 | 6 | -51 % | 38 % | 17 % | 194 % |
-| 2 | `baseline` | 2026-10-01 – 2026-10-31 | 26 | 6 | -11 % | 38 % | 17 % | 84 % |
+| 2 | `baseline` | 2026-10-01 – 2026-10-31 | 26 | 6 | -5 % | 38 % | 17 % | 70 % |
 | 2 | `quiet_calendar` | 2026-11-01 – 2026-11-30 | 25 | 5 | 41 % | 51 % | 40 % | 44 % |
 | 2 | `climatology_dow` | 2026-11-01 – 2026-11-30 | 25 | 5 | 41 % | 51 % | 40 % | 44 % |
 | 2 | `seasonal_naive` | 2026-11-01 – 2026-11-30 | 25 | 5 | -52 % | 51 % | 0 % | 174 % |
@@ -138,10 +138,10 @@ Every candidate day produces one pair: the probability the model gave and whethe
 
 | Venue | Rule | Bucket | n | Predicted | Observed |
 | --- | --- | --- | ---: | ---: | ---: |
-| Pekuri | `baseline` | 0.00-0.10 | 64 | 5 % | 12 % |
-| Pekuri | `baseline` | 0.10-0.25 | 86 | 16 % | 16 % |
-| Pekuri | `baseline` | 0.25-0.50 | 70 | 36 % | 29 % |
-| Pekuri | `baseline` | 0.50-0.75 | 14 | 54 % | 57 % |
+| Pekuri | `baseline` | 0.00-0.10 | 64 | 5 % | 11 % |
+| Pekuri | `baseline` | 0.10-0.25 | 93 | 17 % | 16 % |
+| Pekuri | `baseline` | 0.25-0.50 | 59 | 36 % | 34 % |
+| Pekuri | `baseline` | 0.50-0.75 | 18 | 55 % | 44 % |
 | Pekuri | `climatology_dow` | 0.00-0.10 | 54 | 4 % | 15 % |
 | Pekuri | `climatology_dow` | 0.10-0.25 | 103 | 17 % | 15 % |
 | Pekuri | `climatology_dow` | 0.25-0.50 | 66 | 38 % | 35 % |
@@ -156,25 +156,24 @@ Every candidate day produces one pair: the probability the model gave and whethe
 | Pekuri | `seasonal_naive` | 0.10-0.25 | 71 | 18 % | 20 % |
 | Pekuri | `seasonal_naive` | 0.25-0.50 | 69 | 37 % | 23 % |
 | Pekuri | `seasonal_naive` | 0.50-0.75 | 14 | 57 % | 64 % |
-| Kaupungintalo | `baseline` | 0.00-0.10 | 10 | 8 % | 10 % |
-| Kaupungintalo | `baseline` | 0.10-0.25 | 131 | 18 % | 22 % |
-| Kaupungintalo | `baseline` | 0.25-0.50 | 58 | 32 % | 22 % |
-| Kaupungintalo | `baseline` | 0.50-0.75 | 2 | 56 % | 50 % |
-| Kaupungintalo | `baseline` | 0.75-0.90 | 1 | 79 % | 100 % |
-| Kaupungintalo | `climatology_dow` | 0.00-0.10 | 1 | 10 % | 0 % |
-| Kaupungintalo | `climatology_dow` | 0.10-0.25 | 163 | 19 % | 20 % |
-| Kaupungintalo | `climatology_dow` | 0.25-0.50 | 38 | 36 % | 34 % |
-| Kaupungintalo | `moving_average_28d` | 0.10-0.25 | 194 | 22 % | 22 % |
-| Kaupungintalo | `moving_average_28d` | 0.25-0.50 | 8 | 25 % | 25 % |
+| Kaupungintalo | `baseline` | 0.00-0.10 | 7 | 9 % | 0 % |
+| Kaupungintalo | `baseline` | 0.10-0.25 | 137 | 18 % | 24 % |
+| Kaupungintalo | `baseline` | 0.25-0.50 | 54 | 33 % | 18 % |
+| Kaupungintalo | `baseline` | 0.50-0.75 | 4 | 56 % | 50 % |
+| Kaupungintalo | `climatology_dow` | 0.00-0.10 | 2 | 9 % | 0 % |
+| Kaupungintalo | `climatology_dow` | 0.10-0.25 | 162 | 19 % | 20 % |
+| Kaupungintalo | `climatology_dow` | 0.25-0.50 | 38 | 37 % | 34 % |
+| Kaupungintalo | `moving_average_28d` | 0.10-0.25 | 192 | 22 % | 22 % |
+| Kaupungintalo | `moving_average_28d` | 0.25-0.50 | 10 | 26 % | 20 % |
 | Kaupungintalo | `quiet_calendar` | 0.00-0.10 | 3 | 9 % | 33 % |
-| Kaupungintalo | `quiet_calendar` | 0.10-0.25 | 159 | 19 % | 20 % |
-| Kaupungintalo | `quiet_calendar` | 0.25-0.50 | 39 | 36 % | 33 % |
-| Kaupungintalo | `quiet_calendar` | 0.75-0.90 | 1 | 79 % | 0 % |
-| Kaupungintalo | `seasonal_naive` | 0.00-0.10 | 74 | 7 % | 20 % |
-| Kaupungintalo | `seasonal_naive` | 0.10-0.25 | 62 | 17 % | 23 % |
-| Kaupungintalo | `seasonal_naive` | 0.25-0.50 | 48 | 30 % | 27 % |
-| Kaupungintalo | `seasonal_naive` | 0.50-0.75 | 4 | 62 % | 25 % |
-| Kaupungintalo | `seasonal_naive` | 0.75-0.90 | 9 | 88 % | 11 % |
+| Kaupungintalo | `quiet_calendar` | 0.10-0.25 | 160 | 19 % | 19 % |
+| Kaupungintalo | `quiet_calendar` | 0.25-0.50 | 38 | 37 % | 34 % |
+| Kaupungintalo | `quiet_calendar` | 0.75-0.90 | 1 | 80 % | 0 % |
+| Kaupungintalo | `seasonal_naive` | 0.00-0.10 | 55 | 6 % | 18 % |
+| Kaupungintalo | `seasonal_naive` | 0.10-0.25 | 73 | 17 % | 25 % |
+| Kaupungintalo | `seasonal_naive` | 0.25-0.50 | 61 | 31 % | 25 % |
+| Kaupungintalo | `seasonal_naive` | 0.50-0.75 | 4 | 64 % | 25 % |
+| Kaupungintalo | `seasonal_naive` | 0.75-0.90 | 4 | 88 % | 0 % |
 | Kaupungintalo | `seasonal_naive` | 0.90-1.00 | 5 | 91 % | 20 % |
 
 ## 6. What this does not prove

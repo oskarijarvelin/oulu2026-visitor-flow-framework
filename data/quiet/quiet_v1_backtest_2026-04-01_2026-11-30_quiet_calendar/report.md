@@ -60,9 +60,9 @@ Jokainen ehdokaspäivä tuottaa yhden parin: mallin antama todennäköisyys ja s
 | Pekuri | `quiet_calendar` | 0.25-0.50 | 72 | 38 % | 36 % |
 | Pekuri | `quiet_calendar` | 0.50-0.75 | 7 | 52 % | 29 % |
 | Kaupungintalo | `quiet_calendar` | 0.00-0.10 | 3 | 9 % | 33 % |
-| Kaupungintalo | `quiet_calendar` | 0.10-0.25 | 159 | 19 % | 20 % |
-| Kaupungintalo | `quiet_calendar` | 0.25-0.50 | 39 | 36 % | 33 % |
-| Kaupungintalo | `quiet_calendar` | 0.75-0.90 | 1 | 79 % | 0 % |
+| Kaupungintalo | `quiet_calendar` | 0.10-0.25 | 160 | 19 % | 19 % |
+| Kaupungintalo | `quiet_calendar` | 0.25-0.50 | 38 | 37 % | 34 % |
+| Kaupungintalo | `quiet_calendar` | 0.75-0.90 | 1 | 80 % | 0 % |
 
 ## 6. Mitä tämä ei todista
 

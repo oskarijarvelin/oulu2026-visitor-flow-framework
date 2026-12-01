@@ -1,33 +1,25 @@
 {
-  "generated_at": "2026-11-30T21:29:19Z",
+  "generated_at": "2026-11-30T22:59:35Z",
   "pipeline": "ingest",
   "version": "1.0.0",
   "sources": [
     {
       "name": "jaskaretail",
-      "status": "ok",
-      "rows": 7296,
-      "window": [
-        "2026-09-16",
-        "2026-11-30"
-      ]
+      "status": "skipped",
+      "rows": 0
     },
     {
       "name": "open-meteo",
-      "status": "ok",
-      "rows": 4370,
-      "window": [
-        "2026-09-16",
-        "2026-12-15"
-      ]
+      "status": "skipped",
+      "rows": 0
     },
     {
       "name": "eco-counter",
       "status": "ok",
-      "rows": 7272,
+      "rows": 103932,
       "window": [
-        "2026-09-16",
-        "2026-11-30"
+        "2025-01-01",
+        "2025-12-31"
       ]
     },
     {
@@ -38,7 +30,7 @@
     {
       "name": "calendar",
       "status": "ok",
-      "rows": 349
+      "rows": 759
     }
   ],
   "coverage": {
@@ -53,9 +45,9 @@
       "missing_hours": 14
     },
     "traffic_hourly": {
-      "first": "2025-12-31T22:00:00Z",
+      "first": "2024-12-31T22:00:00Z",
       "last": "2026-11-30T21:00:00Z",
-      "missing_hours": 19
+      "missing_hours": 318
     }
   },
   "quality_gates": {

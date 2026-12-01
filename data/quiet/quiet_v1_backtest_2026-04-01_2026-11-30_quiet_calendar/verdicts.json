@@ -93,20 +93,20 @@
         {
           "bucket": "0.00-0.10",
           "n": 3,
-          "predicted": 0.088,
+          "predicted": 0.086,
           "observed": 0.333
         },
         {
           "bucket": "0.10-0.25",
-          "n": 159,
-          "predicted": 0.187,
-          "observed": 0.195
+          "n": 160,
+          "predicted": 0.186,
+          "observed": 0.194
         },
         {
           "bucket": "0.25-0.50",
-          "n": 39,
-          "predicted": 0.363,
-          "observed": 0.333
+          "n": 38,
+          "predicted": 0.371,
+          "observed": 0.342
         },
         {
           "bucket": "0.50-0.75",
@@ -117,7 +117,7 @@
         {
           "bucket": "0.75-0.90",
           "n": 1,
-          "predicted": 0.787,
+          "predicted": 0.803,
           "observed": 0.0
         },
         {

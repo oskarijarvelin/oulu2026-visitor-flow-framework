@@ -9,47 +9,47 @@
       "model": "baseline",
       "n_windows": 8,
       "n_days": 234,
-      "benefit": 0.153,
-      "benefit_ci_low": 0.054,
-      "benefit_ci_high": 0.264,
-      "benefit_mde": 0.163,
+      "benefit": 0.127,
+      "benefit_ci_low": 0.009,
+      "benefit_ci_high": 0.253,
+      "benefit_mde": 0.193,
       "verdict": "useful",
-      "realized_ratio": 0.847,
+      "realized_ratio": 0.873,
       "oracle_ratio": 0.616,
-      "capture": 0.398,
-      "hit_rate": 0.401,
+      "capture": 0.331,
+      "hit_rate": 0.38,
       "chance_rate": 0.214,
-      "hit_gap_ci_low": 0.134,
-      "hit_gap_ci_high": 0.241,
+      "hit_gap_ci_low": 0.122,
+      "hit_gap_ci_high": 0.213,
       "hit_verdict": "better_than_chance",
-      "spearman": 0.379,
-      "top1_ratio": 0.796,
-      "windows_favouring": 7,
-      "windows_opposing": 1,
+      "spearman": 0.395,
+      "top1_ratio": 0.787,
+      "windows_favouring": 6,
+      "windows_opposing": 2,
       "calibration": [
         {
           "bucket": "0.00-0.10",
           "n": 64,
-          "predicted": 0.05,
-          "observed": 0.125
+          "predicted": 0.049,
+          "observed": 0.109
         },
         {
           "bucket": "0.10-0.25",
-          "n": 86,
-          "predicted": 0.163,
-          "observed": 0.163
+          "n": 93,
+          "predicted": 0.168,
+          "observed": 0.161
         },
         {
           "bucket": "0.25-0.50",
-          "n": 70,
-          "predicted": 0.359,
-          "observed": 0.286
+          "n": 59,
+          "predicted": 0.363,
+          "observed": 0.339
         },
         {
           "bucket": "0.50-0.75",
-          "n": 14,
-          "predicted": 0.544,
-          "observed": 0.571
+          "n": 18,
+          "predicted": 0.548,
+          "observed": 0.444
         },
         {
           "bucket": "0.75-0.90",
@@ -324,53 +324,53 @@
       "model": "baseline",
       "n_windows": 8,
       "n_days": 202,
-      "benefit": 0.087,
-      "benefit_ci_low": -0.019,
-      "benefit_ci_high": 0.205,
-      "benefit_mde": 0.17,
+      "benefit": 0.034,
+      "benefit_ci_low": -0.074,
+      "benefit_ci_high": 0.164,
+      "benefit_mde": 0.184,
       "verdict": "no_detectable_benefit",
-      "realized_ratio": 0.913,
+      "realized_ratio": 0.966,
       "oracle_ratio": 0.588,
-      "capture": 0.211,
-      "hit_rate": 0.242,
+      "capture": 0.082,
+      "hit_rate": 0.179,
       "chance_rate": 0.223,
-      "hit_gap_ci_low": -0.078,
-      "hit_gap_ci_high": 0.127,
+      "hit_gap_ci_low": -0.158,
+      "hit_gap_ci_high": 0.088,
       "hit_verdict": "like_chance",
-      "spearman": 0.264,
-      "top1_ratio": 0.831,
-      "windows_favouring": 6,
-      "windows_opposing": 2,
+      "spearman": 0.15,
+      "top1_ratio": 0.679,
+      "windows_favouring": 4,
+      "windows_opposing": 4,
       "calibration": [
         {
           "bucket": "0.00-0.10",
-          "n": 10,
-          "predicted": 0.084,
-          "observed": 0.1
+          "n": 7,
+          "predicted": 0.089,
+          "observed": 0.0
         },
         {
           "bucket": "0.10-0.25",
-          "n": 131,
+          "n": 137,
           "predicted": 0.179,
-          "observed": 0.221
+          "observed": 0.241
         },
         {
           "bucket": "0.25-0.50",
-          "n": 58,
-          "predicted": 0.324,
-          "observed": 0.224
+          "n": 54,
+          "predicted": 0.327,
+          "observed": 0.185
         },
         {
           "bucket": "0.50-0.75",
-          "n": 2,
-          "predicted": 0.557,
+          "n": 4,
+          "predicted": 0.556,
           "observed": 0.5
         },
         {
           "bucket": "0.75-0.90",
-          "n": 1,
-          "predicted": 0.794,
-          "observed": 1.0
+          "n": 0,
+          "predicted": null,
+          "observed": null
         },
         {
           "bucket": "0.90-1.00",
@@ -387,40 +387,40 @@
       "model": "climatology_dow",
       "n_windows": 8,
       "n_days": 202,
-      "benefit": 0.062,
-      "benefit_ci_low": -0.082,
-      "benefit_ci_high": 0.207,
-      "benefit_mde": 0.222,
+      "benefit": 0.103,
+      "benefit_ci_low": -0.024,
+      "benefit_ci_high": 0.223,
+      "benefit_mde": 0.193,
       "verdict": "no_detectable_benefit",
-      "realized_ratio": 0.938,
+      "realized_ratio": 0.897,
       "oracle_ratio": 0.588,
-      "capture": 0.151,
-      "hit_rate": 0.333,
+      "capture": 0.249,
+      "hit_rate": 0.354,
       "chance_rate": 0.223,
-      "hit_gap_ci_low": 0.021,
-      "hit_gap_ci_high": 0.198,
+      "hit_gap_ci_low": 0.029,
+      "hit_gap_ci_high": 0.224,
       "hit_verdict": "better_than_chance",
-      "spearman": 0.202,
+      "spearman": 0.217,
       "top1_ratio": 0.766,
-      "windows_favouring": 5,
-      "windows_opposing": 3,
+      "windows_favouring": 6,
+      "windows_opposing": 2,
       "calibration": [
         {
           "bucket": "0.00-0.10",
-          "n": 1,
-          "predicted": 0.095,
+          "n": 2,
+          "predicted": 0.086,
           "observed": 0.0
         },
         {
           "bucket": "0.10-0.25",
-          "n": 163,
-          "predicted": 0.192,
-          "observed": 0.196
+          "n": 162,
+          "predicted": 0.189,
+          "observed": 0.198
         },
         {
           "bucket": "0.25-0.50",
           "n": 38,
-          "predicted": 0.359,
+          "predicted": 0.372,
           "observed": 0.342
         },
         {
@@ -476,15 +476,15 @@
         },
         {
           "bucket": "0.10-0.25",
-          "n": 194,
-          "predicted": 0.222,
-          "observed": 0.222
+          "n": 192,
+          "predicted": 0.221,
+          "observed": 0.224
         },
         {
           "bucket": "0.25-0.50",
-          "n": 8,
-          "predicted": 0.252,
-          "observed": 0.25
+          "n": 10,
+          "predicted": 0.256,
+          "observed": 0.2
         },
         {
           "bucket": "0.50-0.75",
@@ -534,20 +534,20 @@
         {
           "bucket": "0.00-0.10",
           "n": 3,
-          "predicted": 0.088,
+          "predicted": 0.086,
           "observed": 0.333
         },
         {
           "bucket": "0.10-0.25",
-          "n": 159,
-          "predicted": 0.187,
-          "observed": 0.195
+          "n": 160,
+          "predicted": 0.186,
+          "observed": 0.194
         },
         {
           "bucket": "0.25-0.50",
-          "n": 39,
-          "predicted": 0.363,
-          "observed": 0.333
+          "n": 38,
+          "predicted": 0.371,
+          "observed": 0.342
         },
         {
           "bucket": "0.50-0.75",
@@ -558,7 +558,7 @@
         {
           "bucket": "0.75-0.90",
           "n": 1,
-          "predicted": 0.787,
+          "predicted": 0.803,
           "observed": 0.0
         },
         {
@@ -576,64 +576,64 @@
       "model": "seasonal_naive",
       "n_windows": 8,
       "n_days": 202,
-      "benefit": -0.135,
-      "benefit_ci_low": -0.279,
-      "benefit_ci_high": -0.013,
-      "benefit_mde": 0.204,
+      "benefit": -0.143,
+      "benefit_ci_low": -0.289,
+      "benefit_ci_high": -0.018,
+      "benefit_mde": 0.207,
       "verdict": "harmful",
-      "realized_ratio": 1.135,
+      "realized_ratio": 1.143,
       "oracle_ratio": 0.588,
-      "capture": -0.328,
-      "hit_rate": 0.221,
+      "capture": -0.347,
+      "hit_rate": 0.2,
       "chance_rate": 0.223,
-      "hit_gap_ci_low": -0.081,
-      "hit_gap_ci_high": 0.074,
+      "hit_gap_ci_low": -0.118,
+      "hit_gap_ci_high": 0.067,
       "hit_verdict": "like_chance",
-      "spearman": 0.022,
-      "top1_ratio": 1.309,
+      "spearman": 0.05,
+      "top1_ratio": 1.286,
       "windows_favouring": 2,
       "windows_opposing": 6,
       "calibration": [
         {
           "bucket": "0.00-0.10",
-          "n": 74,
-          "predicted": 0.066,
-          "observed": 0.203
+          "n": 55,
+          "predicted": 0.061,
+          "observed": 0.182
         },
         {
           "bucket": "0.10-0.25",
-          "n": 62,
+          "n": 73,
           "predicted": 0.17,
-          "observed": 0.226
+          "observed": 0.247
         },
         {
           "bucket": "0.25-0.50",
-          "n": 48,
-          "predicted": 0.304,
-          "observed": 0.271
+          "n": 61,
+          "predicted": 0.306,
+          "observed": 0.246
         },
         {
           "bucket": "0.50-0.75",
           "n": 4,
-          "predicted": 0.623,
+          "predicted": 0.638,
           "observed": 0.25
         },
         {
           "bucket": "0.75-0.90",
-          "n": 9,
+          "n": 4,
           "predicted": 0.879,
-          "observed": 0.111
+          "observed": 0.0
         },
         {
           "bucket": "0.90-1.00",
           "n": 5,
-          "predicted": 0.908,
+          "predicted": 0.909,
           "observed": 0.2
         }
       ],
       "resampling_unit": "window"
     }
   ],
-  "summary_fi": "- Pekuri (1) / `baseline`: valitut päivät olivat 15 % mediaanipäivää hiljaisempia (95 % väli 5 % … 26 %, 8 ikkunaa), hyöty on todennettu; osuvuus 40 % kun satunnaisvalinta antaisi 21 %.\n- Pekuri (1) / `climatology_dow`: valitut päivät olivat 11 % mediaanipäivää hiljaisempia (95 % väli 3 % … 20 %, 8 ikkunaa), hyöty on todennettu; osuvuus 38 % kun satunnaisvalinta antaisi 21 %.\n- Pekuri (1) / `moving_average_28d`: valitut päivät olivat -9 % mediaanipäivää hiljaisempia (95 % väli -18 % … 2 %, 8 ikkunaa), hyötyä ei ole todennettu; osuvuus 26 % kun satunnaisvalinta antaisi 21 %.\n- Pekuri (1) / `quiet_calendar`: valitut päivät olivat 11 % mediaanipäivää hiljaisempia (95 % väli 3 % … 20 %, 8 ikkunaa), hyöty on todennettu; osuvuus 38 % kun satunnaisvalinta antaisi 21 %.\n- Pekuri (1) / `seasonal_naive`: valitut päivät olivat 10 % mediaanipäivää hiljaisempia (95 % väli 2 % … 18 %, 8 ikkunaa), hyöty on todennettu; osuvuus 36 % kun satunnaisvalinta antaisi 21 %.\n- Kaupungintalo (2) / `baseline`: valitut päivät olivat 9 % mediaanipäivää hiljaisempia (95 % väli -2 % … 20 %, 8 ikkunaa), hyötyä ei ole todennettu; osuvuus 24 % kun satunnaisvalinta antaisi 22 %.\n- Kaupungintalo (2) / `climatology_dow`: valitut päivät olivat 6 % mediaanipäivää hiljaisempia (95 % väli -8 % … 21 %, 8 ikkunaa), hyötyä ei ole todennettu; osuvuus 33 % kun satunnaisvalinta antaisi 22 %.\n- Kaupungintalo (2) / `moving_average_28d`: valitut päivät olivat -21 % mediaanipäivää hiljaisempia (95 % väli -37 % … -4 %, 8 ikkunaa), valinta osuu keskimääräistä vilkkaampiin päiviin; osuvuus 22 % kun satunnaisvalinta antaisi 22 %.\n- Kaupungintalo (2) / `quiet_calendar`: valitut päivät olivat 9 % mediaanipäivää hiljaisempia (95 % väli -4 % … 22 %, 8 ikkunaa), hyötyä ei ole todennettu; osuvuus 33 % kun satunnaisvalinta antaisi 22 %.\n- Kaupungintalo (2) / `seasonal_naive`: valitut päivät olivat -14 % mediaanipäivää hiljaisempia (95 % väli -28 % … -1 %, 8 ikkunaa), valinta osuu keskimääräistä vilkkaampiin päiviin; osuvuus 22 % kun satunnaisvalinta antaisi 22 %.",
-  "summary_en": "- Pekuri (1) / `baseline`: the chosen days were 15 % quieter than the median day (95 % interval 5 % … 26 %, 8 windows), the benefit is verified; the hit rate is 40 % where a random choice would give 21 %.\n- Pekuri (1) / `climatology_dow`: the chosen days were 11 % quieter than the median day (95 % interval 3 % … 20 %, 8 windows), the benefit is verified; the hit rate is 38 % where a random choice would give 21 %.\n- Pekuri (1) / `moving_average_28d`: the chosen days were -9 % quieter than the median day (95 % interval -18 % … 2 %, 8 windows), the benefit is not verified; the hit rate is 26 % where a random choice would give 21 %.\n- Pekuri (1) / `quiet_calendar`: the chosen days were 11 % quieter than the median day (95 % interval 3 % … 20 %, 8 windows), the benefit is verified; the hit rate is 38 % where a random choice would give 21 %.\n- Pekuri (1) / `seasonal_naive`: the chosen days were 10 % quieter than the median day (95 % interval 2 % … 18 %, 8 windows), the benefit is verified; the hit rate is 36 % where a random choice would give 21 %.\n- Kaupungintalo (2) / `baseline`: the chosen days were 9 % quieter than the median day (95 % interval -2 % … 20 %, 8 windows), the benefit is not verified; the hit rate is 24 % where a random choice would give 22 %.\n- Kaupungintalo (2) / `climatology_dow`: the chosen days were 6 % quieter than the median day (95 % interval -8 % … 21 %, 8 windows), the benefit is not verified; the hit rate is 33 % where a random choice would give 22 %.\n- Kaupungintalo (2) / `moving_average_28d`: the chosen days were -21 % quieter than the median day (95 % interval -37 % … -4 %, 8 windows), the choice lands on busier days than average; the hit rate is 22 % where a random choice would give 22 %.\n- Kaupungintalo (2) / `quiet_calendar`: the chosen days were 9 % quieter than the median day (95 % interval -4 % … 22 %, 8 windows), the benefit is not verified; the hit rate is 33 % where a random choice would give 22 %.\n- Kaupungintalo (2) / `seasonal_naive`: the chosen days were -14 % quieter than the median day (95 % interval -28 % … -1 %, 8 windows), the choice lands on busier days than average; the hit rate is 22 % where a random choice would give 22 %."
+  "summary_fi": "- Pekuri (1) / `baseline`: valitut päivät olivat 13 % mediaanipäivää hiljaisempia (95 % väli 1 % … 25 %, 8 ikkunaa), hyöty on todennettu; osuvuus 38 % kun satunnaisvalinta antaisi 21 %.\n- Pekuri (1) / `climatology_dow`: valitut päivät olivat 11 % mediaanipäivää hiljaisempia (95 % väli 3 % … 20 %, 8 ikkunaa), hyöty on todennettu; osuvuus 38 % kun satunnaisvalinta antaisi 21 %.\n- Pekuri (1) / `moving_average_28d`: valitut päivät olivat -9 % mediaanipäivää hiljaisempia (95 % väli -18 % … 2 %, 8 ikkunaa), hyötyä ei ole todennettu; osuvuus 26 % kun satunnaisvalinta antaisi 21 %.\n- Pekuri (1) / `quiet_calendar`: valitut päivät olivat 11 % mediaanipäivää hiljaisempia (95 % väli 3 % … 20 %, 8 ikkunaa), hyöty on todennettu; osuvuus 38 % kun satunnaisvalinta antaisi 21 %.\n- Pekuri (1) / `seasonal_naive`: valitut päivät olivat 10 % mediaanipäivää hiljaisempia (95 % väli 2 % … 18 %, 8 ikkunaa), hyöty on todennettu; osuvuus 36 % kun satunnaisvalinta antaisi 21 %.\n- Kaupungintalo (2) / `baseline`: valitut päivät olivat 3 % mediaanipäivää hiljaisempia (95 % väli -7 % … 16 %, 8 ikkunaa), hyötyä ei ole todennettu; osuvuus 18 % kun satunnaisvalinta antaisi 22 %.\n- Kaupungintalo (2) / `climatology_dow`: valitut päivät olivat 10 % mediaanipäivää hiljaisempia (95 % väli -2 % … 22 %, 8 ikkunaa), hyötyä ei ole todennettu; osuvuus 35 % kun satunnaisvalinta antaisi 22 %.\n- Kaupungintalo (2) / `moving_average_28d`: valitut päivät olivat -21 % mediaanipäivää hiljaisempia (95 % väli -37 % … -4 %, 8 ikkunaa), valinta osuu keskimääräistä vilkkaampiin päiviin; osuvuus 22 % kun satunnaisvalinta antaisi 22 %.\n- Kaupungintalo (2) / `quiet_calendar`: valitut päivät olivat 9 % mediaanipäivää hiljaisempia (95 % väli -4 % … 22 %, 8 ikkunaa), hyötyä ei ole todennettu; osuvuus 33 % kun satunnaisvalinta antaisi 22 %.\n- Kaupungintalo (2) / `seasonal_naive`: valitut päivät olivat -14 % mediaanipäivää hiljaisempia (95 % väli -29 % … -2 %, 8 ikkunaa), valinta osuu keskimääräistä vilkkaampiin päiviin; osuvuus 20 % kun satunnaisvalinta antaisi 22 %.",
+  "summary_en": "- Pekuri (1) / `baseline`: the chosen days were 13 % quieter than the median day (95 % interval 1 % … 25 %, 8 windows), the benefit is verified; the hit rate is 38 % where a random choice would give 21 %.\n- Pekuri (1) / `climatology_dow`: the chosen days were 11 % quieter than the median day (95 % interval 3 % … 20 %, 8 windows), the benefit is verified; the hit rate is 38 % where a random choice would give 21 %.\n- Pekuri (1) / `moving_average_28d`: the chosen days were -9 % quieter than the median day (95 % interval -18 % … 2 %, 8 windows), the benefit is not verified; the hit rate is 26 % where a random choice would give 21 %.\n- Pekuri (1) / `quiet_calendar`: the chosen days were 11 % quieter than the median day (95 % interval 3 % … 20 %, 8 windows), the benefit is verified; the hit rate is 38 % where a random choice would give 21 %.\n- Pekuri (1) / `seasonal_naive`: the chosen days were 10 % quieter than the median day (95 % interval 2 % … 18 %, 8 windows), the benefit is verified; the hit rate is 36 % where a random choice would give 21 %.\n- Kaupungintalo (2) / `baseline`: the chosen days were 3 % quieter than the median day (95 % interval -7 % … 16 %, 8 windows), the benefit is not verified; the hit rate is 18 % where a random choice would give 22 %.\n- Kaupungintalo (2) / `climatology_dow`: the chosen days were 10 % quieter than the median day (95 % interval -2 % … 22 %, 8 windows), the benefit is not verified; the hit rate is 35 % where a random choice would give 22 %.\n- Kaupungintalo (2) / `moving_average_28d`: the chosen days were -21 % quieter than the median day (95 % interval -37 % … -4 %, 8 windows), the choice lands on busier days than average; the hit rate is 22 % where a random choice would give 22 %.\n- Kaupungintalo (2) / `quiet_calendar`: the chosen days were 9 % quieter than the median day (95 % interval -4 % … 22 %, 8 windows), the benefit is not verified; the hit rate is 33 % where a random choice would give 22 %.\n- Kaupungintalo (2) / `seasonal_naive`: the chosen days were -14 % quieter than the median day (95 % interval -29 % … -2 %, 8 windows), the choice lands on busier days than average; the hit rate is 20 % where a random choice would give 22 %."
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T22:28:59Z",
+  "generated_at": "2026-12-01T05:01:41Z",
   "pipeline": "forecast",
   "version": "1.0.0",
   "models": [
@@ -32,8 +32,8 @@
       "hourly_days": 7,
       "warnings": [
         {
-          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
-          "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
+          "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+          "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
         }
       ]
     },
@@ -56,8 +56,8 @@
       "hourly_days": 7,
       "warnings": [
         {
-          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
-          "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
+          "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+          "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
         }
       ]
     },
@@ -80,12 +80,12 @@
       "hourly_days": 0,
       "warnings": [
         {
-          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
-          "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
-        },
-        {
           "fi": "Viimeisin havaittu päivä on 2026-11-21, 10 päivää ennen tätä ajoa. Ennuste lähtee vanhentuneesta datasta.",
           "en": "The last observed day is 2026-11-21, 10 days before this run. The forecast starts from stale data."
+        },
+        {
+          "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+          "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
         }
       ]
     },
@@ -108,8 +108,8 @@
       "hourly_days": 7,
       "warnings": [
         {
-          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
-          "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
+          "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+          "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
         }
       ]
     },
@@ -132,8 +132,8 @@
       "hourly_days": 7,
       "warnings": [
         {
-          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
-          "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
+          "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+          "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
         }
       ]
     },
@@ -156,22 +156,22 @@
       "hourly_days": 0,
       "warnings": [
         {
-          "fi": "Mallin baseline peittävyys horisontilla 1-7 on 69%, eli hyväksyttävän välin 70%-90% ulkopuolella.",
-          "en": "Model baseline has 69% coverage at horizon 1-7, outside the acceptable 70%-90% range."
-        },
-        {
-          "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
-          "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
+          "fi": "Mallin baseline peittävyys horisontilla 1-7 on 65%, eli hyväksyttävän välin 70%-90% ulkopuolella.",
+          "en": "Model baseline has 65% coverage at horizon 1-7, outside the acceptable 70%-90% range."
         },
         {
           "fi": "Viimeisin havaittu päivä on 2026-11-23, 8 päivää ennen tätä ajoa. Ennuste lähtee vanhentuneesta datasta.",
           "en": "The last observed day is 2026-11-23, 8 days before this run. The forecast starts from stale data."
+        },
+        {
+          "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+          "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
         }
       ]
     }
   ],
   "ingest": {
-    "generated_at": "2026-11-30T21:29:19Z",
+    "generated_at": "2026-11-30T22:59:35Z",
     "quality_gates": {
       "passed": true,
       "warnings": []
@@ -179,8 +179,12 @@
   },
   "warnings": [
     {
-      "fi": "Mallin baseline peittävyys horisontilla 1-7 on 69%, eli hyväksyttävän välin 70%-90% ulkopuolella.",
-      "en": "Model baseline has 69% coverage at horizon 1-7, outside the acceptable 70%-90% range."
+      "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+      "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
+    },
+    {
+      "fi": "Mallin baseline peittävyys horisontilla 1-7 on 65%, eli hyväksyttävän välin 70%-90% ulkopuolella.",
+      "en": "Model baseline has 65% coverage at horizon 1-7, outside the acceptable 70%-90% range."
     },
     {
       "fi": "Viimeisin havaittu päivä on 2026-11-21, 10 päivää ennen tätä ajoa. Ennuste lähtee vanhentuneesta datasta.",
@@ -189,10 +193,6 @@
     {
       "fi": "Viimeisin havaittu päivä on 2026-11-23, 8 päivää ennen tätä ajoa. Ennuste lähtee vanhentuneesta datasta.",
       "en": "The last observed day is 2026-11-23, 8 days before this run. The forecast starts from stale data."
-    },
-    {
-      "fi": "Ylläpidetty kalenteri ei ulotu päivään 2026-12-16; niiltä päiviltä oletetaan ettei pyhiä ole.",
-      "en": "The maintained calendar does not reach 2026-12-16; those days assume no holiday."
     }
   ]
 }

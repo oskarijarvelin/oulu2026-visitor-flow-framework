@@ -1,0 +1,198 @@
+{
+  "generated_at": "2026-12-01T05:01:41Z",
+  "pipeline": "forecast",
+  "version": "1.0.0",
+  "models": [
+    "baseline",
+    "prophet_xgb"
+  ],
+  "skipped_models": [],
+  "series": [
+    "visitor_events",
+    "visitor_entries",
+    "tickets_sold"
+  ],
+  "venues": [
+    {
+      "venue_id": 1,
+      "name": "Pekuri",
+      "series": "visitor_events",
+      "series_label": {
+        "fi": "Kävijätapahtumat",
+        "en": "Visitor events"
+      },
+      "origin_date": "2026-11-30",
+      "n_training_days": 304,
+      "n_origins": 12,
+      "models": [
+        "baseline",
+        "prophet_xgb"
+      ],
+      "horizon_days": 30,
+      "hourly_days": 7,
+      "warnings": [
+        {
+          "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+          "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
+        }
+      ]
+    },
+    {
+      "venue_id": 1,
+      "name": "Pekuri",
+      "series": "visitor_entries",
+      "series_label": {
+        "fi": "Sisäänmenot",
+        "en": "Entries"
+      },
+      "origin_date": "2026-11-30",
+      "n_training_days": 304,
+      "n_origins": 12,
+      "models": [
+        "baseline",
+        "prophet_xgb"
+      ],
+      "horizon_days": 30,
+      "hourly_days": 7,
+      "warnings": [
+        {
+          "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+          "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
+        }
+      ]
+    },
+    {
+      "venue_id": 1,
+      "name": "Pekuri",
+      "series": "tickets_sold",
+      "series_label": {
+        "fi": "Lipunmyynti ilman ryhmiä",
+        "en": "Tickets sold, groups excluded"
+      },
+      "origin_date": "2026-11-21",
+      "n_training_days": 303,
+      "n_origins": 12,
+      "models": [
+        "baseline",
+        "prophet_xgb"
+      ],
+      "horizon_days": 30,
+      "hourly_days": 0,
+      "warnings": [
+        {
+          "fi": "Viimeisin havaittu päivä on 2026-11-21, 10 päivää ennen tätä ajoa. Ennuste lähtee vanhentuneesta datasta.",
+          "en": "The last observed day is 2026-11-21, 10 days before this run. The forecast starts from stale data."
+        },
+        {
+          "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+          "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
+        }
+      ]
+    },
+    {
+      "venue_id": 2,
+      "name": "Kaupungintalo",
+      "series": "visitor_events",
+      "series_label": {
+        "fi": "Kävijätapahtumat",
+        "en": "Visitor events"
+      },
+      "origin_date": "2026-11-30",
+      "n_training_days": 324,
+      "n_origins": 12,
+      "models": [
+        "baseline",
+        "prophet_xgb"
+      ],
+      "horizon_days": 30,
+      "hourly_days": 7,
+      "warnings": [
+        {
+          "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+          "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
+        }
+      ]
+    },
+    {
+      "venue_id": 2,
+      "name": "Kaupungintalo",
+      "series": "visitor_entries",
+      "series_label": {
+        "fi": "Sisäänmenot",
+        "en": "Entries"
+      },
+      "origin_date": "2026-11-30",
+      "n_training_days": 324,
+      "n_origins": 12,
+      "models": [
+        "baseline",
+        "prophet_xgb"
+      ],
+      "horizon_days": 30,
+      "hourly_days": 7,
+      "warnings": [
+        {
+          "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+          "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
+        }
+      ]
+    },
+    {
+      "venue_id": 2,
+      "name": "Kaupungintalo",
+      "series": "tickets_sold",
+      "series_label": {
+        "fi": "Lipunmyynti ilman ryhmiä",
+        "en": "Tickets sold, groups excluded"
+      },
+      "origin_date": "2026-11-23",
+      "n_training_days": 312,
+      "n_origins": 12,
+      "models": [
+        "baseline",
+        "prophet_xgb"
+      ],
+      "horizon_days": 30,
+      "hourly_days": 0,
+      "warnings": [
+        {
+          "fi": "Mallin baseline peittävyys horisontilla 1-7 on 65%, eli hyväksyttävän välin 70%-90% ulkopuolella.",
+          "en": "Model baseline has 65% coverage at horizon 1-7, outside the acceptable 70%-90% range."
+        },
+        {
+          "fi": "Viimeisin havaittu päivä on 2026-11-23, 8 päivää ennen tätä ajoa. Ennuste lähtee vanhentuneesta datasta.",
+          "en": "The last observed day is 2026-11-23, 8 days before this run. The forecast starts from stale data."
+        },
+        {
+          "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+          "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
+        }
+      ]
+    }
+  ],
+  "ingest": {
+    "generated_at": "2026-11-30T22:59:35Z",
+    "quality_gates": {
+      "passed": true,
+      "warnings": []
+    }
+  },
+  "warnings": [
+    {
+      "fi": "Ingest-manifesti raportoi heikentyneitä lähteitä: jaskaretail, open-meteo.",
+      "en": "The ingest manifest reports degraded sources: jaskaretail, open-meteo."
+    },
+    {
+      "fi": "Mallin baseline peittävyys horisontilla 1-7 on 65%, eli hyväksyttävän välin 70%-90% ulkopuolella.",
+      "en": "Model baseline has 65% coverage at horizon 1-7, outside the acceptable 70%-90% range."
+    },
+    {
+      "fi": "Viimeisin havaittu päivä on 2026-11-21, 10 päivää ennen tätä ajoa. Ennuste lähtee vanhentuneesta datasta.",
+      "en": "The last observed day is 2026-11-21, 10 days before this run. The forecast starts from stale data."
+    },
+    {
+      "fi": "Viimeisin havaittu päivä on 2026-11-23, 8 päivää ennen tätä ajoa. Ennuste lähtee vanhentuneesta datasta.",
+      "en": "The last observed day is 2026-11-23, 8 days before this run. The forecast starts from stale data."
+    }
+  ]
+}
